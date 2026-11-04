@@ -1,283 +1,723 @@
 <div class="consultas-container">
+
+  <!-- =====================================================
+       ENCABEZADO
+       ===================================================== -->
+
   <header class="section-top">
     <div>
       <h1>Consultas e Interesados</h1>
-      <p class="subtitle">Registrá y hacé seguimiento de postulantes según canal de origen</p>
+      <p class="subtitle">
+        Registrá y hacé seguimiento de postulantes según canal de origen
+      </p>
     </div>
-    <button type="button" class="btn-nueva" (click)="abrirModal()">+ Registrar Consulta</button>
+
+    <button type="button" class="btn-nueva" (click)="abrirModal()">
+      + Registrar Consulta
+    </button>
   </header>
 
-  <!-- Barra de Filtros y Búsqueda -->
+
+  <!-- =====================================================
+       BÚSQUEDA Y FILTROS
+       ===================================================== -->
+
   <div class="toolbar-filtros">
+
     <div class="search-input-wrapper">
-      <span class="search-icon">🔍</span>
+
+      <span class="search-icon" aria-hidden="true">
+        <svg lucideSearch [size]="18" [strokeWidth]="1.8"></svg>
+      </span>
+
       <input type="text" [ngModel]="searchTerm()" (ngModelChange)="searchTerm.set($event)"
-        placeholder="Buscar por Ticket, nombre, teléfono, email o carrera..." class="input-search" />
+        placeholder="Buscar por Ticket, nombre, teléfono, email o carrera..." class="input-search"
+        aria-label="Buscar consultas" />
+
     </div>
 
+
     <div class="date-range-wrapper">
+
       <div class="date-field">
         <label for="fechaDesde">Desde:</label>
+
         <input id="fechaDesde" type="date" [ngModel]="fechaDesde()" (ngModelChange)="fechaDesde.set($event)"
           class="input-date" />
       </div>
 
+
       <div class="date-field">
         <label for="fechaHasta">Hasta:</label>
+
         <input id="fechaHasta" type="date" [ngModel]="fechaHasta()" [min]="fechaDesde()"
           (ngModelChange)="fechaHasta.set($event)" class="input-date" />
       </div>
+
     </div>
+
 
     @if (searchTerm() || fechaDesde() || fechaHasta()) {
     <button type="button" class="btn-clear-filtros" (click)="limpiarFiltros()">
       Limpiar filtros
     </button>
     }
+
   </div>
 
+
+  <!-- =====================================================
+       CONTENIDO PRINCIPAL
+       ===================================================== -->
+
   @if (consultasService.isLoading()) {
+
+  <!-- Cargando -->
+
   <div class="loading-state">
     <div class="spinner"></div>
     <p>Cargando consultas...</p>
   </div>
+
   } @else if (consultasService.consultas().length === 0) {
+
+  <!-- Sin consultas registradas -->
+
   <div class="consultas-empty">
-    <div class="empty-icon">💬</div>
+
+    <div class="empty-icon" aria-hidden="true">
+      <svg lucideMessageCircle [size]="30" [strokeWidth]="1.7"></svg>
+    </div>
+
     <h3>No hay consultas registradas</h3>
-    <p>Comenzá registrando las consultas recibidas por WhatsApp, correo o mostrador.</p>
-    <button type="button" class="btn-nueva empty-btn" (click)="abrirModal()">Registrar Consulta</button>
+
+    <p>
+      Comenzá registrando las consultas recibidas por WhatsApp,
+      correo o mostrador.
+    </p>
+
+    <button type="button" class="btn-nueva empty-btn" (click)="abrirModal()">
+      Registrar Consulta
+    </button>
+
   </div>
+
   } @else if (consultasFiltradas().length === 0) {
+
+  <!-- Búsqueda sin resultados -->
+
   <div class="consultas-empty">
-    <div class="empty-icon">🔎</div>
+
+    <div class="empty-icon" aria-hidden="true">
+      <svg lucideSearch [size]="30" [strokeWidth]="1.7"></svg>
+    </div>
+
     <h3>Sin resultados</h3>
-    <p>No se encontraron consultas con los filtros seleccionados.</p>
-    <button type="button" class="btn-clear-filtros" (click)="limpiarFiltros()">Restablecer búsqueda</button>
+
+    <p>
+      No se encontraron consultas con los filtros seleccionados.
+    </p>
+
+    <button type="button" class="btn-clear-filtros" (click)="limpiarFiltros()">
+      Restablecer búsqueda
+    </button>
+
   </div>
+
   } @else {
+
+  <!-- =====================================================
+         TABLA DE CONSULTAS
+         ===================================================== -->
+
   <div class="table-wrapper">
+
     <table class="consultas-table">
+
       <thead>
         <tr>
+
+          <!-- Ticket -->
+
           <th class="th-sortable col-ticket" (click)="toggleSort('codigo_ticket')">
             <div class="th-content">
               <span>Ticket</span>
+
               <span class="sort-indicator">
-                {{ sortColumn() === 'codigo_ticket' ? (sortDirection() === 'asc' ? '▲' : '▼') : '⇅' }}
+                {{
+                sortColumn() === 'codigo_ticket'
+                ? (sortDirection() === 'asc' ? '▲' : '▼')
+                : '⇅'
+                }}
               </span>
             </div>
           </th>
+
+
+          <!-- Interesado -->
+
           <th class="th-sortable col-interesado" (click)="toggleSort('nombre_interesado')">
             <div class="th-content">
               <span>Interesado</span>
+
               <span class="sort-indicator">
-                {{ sortColumn() === 'nombre_interesado' ? (sortDirection() === 'asc' ? '▲' : '▼') : '⇅' }}
+                {{
+                sortColumn() === 'nombre_interesado'
+                ? (sortDirection() === 'asc' ? '▲' : '▼')
+                : '⇅'
+                }}
               </span>
             </div>
           </th>
+
+
+          <!-- Carrera -->
+
           <th class="th-sortable col-carrera" (click)="toggleSort('carrera')">
             <div class="th-content">
               <span>Carrera de Interés</span>
+
               <span class="sort-indicator">
-                {{ sortColumn() === 'carrera' ? (sortDirection() === 'asc' ? '▲' : '▼') : '⇅' }}
+                {{
+                sortColumn() === 'carrera'
+                ? (sortDirection() === 'asc' ? '▲' : '▼')
+                : '⇅'
+                }}
               </span>
             </div>
           </th>
+
+
+          <!-- Canal -->
+
           <th class="th-sortable col-canal" (click)="toggleSort('canal')">
             <div class="th-content">
               <span>Canal</span>
+
               <span class="sort-indicator">
-                {{ sortColumn() === 'canal' ? (sortDirection() === 'asc' ? '▲' : '▼') : '⇅' }}
+                {{
+                sortColumn() === 'canal'
+                ? (sortDirection() === 'asc' ? '▲' : '▼')
+                : '⇅'
+                }}
               </span>
             </div>
           </th>
-          <th class="col-contacto">Contacto</th>
-          <th class="col-obs">Obs.</th>
+
+
+          <th class="col-contacto">
+            Contacto
+          </th>
+
+          <th class="col-obs">
+            Obs.
+          </th>
+
+
+          <!-- Fecha -->
+
           <th class="th-sortable col-fecha" (click)="toggleSort('creado_en')">
             <div class="th-content">
               <span>Fecha</span>
+
               <span class="sort-indicator">
-                {{ sortColumn() === 'creado_en' ? (sortDirection() === 'asc' ? '▲' : '▼') : '⇅' }}
+                {{
+                sortColumn() === 'creado_en'
+                ? (sortDirection() === 'asc' ? '▲' : '▼')
+                : '⇅'
+                }}
               </span>
             </div>
           </th>
-          <th class="col-estado">Estado</th>
+
+
+          <th class="col-estado">
+            Estado
+          </th>
+
         </tr>
       </thead>
+
+
       <tbody>
+
         @for (c of consultasFiltradas(); track c.id) {
+
         <tr>
+
+          <!-- Ticket -->
+
           <td class="col-ticket">
-            <span class="badge-ticket">{{ c.codigo_ticket || 'S/N' }}</span>
+            <span class="badge-ticket">
+              {{ c.codigo_ticket || 'S/N' }}
+            </span>
           </td>
+
+
+          <!-- Interesado -->
+
           <td class="col-interesado">
-            <strong class="nombre-text">{{ c.nombre_interesado }}</strong>
+            <strong class="nombre-text">
+              {{ c.nombre_interesado }}
+            </strong>
           </td>
+
+
+          <!-- Carrera -->
+
           <td class="col-carrera">
-            <span class="carrera-text">{{ c.carreras?.nombre || obtenerNombreCarrera(c.carrera_id) }}</span>
+            <span class="carrera-text">
+              {{
+              c.carreras?.nombre ||
+              obtenerNombreCarrera(c.carrera_id)
+              }}
+            </span>
           </td>
+
+
+          <!-- Canal -->
+
           <td class="col-canal">
-            <span class="badge-canal canal-{{ c.canal }}">{{ c.canal }}</span>
+            <span class="badge-canal canal-{{ c.canal }}">
+              {{ c.canal }}
+            </span>
           </td>
+
+
+          <!-- Contacto -->
+
           <td class="col-contacto">
+
             <div class="contacto-wrapper">
+
               @if (c.telefono) {
+
               <div class="contacto-item">
-                <span class="icon">📞</span>
-                <span>{{ c.telefono }}</span>
+
+                <span class="icon" aria-hidden="true">
+                  <svg lucidePhone [size]="15" [strokeWidth]="1.8"></svg>
+                </span>
+
+                <span>
+                  {{ c.telefono }}
+                </span>
+
               </div>
+
               }
+
+
               @if (c.email) {
+
               <div class="contacto-item">
-                <span class="icon">✉️</span>
-                <span [title]="c.email">{{ c.email }}</span>
+
+                <span class="icon" aria-hidden="true">
+                  <svg lucideMail [size]="15" [strokeWidth]="1.8"></svg>
+                </span>
+
+                <span [title]="c.email">
+                  {{ c.email }}
+                </span>
+
               </div>
+
               }
+
+
               @if (!c.telefono && !c.email) {
-              <span class="text-muted">Sin datos</span>
+
+              <span class="text-muted">
+                Sin datos
+              </span>
+
               }
+
             </div>
+
           </td>
+
+
+          <!-- Observaciones -->
+
           <td class="col-obs">
+
             @if (c.notas) {
+
             <button type="button" class="btn-obs" (click)="abrirNotasModal(c)" title="Ver observación">
-              📝 Ver nota
+
+              <svg lucideFileText [size]="15" [strokeWidth]="1.8"></svg>
+
+              Ver nota
+
             </button>
+
             } @else {
+
             <span class="text-muted">-</span>
+
             }
+
           </td>
+
+
+          <!-- Fecha -->
+
           <td class="col-fecha">
             {{ c.creado_en | date:'dd/MM/yyyy' }}
           </td>
+
+
+          <!-- Estado - Angular Material -->
+
           <td class="col-estado">
-            <select class="badge-estado estado-{{ c.estado || 'pendiente' }}" [value]="c.estado || 'pendiente'"
-              (change)="actualizarEstado(c, $event)">
-              <option value="pendiente">Pendiente</option>
-              <option value="contactado">Contactado</option>
-              <option value="inscripto">Inscripto</option>
-              <option value="descartado">Descartado</option>
-            </select>
+
+            <mat-select class="badge-estado estado-{{ c.estado || 'pendiente' }}" [value]="c.estado || 'pendiente'"
+              (selectionChange)="actualizarEstado(c, $event)" panelClass="edumetrics-estado-panel" panelWidth="150px"
+              aria-label="Cambiar estado de la consulta">
+
+              <mat-option value="pendiente">
+                <span class="estado-option">
+                  <span class="estado-dot dot-pendiente"></span>
+                  Pendiente
+                </span>
+              </mat-option>
+
+
+              <mat-option value="contactado">
+                <span class="estado-option">
+                  <span class="estado-dot dot-contactado"></span>
+                  Contactado
+                </span>
+              </mat-option>
+
+
+              <mat-option value="inscripto">
+                <span class="estado-option">
+                  <span class="estado-dot dot-inscripto"></span>
+                  Inscripto
+                </span>
+              </mat-option>
+
+
+              <mat-option value="descartado">
+                <span class="estado-option">
+                  <span class="estado-dot dot-descartado"></span>
+                  Descartado
+                </span>
+              </mat-option>
+
+            </mat-select>
+
           </td>
+
         </tr>
+
         }
+
       </tbody>
+
     </table>
+
   </div>
+
   }
 
-  <!-- Modal Ver Observación -->
+
+  <!-- =====================================================
+       MODAL: VER OBSERVACIÓN
+       ===================================================== -->
+
   @if (consultaSeleccionadaNotas()) {
+
   <div class="modal-backdrop" (click)="cerrarNotasModal()">
+
     <div class="modal-card modal-obs-card" (click)="$event.stopPropagation()">
+
       <header class="modal-header">
+
         <div>
+
           <h2>Observación de la Consulta</h2>
-          <span class="badge-ticket">{{ consultaSeleccionadaNotas()?.codigo_ticket }}</span>
-          <span class="obs-subtitle">{{ consultaSeleccionadaNotas()?.nombre_interesado }}</span>
+
+          <span class="badge-ticket">
+            {{ consultaSeleccionadaNotas()?.codigo_ticket }}
+          </span>
+
+          <span class="obs-subtitle">
+            {{ consultaSeleccionadaNotas()?.nombre_interesado }}
+          </span>
+
         </div>
-        <button type="button" class="btn-close" (click)="cerrarNotasModal()">✕</button>
+
+        <button type="button" class="btn-close" aria-label="Cerrar observación" (click)="cerrarNotasModal()">
+          ✕
+        </button>
+
       </header>
+
 
       <div class="obs-body">
-        <p>{{ consultaSeleccionadaNotas()?.notas }}</p>
+        <p>
+          {{ consultaSeleccionadaNotas()?.notas }}
+        </p>
       </div>
 
+
       <footer class="modal-actions">
-        <button type="button" class="btn-submit" (click)="cerrarNotasModal()">Entendido</button>
+
+        <button type="button" class="btn-submit" (click)="cerrarNotasModal()">
+          Entendido
+        </button>
+
       </footer>
+
     </div>
+
   </div>
+
   }
 
-  <!-- Modal Registrar Consulta -->
+
+  <!-- =====================================================
+       MODAL: REGISTRAR NUEVA CONSULTA
+       ===================================================== -->
+
   @if (mostrarModal()) {
+
   <div class="modal-backdrop" (click)="cerrarModal()">
+
     <div class="modal-card modal-form-card" (click)="$event.stopPropagation()">
+
       <header class="modal-header">
+
         <h2>Registrar Nueva Consulta</h2>
-        <button type="button" class="btn-close" (click)="cerrarModal()">✕</button>
+
+        <button type="button" class="btn-close" aria-label="Cerrar formulario" (click)="cerrarModal()">
+          ✕
+        </button>
+
       </header>
 
+
       @if (errorMessage()) {
-      <div class="alert-error">{{ errorMessage() }}</div>
+
+      <div class="alert-error">
+        {{ errorMessage() }}
+      </div>
+
       }
 
+
       <form [formGroup]="form" (ngSubmit)="guardarConsulta()">
+
+        <!-- Nombre -->
+
         <div class="form-group">
-          <label for="nombre_interesado">Nombre y Apellido del Interesado *</label>
+
+          <label for="nombre_interesado">
+            Nombre y Apellido del Interesado *
+          </label>
+
           <input id="nombre_interesado" type="text" formControlName="nombre_interesado"
             placeholder="Ej: Marcos Gómez" />
-          @if (form.get('nombre_interesado')?.touched && form.get('nombre_interesado')?.hasError('required')) {
-          <small class="error-text">El nombre es obligatorio.</small>
+
+          @if (
+          form.get('nombre_interesado')?.touched &&
+          form.get('nombre_interesado')?.hasError('required')
+          ) {
+          <small class="error-text">
+            El nombre es obligatorio.
+          </small>
           }
+
         </div>
+
+
+        <!-- Carrera -->
 
         <div class="form-group">
-          <label for="carrera_id">Carrera de Consulta *</label>
+
+          <label for="carrera_id">
+            Carrera de Consulta *
+          </label>
+
           <select id="carrera_id" formControlName="carrera_id">
-            <option value="" disabled>Seleccioná una carrera</option>
+
+            <option value="" disabled>
+              Seleccioná una carrera
+            </option>
+
             @for (carrera of carrerasService.carreras(); track carrera.id) {
-            <option [value]="carrera.id">{{ carrera.nombre }}</option>
+
+            <option [value]="carrera.id">
+              {{ carrera.nombre }}
+            </option>
+
             }
+
           </select>
-          @if (form.get('carrera_id')?.touched && form.get('carrera_id')?.hasError('required')) {
-          <small class="error-text">Seleccioná una carrera.</small>
+
+
+          @if (
+          form.get('carrera_id')?.touched &&
+          form.get('carrera_id')?.hasError('required')
+          ) {
+          <small class="error-text">
+            Seleccioná una carrera.
+          </small>
           }
+
         </div>
 
+
+        <!-- Canal y estado -->
+
         <div class="form-row">
+
           <div class="form-group">
-            <label for="canal">Canal de Ingreso *</label>
+
+            <label for="canal">
+              Canal de Ingreso *
+            </label>
+
             <select id="canal" formControlName="canal">
               <option value="whatsapp">WhatsApp</option>
               <option value="web">Formulario Web</option>
               <option value="presencial">Presencial / Mesa de entrada</option>
               <option value="correo">Correo Electrónico</option>
             </select>
+
           </div>
 
+
           <div class="form-group">
-            <label for="estado">Estado Inicial *</label>
+
+            <label for="estado">
+              Estado Inicial *
+            </label>
+
             <select id="estado" formControlName="estado">
               <option value="pendiente">Pendiente</option>
               <option value="contactado">Contactado</option>
               <option value="inscripto">Inscripto</option>
               <option value="descartado">Descartado</option>
             </select>
+
           </div>
+
         </div>
+
+
+        <!-- Teléfono y correo -->
 
         <div class="form-row">
-          <div class="form-group">
-            <label for="telefono">Teléfono / Celular</label>
-            <input id="telefono" type="text" formControlName="telefono" placeholder="Ej: +54 9 223 123456" />
-          </div>
 
           <div class="form-group">
-            <label for="email">Correo Electrónico</label>
-            <input id="email" type="email" formControlName="email" placeholder="ejemplo@correo.com" />
-            @if (form.get('email')?.touched && form.get('email')?.hasError('email')) {
-            <small class="error-text">Ingresá un correo electrónico válido.</small>
-            }
+
+            <label for="telefono">
+              Teléfono / Celular
+            </label>
+
+            <input id="telefono" type="text" formControlName="telefono" placeholder="Ej: +54 9 223 123456" />
+
           </div>
+
+
+          <div class="form-group">
+
+            <label for="email">
+              Correo Electrónico
+            </label>
+
+            <input id="email" type="email" formControlName="email" placeholder="ejemplo@correo.com" />
+
+            @if (
+            form.get('email')?.touched &&
+            form.get('email')?.hasError('email')
+            ) {
+            <small class="error-text">
+              Ingresá un correo electrónico válido.
+            </small>
+            }
+
+          </div>
+
         </div>
+
+
+        <!-- Fecha de nacimiento y género -->
+
+        <div class="form-row">
+
+          <div class="form-group">
+
+            <label for="fecha_nacimiento">
+              Fecha de Nacimiento
+            </label>
+
+            <input id="fecha_nacimiento" type="date" formControlName="fecha_nacimiento" />
+
+          </div>
+
+
+          <div class="form-group">
+
+            <label for="genero">
+              Género
+            </label>
+
+            <select id="genero" formControlName="genero">
+              <option value="">No especificado</option>
+              <option value="masculino">Masculino</option>
+              <option value="femenino">Femenino</option>
+              <option value="otro">Otro</option>
+              <option value="prefiero_no_decirlo">Prefiero no decirlo</option>
+            </select>
+
+          </div>
+
+        </div>
+
+
+        <!-- Observaciones -->
 
         <div class="form-group">
-          <label for="notas">Observaciones o Consulta específica</label>
+
+          <label for="notas">
+            Observaciones o Consulta específica
+          </label>
+
           <textarea id="notas" formControlName="notas" rows="3"
             placeholder="Preguntó por horarios de cursada, aranceles, equivalencias..."></textarea>
+
         </div>
 
+
+        <!-- Acciones -->
+
         <footer class="modal-actions">
-          <button type="button" class="btn-cancel" (click)="cerrarModal()">Cancelar</button>
-          <button type="submit" class="btn-submit" [disabled]="isSubmitting()">
-            {{ isSubmitting() ? 'Guardando...' : 'Registrar Consulta' }}
+
+          <button type="button" class="btn-cancel" (click)="cerrarModal()">
+            Cancelar
           </button>
+
+
+          <button type="submit" class="btn-submit" [disabled]="isSubmitting()">
+            {{
+            isSubmitting()
+            ? 'Guardando...'
+            : 'Registrar Consulta'
+            }}
+          </button>
+
         </footer>
+
       </form>
+
     </div>
+
   </div>
+
   }
+
 </div>

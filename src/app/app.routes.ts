@@ -7,7 +7,7 @@ import { authGuard } from './guards/auth-guard';
 import { Consultas } from './pages/consultas/consultas';
 import { Notas } from './pages/notas/notas';
 import { Profile } from './pages/profile/profile';
-
+import { Estadisticas } from './pages/estadisticas/estadisticas';
 export const routes: Routes = [
   { path: '', component: Home },
   { path: 'login', component: Login },
@@ -16,5 +16,6 @@ export const routes: Routes = [
   { path: 'consultas', component: Consultas, canActivate: [authGuard] },
   { path: 'notas', component: Notas, canActivate: [authGuard] },
   { path: 'perfil', component: Profile, canActivate: [authGuard] },
+  { path: 'estadisticas', component: Estadisticas, canActivate: [authGuard] },
   { path: '**', redirectTo: '' }
 ];

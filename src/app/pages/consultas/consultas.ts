@@ -4,7 +4,12 @@ import { FormBuilder, ReactiveFormsModule, FormsModule, Validators } from '@angu
 import { CarrerasService } from '../../services/carreras.service';
 import { ConsultasService } from '../../services/consultas.service';
 import { Consulta, CrearConsultaPayload } from '../../models';
+import { LucideSearch, LucideMessageCircle, LucidePhone, LucideMail, LucideFileText } from '@lucide/angular';
+import { MatSelect, MatOption } from '@angular/material/select';
 
+import type {
+  MatSelectChange
+} from '@angular/material/select';
 
 type SortColumn = 'codigo_ticket' | 'nombre_interesado' | 'carrera' | 'canal' | 'creado_en';
 type SortDirection = 'asc' | 'desc';
@@ -12,7 +17,22 @@ type SortDirection = 'asc' | 'desc';
 @Component({
   selector: 'app-consultas',
   standalone: true,
-  imports: [CommonModule, ReactiveFormsModule, FormsModule],
+  imports: [
+    CommonModule,
+    ReactiveFormsModule,
+    FormsModule,
+
+    // Lucide
+    LucideSearch,
+    LucideMessageCircle,
+    LucidePhone,
+    LucideMail,
+    LucideFileText,
+
+    // Angular Material - componentes standalone
+    MatSelect,
+    MatOption
+  ],
   templateUrl: './consultas.html',
   styleUrl: './consultas.css'
 })
@@ -116,6 +136,8 @@ export class Consultas implements OnInit {
     estado: ['pendiente', [Validators.required]],
     telefono: [''],
     email: ['', [Validators.email]],
+    fecha_nacimiento: [''],
+    genero: [''],
     notas: ['']
   });
 
@@ -153,7 +175,9 @@ export class Consultas implements OnInit {
       estado: 'pendiente',
       telefono: '',
       email: '',
-      notas: ''
+      notas: '',
+      fecha_nacimiento: '',
+      genero: '',
     });
     this.errorMessage.set(null);
     this.mostrarModal.set(true);
@@ -188,7 +212,9 @@ export class Consultas implements OnInit {
       telefono: raw.telefono ? raw.telefono.trim() : null,
       email: raw.email ? raw.email.trim() : null,
       notas: raw.notas ? raw.notas.trim() : null,
-      estado: raw.estado || 'pendiente'
+      estado: raw.estado || 'pendiente',
+      fecha_nacimiento: raw.fecha_nacimiento || null,
+      genero: raw.genero || null
     };
 
     this.consultasService.crearConsulta(payload).subscribe({
@@ -209,15 +235,19 @@ export class Consultas implements OnInit {
     return encontrada ? encontrada.nombre : 'Carrera vinculada';
   }
 
-  actualizarEstado(consulta: Consulta, event: Event) {
-    const select = event.target as HTMLSelectElement;
-    const nuevoEstado = select.value;
+  actualizarEstado(
+    consulta: Consulta,
+    event: MatSelectChange<string>
+  ) {
+    const estadoAnterior = consulta.estado || 'pendiente';
 
-    this.consultasService.cambiarEstado(consulta.id, nuevoEstado).subscribe({
-      error: (err) => {
-        console.error('Error al actualizar estado:', err);
-        select.value = consulta.estado || 'pendiente';
-      }
-    });
+    this.consultasService
+      .cambiarEstado(consulta.id, event.value)
+      .subscribe({
+        error: (err) => {
+          console.error('Error al actualizar estado:', err);
+          event.source.value = estadoAnterior;
+        }
+      });
   }
 }

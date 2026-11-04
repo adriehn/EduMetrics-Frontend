@@ -22,6 +22,8 @@ export interface Consulta {
   notas?: string | null;
   creado_en?: string;
   carreras?: ConsultaCarreraRelacion;
+  fecha_nacimiento?: string;
+  genero?: string;
 }
 
 export interface CrearConsultaPayload {
@@ -31,4 +33,6 @@ export interface CrearConsultaPayload {
   telefono?: string | null;
   email?: string | null;
   notas?: string | null;
+  fecha_nacimiento?: string | null;
+  genero?: string | null;
 }

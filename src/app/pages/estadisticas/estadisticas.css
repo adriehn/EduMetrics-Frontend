@@ -1,0 +1,1049 @@
+
+/* =========================================================
+   EDUMETRICS — ESTADÍSTICAS
+   Moderno corporativo / Ejecutivo
+   Compatible con modo claro y oscuro
+   ========================================================= */
+
+
+/* =========================================================
+   CONTENEDOR PRINCIPAL
+   ========================================================= */
+
+.estadisticas-container {
+  width: 100%;
+  max-width: 1350px;
+  min-height: 100%;
+  margin: 0 auto;
+  padding: 2.5rem 1.75rem;
+
+  background-color: var(--em-page);
+  color: var(--em-ink);
+
+  box-sizing: border-box;
+
+  transition:
+    background-color 0.2s ease,
+    color 0.2s ease;
+}
+
+.estadisticas-container *,
+.estadisticas-container *::before,
+.estadisticas-container *::after {
+  box-sizing: border-box;
+}
+
+
+/* =========================================================
+   ENCABEZADO
+   ========================================================= */
+
+.section-top {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  flex-wrap: wrap;
+  gap: 1.25rem;
+
+  margin-bottom: 1.75rem;
+}
+
+.section-top h1 {
+  margin: 0 0 0.4rem;
+
+  color: var(--em-ink);
+  font-size: 1.9rem;
+  font-weight: 650;
+  letter-spacing: -0.015em;
+  line-height: 1.35;
+}
+
+.subtitle {
+  margin: 0;
+
+  color: var(--em-muted);
+  font-size: 0.98rem;
+  line-height: 1.6;
+}
+
+.header-actions {
+  display: flex;
+  align-items: center;
+  gap: 0.75rem;
+}
+
+
+/* =========================================================
+   EXPORTAR EXCEL
+   ========================================================= */
+
+.btn-export {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 0.55rem;
+
+  min-height: 42px;
+  padding: 0.7rem 1.1rem;
+
+  background-color: var(--em-primary-soft);
+  border: 1px solid var(--em-primary);
+  border-radius: 7px;
+
+  color: var(--em-primary);
+
+  font-family: inherit;
+  font-size: 0.9rem;
+  font-weight: 650;
+
+  cursor: pointer;
+
+  transition:
+    background-color 0.18s ease,
+    border-color 0.18s ease,
+    color 0.18s ease,
+    box-shadow 0.18s ease;
+}
+
+.btn-export:hover:not(:disabled) {
+  background-color: var(--em-primary);
+  border-color: var(--em-primary);
+  color: #ffffff;
+
+  box-shadow: 0 3px 9px rgba(52, 126, 128, 0.15);
+}
+
+.btn-export:disabled {
+  opacity: 0.5;
+  cursor: not-allowed;
+}
+
+
+/* =========================================================
+   PANEL DE FILTROS
+   ========================================================= */
+
+.toolbar-filtros {
+  width: 100%;
+  margin-bottom: 1.75rem;
+  padding: 1.25rem;
+
+  background-color: var(--em-surface);
+  border: 1px solid var(--em-border);
+  border-radius: 10px;
+
+  box-shadow: var(--em-shadow);
+
+  transition:
+    background-color 0.2s ease,
+    border-color 0.2s ease;
+}
+
+
+/* Encabezado de filtros */
+
+.filters-header {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 1rem;
+
+  margin-bottom: 1.25rem;
+  padding-bottom: 1rem;
+
+  border-bottom: 1px solid var(--em-border);
+}
+
+.filters-kicker {
+  display: block;
+
+  margin-bottom: 0.25rem;
+
+  color: var(--em-primary);
+  font-size: 0.7rem;
+  font-weight: 700;
+  letter-spacing: 0.09em;
+}
+
+.filters-header h2 {
+  margin: 0;
+
+  color: var(--em-ink);
+  font-size: 1.05rem;
+  font-weight: 650;
+}
+
+.filters-header p {
+  margin: 0.25rem 0 0;
+
+  color: var(--em-muted);
+  font-size: 0.85rem;
+  line-height: 1.5;
+}
+
+
+/* =========================================================
+   GRILLA DE FILTROS
+   ========================================================= */
+
+.filters-grid {
+  display: grid;
+  grid-template-columns: repeat(6, minmax(0, 1fr));
+  align-items: end;
+  gap: 1rem;
+}
+
+.filter-field {
+  display: flex;
+  flex-direction: column;
+  gap: 0.45rem;
+
+  min-width: 0;
+}
+
+.filter-field label {
+  margin: 0;
+
+  color: var(--em-muted);
+  font-size: 0.84rem;
+  font-weight: 650;
+  line-height: 1.4;
+}
+
+
+/* Distribución de filtros individuales */
+
+.filters-grid > .filter-field:nth-child(1) {
+  grid-column: span 1;
+}
+
+.filters-grid > .filter-field:nth-child(2) {
+  grid-column: span 1;
+}
+
+.filters-grid > .filter-field:nth-child(3) {
+  grid-column: span 1;
+}
+
+.filters-grid > .filter-field:nth-child(4) {
+  grid-column: span 1;
+}
+
+
+/* =========================================================
+   SELECTORES Y FECHAS
+   ========================================================= */
+
+.estadisticas-container .input-date {
+  display: block;
+
+  width: 100%;
+  min-width: 0;
+  min-height: 42px;
+
+  padding: 0.55rem 0.7rem;
+
+  background-color: var(--em-input-bg);
+  border: 1px solid var(--em-input-border);
+  border-radius: 6px;
+
+  color: var(--em-ink);
+
+  font-family: inherit;
+  font-size: 0.88rem;
+
+  outline: none;
+
+  transition:
+    background-color 0.16s ease,
+    border-color 0.16s ease,
+    box-shadow 0.16s ease;
+}
+
+.estadisticas-container .input-date:hover {
+  border-color: var(--em-input-hover);
+}
+
+.estadisticas-container .input-date:focus {
+  background-color: var(--em-input-focus-bg);
+  border-color: var(--em-primary);
+
+  box-shadow: 0 0 0 3px rgba(52, 126, 128, 0.11);
+}
+
+
+/* =========================================================
+   RANGO DE FECHAS
+   ========================================================= */
+
+.date-range-wrapper {
+  grid-column: span 2;
+
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  align-items: end;
+  gap: 0.85rem;
+
+  min-width: 0;
+}
+
+
+/* =========================================================
+   LIMPIAR FILTROS
+   ========================================================= */
+
+.btn-clear-filtros {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 0.4rem;
+
+  min-height: 36px;
+  padding: 0.5rem 0.7rem;
+
+  background-color: transparent;
+  border: 1px solid var(--em-border);
+  border-radius: 6px;
+
+  color: var(--em-muted);
+
+  font-family: inherit;
+  font-size: 0.82rem;
+  font-weight: 600;
+
+  cursor: pointer;
+  white-space: nowrap;
+
+  transition:
+    background-color 0.16s ease,
+    border-color 0.16s ease,
+    color 0.16s ease;
+}
+
+.btn-clear-filtros:hover {
+  background-color: var(--em-surface-hover);
+  border-color: var(--em-primary);
+  color: var(--em-primary);
+}
+
+
+/* =========================================================
+   ESTADO DE CARGA
+   ========================================================= */
+
+.loading-state {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+
+  min-height: 280px;
+  padding: 3rem 1rem;
+
+  color: var(--em-muted);
+}
+
+.loading-state p {
+  margin: 0;
+  font-size: 0.95rem;
+}
+
+.spinner {
+  width: 36px;
+  height: 36px;
+
+  margin-bottom: 1rem;
+
+  border: 3px solid var(--em-border);
+  border-top-color: var(--em-primary);
+  border-radius: 50%;
+
+  animation: estadisticas-spin 0.8s linear infinite;
+}
+
+@keyframes estadisticas-spin {
+  to {
+    transform: rotate(360deg);
+  }
+}
+
+
+/* =========================================================
+   MÉTRICAS PRINCIPALES
+   ========================================================= */
+
+.stats-grid {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 1.25rem;
+
+  margin-bottom: 1.5rem;
+}
+
+.stat-card {
+  position: relative;
+  min-width: 0;
+  overflow: hidden;
+
+  display: flex;
+  flex-direction: column;
+
+  padding: 1.5rem;
+
+  background-color: var(--em-surface);
+  border: 1px solid var(--em-border);
+  border-radius: 10px;
+
+  box-shadow: var(--em-shadow);
+
+  transition:
+    background-color 0.2s ease,
+    border-color 0.2s ease,
+    transform 0.18s ease;
+}
+
+.stat-card:hover {
+  border-color: var(--em-border-strong);
+  transform: translateY(-2px);
+}
+
+.stat-card.highlight {
+  background-color: var(--em-primary-soft);
+  border-color: color-mix(
+    in srgb,
+    var(--em-primary) 30%,
+    var(--em-border)
+  );
+}
+
+
+/* Cabecera de métricas */
+
+.stat-card-top {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 0.75rem;
+
+  margin-bottom: 1.2rem;
+}
+
+.stat-icon {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  flex-shrink: 0;
+
+  width: 43px;
+  height: 43px;
+
+  background-color: var(--em-primary-soft);
+  border: 1px solid var(--em-border);
+  border-radius: 9px;
+
+  color: var(--em-primary);
+}
+
+.stat-card.highlight .stat-icon {
+  background-color: var(--em-surface);
+  border-color: var(--em-border);
+}
+
+.stat-category {
+  color: var(--em-muted);
+  font-size: 0.78rem;
+  font-weight: 600;
+}
+
+
+/* Títulos y valores */
+
+.stat-card h3 {
+  margin: 0 0 0.45rem;
+
+  color: var(--em-muted);
+  font-size: 0.9rem;
+  font-weight: 650;
+  letter-spacing: 0.02em;
+}
+
+.stat-card .value {
+  display: block;
+  max-width: 100%;
+
+  margin-bottom: 0.35rem;
+
+  color: var(--em-ink);
+
+  font-size: 2.4rem;
+  font-weight: 700;
+  line-height: 1.2;
+  letter-spacing: -0.02em;
+}
+
+.stat-card.highlight .value {
+  color: var(--em-primary);
+  font-size: 1.9rem;
+}
+
+.text-truncate {
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+
+.stat-desc {
+  margin-top: auto;
+
+  color: var(--em-muted);
+  font-size: 0.86rem;
+  line-height: 1.5;
+}
+
+
+/* =========================================================
+   PANELES DE ANÁLISIS
+   ========================================================= */
+
+.dashboard-grid {
+  display: grid;
+  grid-template-columns: minmax(0, 1.65fr) minmax(0, 1fr);
+  gap: 1.25rem;
+
+  align-items: stretch;
+}
+
+.dashboard-panel {
+  min-width: 0;
+
+  padding: 1.5rem;
+
+  background-color: var(--em-surface);
+  border: 1px solid var(--em-border);
+  border-radius: 10px;
+
+  box-shadow: var(--em-shadow);
+
+  transition:
+    background-color 0.2s ease,
+    border-color 0.2s ease;
+}
+
+
+/* =========================================================
+   ENCABEZADO DE PANELES
+   ========================================================= */
+
+.panel-header {
+  display: flex;
+  align-items: flex-start;
+  justify-content: space-between;
+  gap: 1rem;
+
+  margin-bottom: 1.6rem;
+  padding-bottom: 1.1rem;
+
+  border-bottom: 1px solid var(--em-border);
+}
+
+.panel-title {
+  margin: 0 0 0.35rem;
+
+  color: var(--em-ink);
+  font-size: 1.12rem;
+  font-weight: 650;
+}
+
+.panel-subtitle {
+  margin: 0;
+
+  color: var(--em-muted);
+  font-size: 0.86rem;
+  line-height: 1.5;
+}
+
+.panel-icon {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  flex-shrink: 0;
+
+  width: 37px;
+  height: 37px;
+
+  background-color: var(--em-primary-soft);
+  border: 1px solid var(--em-border);
+  border-radius: 8px;
+
+  color: var(--em-primary);
+}
+
+
+/* =========================================================
+   DISTRIBUCIÓN POR CARRERA
+   ========================================================= */
+
+.progress-list {
+  display: flex;
+  flex-direction: column;
+  gap: 1.2rem;
+}
+
+.progress-item {
+  display: flex;
+  flex-direction: column;
+  gap: 0.55rem;
+}
+
+.progress-header {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 1rem;
+
+  color: var(--em-ink);
+  font-size: 0.91rem;
+  font-weight: 600;
+}
+
+.item-name {
+  min-width: 0;
+  overflow: hidden;
+
+  color: var(--em-ink);
+
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+
+.item-count {
+  flex-shrink: 0;
+
+  color: var(--em-ink);
+  font-size: 0.88rem;
+  font-weight: 650;
+}
+
+.item-count span {
+  color: var(--em-muted);
+  font-weight: 400;
+}
+
+
+/* Barras */
+
+.progress-track {
+  width: 100%;
+  height: 9px;
+
+  background-color: var(--em-surface-hover);
+  border: 1px solid var(--em-border);
+  border-radius: 999px;
+
+  overflow: hidden;
+}
+
+.progress-bar {
+  height: 100%;
+  max-width: 100%;
+
+  background-color: var(--em-primary);
+  border-radius: inherit;
+
+  transition: width 0.5s ease-in-out;
+}
+
+
+/* Sin datos */
+
+.panel-empty {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  gap: 0.75rem;
+
+  min-height: 150px;
+
+  color: var(--em-muted);
+}
+
+.panel-empty svg {
+  color: var(--em-muted-light);
+}
+
+.panel-empty p {
+  margin: 0;
+  font-size: 0.9rem;
+}
+
+
+/* =========================================================
+   CANALES DE COMUNICACIÓN
+   ========================================================= */
+
+.channels-grid {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 0.85rem;
+}
+
+.channel-card {
+  display: flex;
+  align-items: center;
+  gap: 0.75rem;
+
+  min-width: 0;
+  min-height: 82px;
+
+  padding: 0.85rem;
+
+  background-color: var(--em-surface-raised);
+  border: 1px solid var(--em-border);
+  border-radius: 8px;
+
+  transition:
+    background-color 0.16s ease,
+    border-color 0.16s ease;
+}
+
+.channel-card:hover {
+  background-color: var(--em-surface-hover);
+  border-color: var(--em-border-strong);
+}
+
+
+/* Iconos */
+
+.channel-icon {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  flex-shrink: 0;
+
+  width: 42px;
+  height: 42px;
+
+  border-radius: 9px;
+}
+
+
+/* Información */
+
+.channel-info {
+  display: flex;
+  flex-direction: column;
+  gap: 0.15rem;
+
+  min-width: 0;
+}
+
+.channel-name {
+  color: var(--em-muted);
+
+  font-size: 0.75rem;
+  font-weight: 650;
+  letter-spacing: 0.035em;
+  text-transform: uppercase;
+
+  white-space: nowrap;
+}
+
+.channel-val {
+  color: var(--em-ink);
+
+  font-size: 1.45rem;
+  font-weight: 700;
+  line-height: 1.2;
+}
+
+
+/* WhatsApp */
+
+.channel-card.whatsapp .channel-icon {
+  background-color: var(--em-success-soft);
+  color: var(--em-success);
+}
+
+
+/* Web */
+
+.channel-card.web .channel-icon {
+  background-color: var(--em-primary-soft);
+  color: var(--em-primary);
+}
+
+
+/* Presencial */
+
+.channel-card.presencial .channel-icon {
+  background-color: var(--em-warning-soft);
+  color: var(--em-warning);
+}
+
+
+/* Correo */
+
+.channel-card.correo .channel-icon {
+  background-color: var(--em-action-bg);
+  color: var(--em-action-ink);
+}
+
+
+/* =========================================================
+   ACCESIBILIDAD
+   ========================================================= */
+
+.estadisticas-container button:focus-visible,
+.estadisticas-container select:focus-visible,
+.estadisticas-container input:focus-visible {
+  outline: 3px solid var(--em-primary);
+  outline-offset: 2px;
+}
+
+
+/* =========================================================
+   RESPONSIVE — PANTALLAS MEDIANAS
+   ========================================================= */
+
+@media (max-width: 1100px) {
+
+  .filters-grid {
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+  }
+
+  .date-range-wrapper {
+    grid-column: span 2;
+  }
+
+  .dashboard-grid {
+    grid-template-columns: 1fr;
+  }
+}
+
+
+/* =========================================================
+   RESPONSIVE — TABLETS
+   ========================================================= */
+
+@media (max-width: 768px) {
+
+  .estadisticas-container {
+    padding: 2rem 1.25rem;
+  }
+
+  .section-top {
+    align-items: flex-start;
+  }
+
+  .section-top h1 {
+    font-size: 1.65rem;
+  }
+
+  .stats-grid {
+    gap: 1rem;
+  }
+
+  .stat-card {
+    padding: 1.25rem;
+  }
+
+  .stat-card .value {
+    font-size: 2rem;
+  }
+
+  .dashboard-panel {
+    padding: 1.25rem;
+  }
+}
+
+
+/* =========================================================
+   RESPONSIVE — MÓVILES
+   ========================================================= */
+
+@media (max-width: 700px) {
+
+  .filters-grid {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+
+  .date-range-wrapper {
+    grid-column: span 2;
+  }
+
+}
+
+
+/* =========================================================
+   RESPONSIVE — MÓVILES PEQUEÑOS
+   ========================================================= */
+
+@media (max-width: 560px) {
+
+  .estadisticas-container {
+    padding: 1.5rem 0.9rem;
+  }
+
+  .section-top {
+    flex-direction: column;
+    align-items: stretch;
+    gap: 1rem;
+  }
+
+  .section-top h1 {
+    font-size: 1.5rem;
+  }
+
+  .subtitle {
+    font-size: 0.91rem;
+  }
+
+  .header-actions {
+    width: 100%;
+  }
+
+  .btn-export {
+    width: 100%;
+  }
+
+  .toolbar-filtros {
+    padding: 1rem;
+  }
+
+  .filters-header {
+    align-items: flex-start;
+  }
+
+  .filters-header p {
+    max-width: 240px;
+  }
+
+  .filters-grid {
+    gap: 0.8rem;
+  }
+
+  .filter-field label {
+    font-size: 0.8rem;
+  }
+
+  .estadisticas-container .input-date {
+    font-size: 0.82rem;
+  }
+
+  .date-range-wrapper {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 0.65rem;
+  }
+
+  .btn-clear-filtros {
+    font-size: 0;
+    width: 36px;
+    flex-shrink: 0;
+  }
+
+  .btn-clear-filtros svg {
+    width: 16px;
+    height: 16px;
+  }
+
+  .stats-grid {
+    grid-template-columns: 1fr;
+  }
+
+  .stat-card {
+    padding: 1.2rem;
+  }
+
+  .stat-card.highlight .value {
+    font-size: 1.65rem;
+  }
+
+  .dashboard-grid {
+    gap: 1rem;
+  }
+
+  .dashboard-panel {
+    padding: 1.1rem;
+  }
+
+  .panel-title {
+    font-size: 1.04rem;
+  }
+
+  .panel-subtitle {
+    font-size: 0.82rem;
+  }
+
+  .channels-grid {
+    gap: 0.65rem;
+  }
+
+  .channel-card {
+    min-height: 75px;
+    gap: 0.55rem;
+    padding: 0.65rem;
+  }
+
+  .channel-icon {
+    width: 34px;
+    height: 34px;
+  }
+
+  .channel-icon svg {
+    width: 18px;
+    height: 18px;
+  }
+
+  .channel-name {
+    font-size: 0.68rem;
+  }
+
+  .channel-val {
+    font-size: 1.25rem;
+  }
+
+  .progress-header {
+    font-size: 0.85rem;
+  }
+}
+
+
+/* =========================================================
+   MÓVILES MUY PEQUEÑOS
+   ========================================================= */
+
+@media (max-width: 370px) {
+
+  .filters-grid {
+    grid-template-columns: 1fr;
+  }
+
+  .date-range-wrapper {
+    grid-column: span 1;
+    grid-template-columns: 1fr;
+  }
+
+  .channels-grid {
+    grid-template-columns: 1fr;
+  }
+
+}
+
+
+/* =========================================================
+   REDUCCIÓN DE MOVIMIENTO
+   ========================================================= */
+
+@media (prefers-reduced-motion: reduce) {
+
+  .estadisticas-container *,
+  .estadisticas-container *::before,
+  .estadisticas-container *::after {
+    animation-duration: 0.01ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.01ms !important;
+    scroll-behavior: auto !important;
+  }
+
+}

@@ -3,11 +3,23 @@ import { CommonModule } from '@angular/common';
 import { FormsModule } from '@angular/forms';
 import { ConsultasService } from '../../services/consultas.service';
 import { Consulta } from '../../models';
-
+import {
+  LucideSearch,
+  LucideCircleCheck,
+  LucideMessageCircle,
+  LucideMail,
+  LucideCheck,
+  LucideX
+} from '@lucide/angular';
 @Component({
   selector: 'app-notas',
   standalone: true,
-  imports: [CommonModule, FormsModule],
+  imports: [CommonModule, FormsModule, LucideSearch,
+    LucideCircleCheck,
+    LucideMessageCircle,
+    LucideMail,
+    LucideCheck,
+    LucideX],
   templateUrl: './notas.html',
   styleUrl: './notas.css'
 })

@@ -3,11 +3,12 @@ import { CommonModule } from '@angular/common';
 import { FormBuilder, ReactiveFormsModule, Validators } from '@angular/forms';
 import { CarrerasService } from '../../services/carreras.service';
 import { Carrera, CarreraDTO, ConfirmacionCarrera } from '../../models';
-
+import { LucideArchive, LucideGraduationCap } from '@lucide/angular';
 @Component({
   selector: 'app-carreras',
   standalone: true,
-  imports: [CommonModule, ReactiveFormsModule],
+  imports: [CommonModule, ReactiveFormsModule, LucideArchive,
+    LucideGraduationCap],
   templateUrl: './carreras.html',
   styleUrl: './carreras.css'
 })
@@ -33,6 +34,7 @@ export class Carreras implements OnInit {
 
   form = this.fb.group({
     nombre: ['', [Validators.required, Validators.minLength(3)]],
+    tipo: ['carrera', [Validators.required]],
     codigo: [''],
     duracion_anios: [null as number | null, [Validators.min(1), Validators.max(10)]]
   });
@@ -55,6 +57,7 @@ export class Carreras implements OnInit {
   abrirModal() {
     this.form.reset({
       nombre: '',
+      tipo: 'carrera',
       codigo: '',
       duracion_anios: null
     });
@@ -77,8 +80,9 @@ export class Carreras implements OnInit {
     this.errorMessage.set(null);
 
     const raw = this.form.getRawValue();
-    const payload: CarreraDTO = {
+    const payload = {
       nombre: raw.nombre!.trim(),
+      tipo: raw.tipo!, // <-- NUEVO
       codigo: raw.codigo ? raw.codigo.trim() : null,
       duracion_anios: raw.duracion_anios ? Number(raw.duracion_anios) : null
     };
@@ -101,6 +105,7 @@ export class Carreras implements OnInit {
     this.carreraSeleccionada.set(carrera);
     this.form.reset({
       nombre: carrera.nombre,
+      tipo: carrera.tipo || 'carrera',
       codigo: carrera.codigo || '',
       duracion_anios: carrera.duracion_anios || null
     });
@@ -129,6 +134,7 @@ export class Carreras implements OnInit {
     const raw = this.form.getRawValue();
     const payload = {
       nombre: raw.nombre!.trim(),
+      tipo: raw.tipo!, // <-- NUEVO
       codigo: raw.codigo ? raw.codigo.trim() : null,
       duracion_anios: raw.duracion_anios ? Number(raw.duracion_anios) : null
     };

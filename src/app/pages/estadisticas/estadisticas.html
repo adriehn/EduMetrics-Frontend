@@ -1,0 +1,416 @@
+<div class="estadisticas-container">
+
+    <!-- =====================================================
+       ENCABEZADO
+       ===================================================== -->
+
+    <header class="section-top">
+
+        <div>
+            <h1>Estadísticas</h1>
+            <p class="subtitle">
+                Analizá el rendimiento de consultas procesadas directamente desde el servidor
+            </p>
+        </div>
+
+        <div class="header-actions">
+            <button type="button" class="btn-export" (click)="exportarExcel()"
+                [disabled]="isLoading() || !metricas() || isExporting()">
+                <svg lucideDownload [size]="17" [strokeWidth]="1.8"></svg>
+
+                {{ isExporting() ? 'Preparando informe...' : 'Exportar Excel' }}
+            </button>
+        </div>
+
+    </header>
+
+
+    <!-- =====================================================
+       FILTROS DE ANÁLISIS
+       ===================================================== -->
+
+    <section class="toolbar-filtros">
+
+        <div class="filters-header">
+
+            <div>
+                <span class="filters-kicker">SEGMENTACIÓN</span>
+
+                <h2>Filtros de análisis</h2>
+
+                <p>Personalizá los datos que querés consultar</p>
+            </div>
+
+            @if (
+            filtroCanal() !== 'todos' ||
+            filtroGenero() !== 'todos' ||
+            filtroEdad() !== 'todos' ||
+            filtroTipoCarrera() !== 'todos' ||
+            fechaDesde() ||
+            fechaHasta()
+            ) {
+
+            <button type="button" class="btn-clear-filtros" (click)="limpiarFiltros()">
+                <svg lucideX [size]="15" [strokeWidth]="1.8"></svg>
+                Limpiar filtros
+            </button>
+
+            }
+
+        </div>
+
+
+        <div class="filters-grid">
+
+            <!-- Canal -->
+
+            <div class="filter-field">
+                <label for="filtroCanal">Canal de ingreso</label>
+
+                <select id="filtroCanal" class="input-date" [ngModel]="filtroCanal()"
+                    (ngModelChange)="filtroCanal.set($event); cargarDatos()">
+                    <option value="todos">Todos los canales</option>
+                    <option value="whatsapp">WhatsApp</option>
+                    <option value="web">Web</option>
+                    <option value="presencial">Presencial</option>
+                    <option value="correo">Correo</option>
+                </select>
+            </div>
+
+
+            <!-- Género -->
+
+            <div class="filter-field">
+                <label for="filtroGenero">Género</label>
+
+                <select id="filtroGenero" class="input-date" [ngModel]="filtroGenero()"
+                    (ngModelChange)="filtroGenero.set($event); cargarDatos()">
+                    <option value="todos">Todos</option>
+                    <option value="masculino">Masculino</option>
+                    <option value="femenino">Femenino</option>
+                    <option value="otro">Otro</option>
+                    <option value="prefiero_no_decirlo">Prefiero no decirlo</option>
+                </select>
+            </div>
+
+
+            <!-- Edad -->
+
+            <div class="filter-field">
+                <label for="filtroEdad">Rango de edad</label>
+
+                <select id="filtroEdad" class="input-date" [ngModel]="filtroEdad()"
+                    (ngModelChange)="filtroEdad.set($event); cargarDatos()">
+                    <option value="todos">Todas las edades</option>
+                    <option value="17-25">17 a 25 años</option>
+                    <option value="26-35">26 a 35 años</option>
+                    <option value="36-50">36 a 50 años</option>
+                    <option value="51+">Más de 50 años</option>
+                </select>
+            </div>
+
+
+            <!-- Tipo de programa -->
+
+            <div class="filter-field">
+                <label for="filtroTipoCarrera">Tipo de programa</label>
+
+                <select id="filtroTipoCarrera" class="input-date" [ngModel]="filtroTipoCarrera()"
+                    (ngModelChange)="filtroTipoCarrera.set($event); cargarDatos()">
+                    <option value="todos">Todos los tipos</option>
+                    <option value="carrera">Carrera de Grado</option>
+                    <option value="licenciatura">Licenciatura</option>
+                    <option value="tecnicatura">Tecnicatura</option>
+                    <option value="master">Máster / Posgrado</option>
+                    <option value="diplomatura">Diplomatura</option>
+                    <option value="curso">Curso</option>
+                    <option value="taller">Taller</option>
+                    <option value="seminario">Seminario</option>
+                    <option value="otro">Otro</option>
+                </select>
+            </div>
+
+
+            <!-- Rango de fechas -->
+
+            <div class="date-range-wrapper">
+
+                <div class="filter-field">
+                    <label for="fechaDesde">Fecha desde</label>
+
+                    <input id="fechaDesde" type="date" [ngModel]="fechaDesde()"
+                        (ngModelChange)="fechaDesde.set($event); cargarDatos()" class="input-date" />
+                </div>
+
+
+                <div class="filter-field">
+                    <label for="fechaHasta">Fecha hasta</label>
+
+                    <input id="fechaHasta" type="date" [ngModel]="fechaHasta()" [min]="fechaDesde()"
+                        (ngModelChange)="fechaHasta.set($event); cargarDatos()" class="input-date" />
+                </div>
+
+            </div>
+
+        </div>
+
+    </section>
+
+
+    <!-- =====================================================
+       RESULTADOS
+       ===================================================== -->
+
+    @if (isLoading()) {
+
+    <div class="loading-state">
+
+        <div class="spinner"></div>
+
+        <p>Calculando estadísticas en el servidor...</p>
+
+    </div>
+
+    } @else if (metricas(); as data) {
+
+
+    <!-- =====================================================
+         INDICADORES PRINCIPALES
+         ===================================================== -->
+
+    <section class="stats-grid">
+
+        <!-- Total de consultas -->
+
+        <article class="stat-card">
+
+            <div class="stat-card-top">
+
+                <span class="stat-icon">
+                    <svg lucideClipboardList [size]="22" [strokeWidth]="1.7"></svg>
+                </span>
+
+                <span class="stat-category">
+                    Actividad general
+                </span>
+
+            </div>
+
+            <h3>Total de Consultas</h3>
+
+            <div class="value">
+                {{ data.total }}
+            </div>
+
+            <div class="stat-desc">
+                Consultas en el período seleccionado
+            </div>
+
+        </article>
+
+
+        <!-- Carrera más consultada -->
+
+        <article class="stat-card highlight">
+
+            <div class="stat-card-top">
+
+                <span class="stat-icon">
+                    <svg lucideGraduationCap [size]="22" [strokeWidth]="1.7"></svg>
+                </span>
+
+                <span class="stat-category">
+                    Mayor demanda
+                </span>
+
+            </div>
+
+            <h3>Carrera Más Consultada</h3>
+
+            <div class="value text-truncate" [title]="data.carreraMasConsultada">
+                {{ data.carreraMasConsultada }}
+            </div>
+
+            <div class="stat-desc">
+                {{ data.maxConsultas }} consultas recibidas
+            </div>
+
+        </article>
+
+    </section>
+
+
+    <!-- =====================================================
+         PANELES DE ANÁLISIS
+         ===================================================== -->
+
+    <section class="dashboard-grid">
+
+
+        <!-- DISTRIBUCIÓN POR CARRERA -->
+
+        <article class="dashboard-panel">
+
+            <header class="panel-header">
+
+                <div>
+                    <h3 class="panel-title">
+                        Distribución por Carrera
+                    </h3>
+
+                    <p class="panel-subtitle">
+                        Participación de cada programa en las consultas recibidas
+                    </p>
+                </div>
+
+                <span class="panel-icon">
+                    <svg lucideChartNoAxesCombined [size]="21" [strokeWidth]="1.7"></svg>
+                </span>
+
+            </header>
+
+
+            <div class="progress-list">
+
+                @for (item of data.distribucionCarreras; track item.nombre) {
+
+                <div class="progress-item">
+
+                    <div class="progress-header">
+
+                        <span class="item-name" [title]="item.nombre">
+                            {{ item.nombre }}
+                        </span>
+
+                        <span class="item-count">
+                            {{ item.cantidad }}
+                            <span>({{ item.porcentaje }}%)</span>
+                        </span>
+
+                    </div>
+
+
+                    <div class="progress-track" role="progressbar" [attr.aria-valuenow]="item.porcentaje"
+                        aria-valuemin="0" aria-valuemax="100" [attr.aria-label]="'Consultas de ' + item.nombre">
+                        <div class="progress-bar" [style.width.%]="item.porcentaje"></div>
+                    </div>
+
+                </div>
+
+                }
+
+
+                @if (data.distribucionCarreras.length === 0) {
+
+                <div class="panel-empty">
+
+                    <svg lucideChartNoAxesCombined [size]="26" [strokeWidth]="1.7"></svg>
+
+                    <p>No hay datos para mostrar.</p>
+
+                </div>
+
+                }
+
+            </div>
+
+        </article>
+
+
+        <!-- CANALES DE COMUNICACIÓN -->
+
+        <article class="dashboard-panel">
+
+            <header class="panel-header">
+
+                <div>
+                    <h3 class="panel-title">
+                        Canales de Comunicación
+                    </h3>
+
+                    <p class="panel-subtitle">
+                        Origen de las consultas recibidas
+                    </p>
+                </div>
+
+                <span class="panel-icon">
+                    <svg lucideMessagesSquare [size]="21" [strokeWidth]="1.7"></svg>
+                </span>
+
+            </header>
+
+
+            <div class="channels-grid">
+
+                <!-- WhatsApp -->
+
+                <article class="channel-card whatsapp">
+
+                    <span class="channel-icon">
+                        <svg lucideMessageCircle [size]="21" [strokeWidth]="1.8"></svg>
+                    </span>
+
+                    <div class="channel-info">
+                        <span class="channel-name">WhatsApp</span>
+                        <span class="channel-val">{{ data.canales.whatsapp }}</span>
+                    </div>
+
+                </article>
+
+
+                <!-- Web -->
+
+                <article class="channel-card web">
+
+                    <span class="channel-icon">
+                        <svg lucideGlobe [size]="21" [strokeWidth]="1.8"></svg>
+                    </span>
+
+                    <div class="channel-info">
+                        <span class="channel-name">Web</span>
+                        <span class="channel-val">{{ data.canales.web }}</span>
+                    </div>
+
+                </article>
+
+
+                <!-- Presencial -->
+
+                <article class="channel-card presencial">
+
+                    <span class="channel-icon">
+                        <svg lucideBuilding2 [size]="21" [strokeWidth]="1.8"></svg>
+                    </span>
+
+                    <div class="channel-info">
+                        <span class="channel-name">Presencial</span>
+                        <span class="channel-val">{{ data.canales.presencial }}</span>
+                    </div>
+
+                </article>
+
+
+                <!-- Correo -->
+
+                <article class="channel-card correo">
+
+                    <span class="channel-icon">
+                        <svg lucideMail [size]="21" [strokeWidth]="1.8"></svg>
+                    </span>
+
+                    <div class="channel-info">
+                        <span class="channel-name">Correo</span>
+                        <span class="channel-val">{{ data.canales.correo }}</span>
+                    </div>
+
+                </article>
+
+            </div>
+
+        </article>
+
+    </section>
+
+    }
+
+</div>

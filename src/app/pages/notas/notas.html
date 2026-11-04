@@ -1,150 +1,380 @@
 <div class="notas-container">
+
+  <!-- =====================================================
+       ENCABEZADO
+       ===================================================== -->
+
   <header class="section-header">
-    <div>
+
+    <div class="section-heading">
       <h1>Planilla de Consultas Pendientes</h1>
-      <p class="subtitle">Bitácora de dudas y temas a resolver entre turnos de guardia</p>
+
+      <p class="subtitle">
+        Bitácora de dudas y temas a resolver entre turnos de guardia
+      </p>
     </div>
+
+    <!-- Búsqueda -->
 
     <div class="search-box">
-      <span class="search-icon">🔍</span>
-      <input 
-        type="text" 
-        placeholder="Buscar por ID (ej: EDM-1001) o nombre..." 
-        [value]="terminoBusqueda()" 
-        (input)="onBuscar($event)"
-      />
+
+      <span class="search-icon" aria-hidden="true">
+        <svg lucideSearch [size]="18" [strokeWidth]="1.8"></svg>
+      </span>
+
+      <input type="text" placeholder="Buscar por ID (ej: EDM-1001) o nombre..." [value]="terminoBusqueda()"
+        (input)="onBuscar($event)" aria-label="Buscar consultas pendientes" />
+
     </div>
+
   </header>
 
+
+  <!-- =====================================================
+       CONTENIDO PRINCIPAL
+       ===================================================== -->
+
   @if (isLoading()) {
-    <div class="loading-state">
-      <div class="spinner"></div>
-      <p>Buscando consultas en libro de guardia...</p>
-    </div>
+
+  <!-- Cargando -->
+
+  <div class="loading-state">
+
+    <div class="spinner"></div>
+
+    <p>Buscando consultas en libro de guardia...</p>
+
+  </div>
+
   } @else if (pendientes().length === 0) {
-    <div class="empty-state">
-      <div class="empty-icon">✅</div>
-      <h3>Todo al día</h3>
-      <p>No hay consultas pendientes por resolver en el turno.</p>
+
+  <!-- Sin consultas pendientes -->
+
+  <div class="empty-state">
+
+    <div class="empty-icon" aria-hidden="true">
+      <svg lucideCircleCheck [size]="32" [strokeWidth]="1.7"></svg>
     </div>
+
+    <h3>Todo al día</h3>
+
+    <p>
+      No hay consultas pendientes por resolver en el turno.
+    </p>
+
+  </div>
+
   } @else {
-    <div class="sheet-wrapper">
-      <table class="sheet-table">
-        <thead>
-          <tr>
-            <th class="col-ticket">ID Ticket</th>
-            <th class="col-estudiante">Estudiante / Interesado</th>
-            <th class="col-carrera">Carrera</th>
-            <th class="col-contacto">Contacto</th>
-            <th class="col-observacion">Observación / Asunto a resolver (Editable)</th>
-            <th class="col-acciones">Acción</th>
-          </tr>
-        </thead>
-        <tbody>
-          @for (c of pendientes(); track c.id) {
-            <tr>
-              <td class="col-ticket">
-                <span class="badge-ticket">{{ c.codigo_ticket || 'S/N' }}</span>
-              </td>
-              <td class="col-estudiante">
-                <strong>{{ c.nombre_interesado }}</strong>
-                <span class="tag-canal">{{ c.canal }}</span>
-              </td>
-              <td class="col-carrera">{{ c.carreras?.nombre || '-' }}</td>
-              <td class="col-contacto">
-                @if (c.telefono) {
-                  <button class="btn-wa" (click)="abrirWhatsApp(c.telefono)" title="Abrir WhatsApp">
-                    💬 {{ c.telefono }}
-                  </button>
-                }
-                @if (c.email) {
-                  <small class="email-text">✉️ {{ c.email }}</small>
-                }
-                @if (!c.telefono && !c.email) {
-                  <span class="sin-datos">Sin contacto directo</span>
-                }
-              </td>
-              <td 
-                class="col-observacion cell-editable" 
-                contenteditable="true" 
-                (blur)="guardarNotaInline(c, $event)"
-                title="Hacé clic para editar la nota directamente">
-                {{ c.notas || 'Hacé clic para escribir una observación de turno...' }}
-              </td>
-              <td class="col-acciones">
-                <button 
-                  type="button"
-                  class="btn-resolver" 
-                  (click)="solicitarResolucion(c)" 
-                  title="Dar por resuelta y archivar del turno">
-                  ✓ Resolver
-                </button>
-              </td>
-            </tr>
-          }
-        </tbody>
-      </table>
-    </div>
-  }
 
-  <!-- Modal Confirmar Resolución -->
-  @if (consultaAResolver(); as c) {
-    <div class="modal-backdrop" (click)="cerrarModalResolucion()">
-      <div class="modal-card modal-confirm-card" (click)="$event.stopPropagation()">
-        <header class="modal-header">
-          <h2 class="text-success">Marcar Consulta como Resuelta</h2>
-          <button 
-            type="button" 
-            class="btn-close" 
-            [disabled]="isResolving()" 
-            (click)="cerrarModalResolucion()">
-            ✕
-          </button>
-        </header>
+  <!-- =====================================================
+         PLANILLA DE GUARDIA
+         ===================================================== -->
 
-        @if (errorMessageModal()) {
-          <div class="alert-error">{{ errorMessageModal() }}</div>
+  <div class="sheet-wrapper">
+
+    <table class="sheet-table">
+
+      <thead>
+        <tr>
+
+          <th class="col-ticket">
+            ID Ticket
+          </th>
+
+          <th class="col-estudiante">
+            Estudiante / Interesado
+          </th>
+
+          <th class="col-carrera">
+            Carrera
+          </th>
+
+          <th class="col-contacto">
+            Contacto
+          </th>
+
+          <th class="col-observacion">
+            Observación / Asunto a resolver
+          </th>
+
+          <th class="col-acciones">
+            Acción
+          </th>
+
+        </tr>
+      </thead>
+
+
+      <tbody>
+
+        @for (c of pendientes(); track c.id) {
+
+        <tr>
+
+          <!-- Ticket -->
+
+          <td class="col-ticket">
+
+            <span class="badge-ticket">
+              {{ c.codigo_ticket || 'S/N' }}
+            </span>
+
+          </td>
+
+
+          <!-- Estudiante -->
+
+          <td class="col-estudiante">
+
+            <div class="estudiante-info">
+
+              <strong class="estudiante-nombre">
+                {{ c.nombre_interesado }}
+              </strong>
+
+              <span class="tag-canal">
+                {{ c.canal }}
+              </span>
+
+            </div>
+
+          </td>
+
+
+          <!-- Carrera -->
+
+          <td class="col-carrera">
+
+            <span class="carrera-text">
+              {{ c.carreras?.nombre || '-' }}
+            </span>
+
+          </td>
+
+
+          <!-- Contacto -->
+
+          <td class="col-contacto">
+
+            <div class="contacto-wrapper">
+
+              @if (c.telefono) {
+
+              <button type="button" class="btn-wa" (click)="abrirWhatsApp(c.telefono)"
+                title="Abrir conversación en WhatsApp">
+
+                <svg lucideMessageCircle [size]="16" [strokeWidth]="1.8" aria-hidden="true"></svg>
+
+                <span>{{ c.telefono }}</span>
+
+              </button>
+
+              }
+
+
+              @if (c.email) {
+
+              <div class="email-text">
+
+                <svg lucideMail [size]="15" [strokeWidth]="1.8" aria-hidden="true"></svg>
+
+                <span [title]="c.email">
+                  {{ c.email }}
+                </span>
+
+              </div>
+
+              }
+
+
+              @if (!c.telefono && !c.email) {
+
+              <span class="sin-datos">
+                Sin contacto directo
+              </span>
+
+              }
+
+            </div>
+
+          </td>
+
+
+          <!-- Observación editable -->
+
+          <td class="col-observacion cell-editable" contenteditable="true" role="textbox" aria-multiline="true"
+            aria-label="Observación de la consulta" spellcheck="true" (blur)="guardarNotaInline(c, $event)"
+            title="Hacé clic para editar la nota directamente">{{ c.notas || 'Hacé clic para escribir una observación de
+            turno...' }}</td>
+
+
+          <!-- Acción -->
+
+          <td class="col-acciones">
+
+            <button type="button" class="btn-resolver" (click)="solicitarResolucion(c)"
+              title="Dar por resuelta y archivar del turno">
+
+              <svg lucideCheck [size]="16" [strokeWidth]="2" aria-hidden="true"></svg>
+
+              Resolver
+
+            </button>
+
+          </td>
+
+        </tr>
+
         }
 
-        <div class="modal-confirm-body">
-          <p>
-            ¿Confirmás que querés marcar como contactada/resuelta la consulta de 
-            <strong class="highlight-consulta">{{ c.nombre_interesado }}</strong>?
-          </p>
+      </tbody>
 
-          <div class="ticket-info-box">
-            <div>
-              <span class="ticket-label">Ticket:</span> 
-              <span class="badge-ticket">{{ c.codigo_ticket || 'S/N' }}</span>
-            </div>
-            <div>
-              <span class="ticket-label">Carrera:</span> 
-              <strong>{{ c.carreras?.nombre || '-' }}</strong>
-            </div>
+    </table>
+
+  </div>
+
+  }
+
+
+  <!-- =====================================================
+       MODAL: CONFIRMAR RESOLUCIÓN
+       ===================================================== -->
+
+  @if (consultaAResolver(); as c) {
+
+  <div class="modal-backdrop" (click)="cerrarModalResolucion()">
+
+    <div class="modal-card modal-confirm-card" (click)="$event.stopPropagation()">
+
+      <!-- Encabezado -->
+
+      <header class="modal-header">
+
+        <div class="modal-heading">
+
+          <div class="modal-title-icon" aria-hidden="true">
+            <svg lucideCircleCheck [size]="22" [strokeWidth]="1.8"></svg>
           </div>
 
-          <p class="modal-confirm-hint">
-            La consulta pasará al estado <strong>contactado</strong> y se archivará de esta planilla de turno.
-          </p>
+          <div>
+            <h2 class="text-success">
+              Marcar Consulta como Resuelta
+            </h2>
+
+            <p class="modal-subtitle">
+              Confirmación de cierre de seguimiento
+            </p>
+          </div>
+
         </div>
 
-        <footer class="modal-actions">
-          <button 
-            type="button" 
-            class="btn-cancel" 
-            [disabled]="isResolving()" 
-            (click)="cerrarModalResolucion()">
-            Cancelar
-          </button>
-          <button 
-            type="button" 
-            class="btn-submit-resolver" 
-            [disabled]="isResolving()" 
-            (click)="confirmarResolucion()">
-            {{ isResolving() ? 'Guardando...' : 'Sí, dar por resuelta' }}
-          </button>
-        </footer>
+
+        <button type="button" class="btn-close" aria-label="Cerrar ventana" [disabled]="isResolving()"
+          (click)="cerrarModalResolucion()">
+
+          <svg lucideX [size]="19" [strokeWidth]="1.8"></svg>
+
+        </button>
+
+      </header>
+
+
+      <!-- Error -->
+
+      @if (errorMessageModal()) {
+
+      <div class="alert-error">
+        {{ errorMessageModal() }}
       </div>
+
+      }
+
+
+      <!-- Información -->
+
+      <div class="modal-confirm-body">
+
+        <p>
+          ¿Confirmás que querés marcar como contactada/resuelta
+          la consulta de
+          <strong class="highlight-consulta">
+            {{ c.nombre_interesado }}
+          </strong>?
+        </p>
+
+
+        <!-- Información del ticket -->
+
+        <div class="ticket-info-box">
+
+          <div class="ticket-info-item">
+
+            <span class="ticket-label">
+              Ticket
+            </span>
+
+            <span class="badge-ticket">
+              {{ c.codigo_ticket || 'S/N' }}
+            </span>
+
+          </div>
+
+
+          <div class="ticket-info-item">
+
+            <span class="ticket-label">
+              Carrera
+            </span>
+
+            <strong>
+              {{ c.carreras?.nombre || '-' }}
+            </strong>
+
+          </div>
+
+        </div>
+
+
+        <!-- Aviso -->
+
+        <div class="modal-confirm-hint">
+
+          La consulta pasará al estado
+          <strong>contactado</strong>
+          y se archivará de esta planilla de turno.
+
+        </div>
+
+      </div>
+
+
+      <!-- Acciones -->
+
+      <footer class="modal-actions">
+
+        <button type="button" class="btn-cancel" [disabled]="isResolving()" (click)="cerrarModalResolucion()">
+          Cancelar
+        </button>
+
+
+        <button type="button" class="btn-submit-resolver" [disabled]="isResolving()" (click)="confirmarResolucion()">
+
+          @if (!isResolving()) {
+
+          <svg lucideCheck [size]="16" [strokeWidth]="2" aria-hidden="true"></svg>
+
+          }
+
+          {{ isResolving() ? 'Guardando...' : 'Sí, dar por resuelta' }}
+
+        </button>
+
+      </footer>
+
     </div>
+
+  </div>
+
   }
+
 </div>

@@ -18,6 +18,9 @@ export class Register {
 
   errorMessage = signal<string | null>(null);
   isLoading = signal<boolean>(false);
+  showPassword = signal<boolean>(false);
+
+  currentYear = new Date().getFullYear();
 
   form = this.fb.group({
     nombre: ['', [Validators.required, Validators.minLength(3)]],
@@ -25,7 +28,11 @@ export class Register {
     password: ['', [Validators.required, Validators.minLength(6)]]
   });
 
-  onSubmit() {
+  togglePasswordVisibility(): void {
+    this.showPassword.update(value => !value);
+  }
+
+  onSubmit(): void {
     if (this.form.invalid) {
       this.form.markAllAsTouched();
       return;
@@ -42,8 +49,11 @@ export class Register {
       password: password!
     }).subscribe({
       next: () => {
-        // Logueo automático tras registro exitoso
-        this.authService.login({ email: email!, password: password! }).subscribe({
+        // Inicio de sesión automático después del registro.
+        this.authService.login({
+          email: email!,
+          password: password!
+        }).subscribe({
           next: () => {
             this.isLoading.set(false);
             this.router.navigate(['/carreras']);
@@ -56,7 +66,9 @@ export class Register {
       },
       error: (err) => {
         this.isLoading.set(false);
-        this.errorMessage.set(err.error?.error || 'Error al registrar la institución');
+        this.errorMessage.set(
+          err.error?.error || 'Error al registrar la institución'
+        );
       }
     });
   }

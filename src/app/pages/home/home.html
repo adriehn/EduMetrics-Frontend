@@ -1,47 +1,584 @@
-<section class="hero-section">
-  <div class="hero-content">
-    <span class="badge">Gestión y Analítica Académica</span>
-    <h1>Centralizá la demanda y métricas de tus carreras</h1>
-    <p class="hero-description">
-      EduMetrics permite a instituciones educativas gestionar su oferta académica, 
-      registrar consultas de futuros ingresantes por múltiples canales y analizar tendencias en tiempo real.
-    </p>
 
-    <div class="hero-actions">
-      @if (!authService.currentUser()) {
-        <a routerLink="/registro" class="btn btn-primary">Comenzar Gratis</a>
-        <a routerLink="/login" class="btn btn-outline">Ingresar al Panel</a>
-      } @else {
-        <a routerLink="/carreras" class="btn btn-primary">Ir a mis Carreras</a>
-        <a routerLink="/consultas" class="btn btn-outline">Ver Consultas</a>
-      }
+<main class="home-page">
+
+  <!-- HERO -->
+  <section class="hero-section">
+    <div class="hero-background-grid"></div>
+    <div class="hero-glow hero-glow-one"></div>
+    <div class="hero-glow hero-glow-two"></div>
+
+    <div class="home-container hero-container">
+
+      <div class="hero-copy">
+
+        <div class="eyebrow">
+          <span class="eyebrow-dot"></span>
+          <span>Plataforma de gestión académica</span>
+        </div>
+
+        @if (!authService.currentUser()) {
+          <h1>
+            Entendé la demanda.
+            <span class="hero-highlight">Gestioná mejor.</span>
+          </h1>
+        } @else {
+          <h1>
+            Tu gestión académica,
+            <span class="hero-highlight">en un solo lugar.</span>
+          </h1>
+        }
+
+        <p class="hero-description">
+          Centralizá las consultas de futuros ingresantes, organizá tu oferta
+          académica y transformá los datos de tu institución en información
+          útil para tomar mejores decisiones.
+        </p>
+
+        <div class="hero-actions">
+          @if (!authService.currentUser()) {
+            <a routerLink="/registro" class="button button-primary">
+              Crear cuenta
+              <svg lucideArrowUpRight [size]="19" [strokeWidth]="1.9"></svg>
+            </a>
+
+            <a routerLink="/login" class="button button-secondary">
+              Ingresar a la plataforma
+              <svg lucideArrowRight [size]="18" [strokeWidth]="1.9"></svg>
+            </a>
+          } @else {
+            <a routerLink="/carreras" class="button button-primary">
+              Ir a mis carreras
+              <svg lucideArrowUpRight [size]="19" [strokeWidth]="1.9"></svg>
+            </a>
+
+            <a routerLink="/consultas" class="button button-secondary">
+              Revisar consultas
+              <svg lucideArrowRight [size]="18" [strokeWidth]="1.9"></svg>
+            </a>
+          }
+        </div>
+
+        <div class="hero-footnote">
+          <span class="footnote-icon">
+            <svg lucideShieldCheck [size]="17" [strokeWidth]="1.8"></svg>
+          </span>
+          <span>Información organizada para una gestión más clara.</span>
+        </div>
+
+      </div>
+
+      <!-- VISTA CONCEPTUAL DEL PRODUCTO -->
+      <div class="hero-visual">
+
+        <div class="visual-orbit orbit-one"></div>
+        <div class="visual-orbit orbit-two"></div>
+
+        <div class="floating-label floating-label-top">
+          <span class="floating-icon floating-icon-teal">
+            <svg lucideGraduationCap [size]="19"></svg>
+          </span>
+          <span>
+            <strong>Oferta académica</strong>
+            <small>Programas organizados</small>
+          </span>
+        </div>
+
+        <div class="dashboard-preview">
+
+          <div class="preview-topbar">
+            <div class="preview-brand">
+              <span class="preview-brand-mark">
+                <svg lucideChartNoAxesCombined [size]="17"></svg>
+              </span>
+              <span>EduMetrics</span>
+            </div>
+
+            <span class="preview-status">
+              <span></span>
+              Vista conceptual
+            </span>
+          </div>
+
+          <div class="preview-body">
+
+            <div class="preview-heading">
+              <div>
+                <span class="preview-overline">PANEL INSTITUCIONAL</span>
+                <h2>Resumen de gestión</h2>
+                <p>Una visión organizada de tu actividad.</p>
+              </div>
+
+              <div class="preview-heading-icon">
+                <svg lucideBuilding2 [size]="21" [strokeWidth]="1.7"></svg>
+              </div>
+            </div>
+
+            <div class="preview-metrics">
+
+              <div class="preview-metric">
+                <div class="metric-top">
+                  <span class="metric-icon metric-icon-blue">
+                    <svg lucideGraduationCap [size]="17"></svg>
+                  </span>
+                  <span class="metric-decoration"></span>
+                </div>
+                <strong>—</strong>
+                <span>Programas académicos</span>
+              </div>
+
+              <div class="preview-metric">
+                <div class="metric-top">
+                  <span class="metric-icon metric-icon-green">
+                    <svg lucideMessagesSquare [size]="17"></svg>
+                  </span>
+                  <span class="metric-decoration"></span>
+                </div>
+                <strong>—</strong>
+                <span>Consultas registradas</span>
+              </div>
+
+              <div class="preview-metric">
+                <div class="metric-top">
+                  <span class="metric-icon metric-icon-purple">
+                    <svg lucideChartNoAxesCombined [size]="17"></svg>
+                  </span>
+                  <span class="metric-decoration"></span>
+                </div>
+                <strong>—</strong>
+                <span>Indicadores disponibles</span>
+              </div>
+
+            </div>
+
+            <div class="preview-panels">
+
+              <div class="preview-panel preview-demand">
+                <div class="panel-heading">
+                  <div>
+                    <strong>Demanda académica</strong>
+                    <span>Visualización de actividad</span>
+                  </div>
+                  <span class="panel-menu">···</span>
+                </div>
+
+                <div class="chart-area">
+                  <div class="chart-y-labels">
+                    <span></span>
+                    <span></span>
+                    <span></span>
+                    <span></span>
+                  </div>
+
+                  <div class="chart-content">
+                    <div class="chart-grid-lines">
+                      <span></span>
+                      <span></span>
+                      <span></span>
+                      <span></span>
+                    </div>
+
+                    <div class="chart-bars">
+                      <span class="chart-bar bar-one"></span>
+                      <span class="chart-bar bar-two"></span>
+                      <span class="chart-bar bar-three"></span>
+                      <span class="chart-bar bar-four"></span>
+                      <span class="chart-bar bar-five"></span>
+                      <span class="chart-bar bar-six"></span>
+                      <span class="chart-bar bar-seven"></span>
+                    </div>
+                  </div>
+                </div>
+
+                <div class="chart-legend">
+                  <span></span>
+                  Representación ilustrativa
+                </div>
+              </div>
+
+              <div class="preview-panel preview-channels">
+                <div class="panel-heading">
+                  <div>
+                    <strong>Canales de ingreso</strong>
+                    <span>Registro multicanal</span>
+                  </div>
+                </div>
+
+                <div class="channel-preview-list">
+                  <div class="channel-preview-item">
+                    <span class="channel-dot channel-whatsapp"></span>
+                    <span>WhatsApp</span>
+                    <i></i>
+                  </div>
+
+                  <div class="channel-preview-item">
+                    <span class="channel-dot channel-web"></span>
+                    <span>Web</span>
+                    <i></i>
+                  </div>
+
+                  <div class="channel-preview-item">
+                    <span class="channel-dot channel-presencial"></span>
+                    <span>Presencial</span>
+                    <i></i>
+                  </div>
+                </div>
+
+              </div>
+
+            </div>
+
+            <div class="preview-footer">
+              <span class="preview-footer-icon">
+                <svg lucideCheck [size]="14" [strokeWidth]="2.4"></svg>
+              </span>
+              <span>Gestión, seguimiento y análisis integrados</span>
+            </div>
+
+          </div>
+        </div>
+
+        <div class="floating-label floating-label-bottom">
+          <span class="floating-icon floating-icon-purple">
+            <svg lucideChartNoAxesCombined [size]="19"></svg>
+          </span>
+          <span>
+            <strong>Información útil</strong>
+            <small>Datos para decidir</small>
+          </span>
+        </div>
+
+      </div>
     </div>
-  </div>
-</section>
 
-<section class="features-section">
-  <div class="section-header">
-    <h2>Todo lo que necesitás en un solo lugar</h2>
-    <p>Diseñado para simplificar el seguimiento de admisiones y la toma de decisiones.</p>
-  </div>
+    <div class="hero-bottom-line"></div>
+  </section>
 
-  <div class="features-grid">
-    <article class="feature-card">
-      <div class="feature-icon">📚</div>
-      <h3>Gestión de Carreras</h3>
-      <p>Administrá el catálogo académico de tu institución, configurá códigos, títulos y estados de forma ágil.</p>
-    </article>
 
-    <article class="feature-card">
-      <div class="feature-icon">💬</div>
-      <h3>Registro Multicanal</h3>
-      <p>Centralizá las consultas recibidas por WhatsApp, correo web o de forma presencial sin perder ningún interesado.</p>
-    </article>
+  <!-- FRANJA DE CONCEPTO -->
+  <section class="principles-strip">
+    <div class="home-container principles-inner">
 
-    <article class="feature-card">
-      <div class="feature-icon">📊</div>
-      <h3>Métricas y Estadísticas</h3>
-      <p>Evaluá qué carreras tienen mayor demanda, cuál es la tasa de conversión y qué canal de captación rinde mejor.</p>
-    </article>
-  </div>
-</section>
+      <div class="principle">
+        <span class="principle-number">01</span>
+        <span>Centralizá la información</span>
+      </div>
+
+      <span class="principle-separator"></span>
+
+      <div class="principle">
+        <span class="principle-number">02</span>
+        <span>Organizá cada consulta</span>
+      </div>
+
+      <span class="principle-separator"></span>
+
+      <div class="principle">
+        <span class="principle-number">03</span>
+        <span>Analizá la demanda</span>
+      </div>
+
+    </div>
+  </section>
+
+
+  <!-- FUNCIONALIDADES -->
+  <section class="features-section">
+    <div class="home-container">
+
+      <div class="section-heading">
+        <div class="section-kicker">
+          <span></span>
+          FUNCIONALIDADES
+        </div>
+
+        <h2>
+          Todo conectado.
+          <span>Una gestión más simple.</span>
+        </h2>
+
+        <p>
+          Las herramientas necesarias para organizar el proceso de admisión
+          y comprender mejor el interés por tu oferta académica.
+        </p>
+      </div>
+
+      <div class="features-grid">
+
+        <article class="feature-card feature-card-main">
+          <div class="feature-card-top">
+            <span class="feature-number">01 / ORGANIZACIÓN</span>
+            <span class="feature-icon feature-icon-blue">
+              <svg lucideGraduationCap [size]="24" [strokeWidth]="1.7"></svg>
+            </span>
+          </div>
+
+          <div class="feature-card-content">
+            <h3>Gestión de carreras</h3>
+            <p>
+              Administrá la oferta académica de tu institución. Organizá
+              carreras, programas, títulos, códigos y estados desde un
+              espacio centralizado.
+            </p>
+          </div>
+
+          <div class="feature-card-bottom">
+            <span>Oferta académica ordenada</span>
+            <svg lucideArrowUpRight [size]="19"></svg>
+          </div>
+
+          <div class="feature-decoration feature-decoration-one"></div>
+        </article>
+
+
+        <article class="feature-card feature-card-main">
+          <div class="feature-card-top">
+            <span class="feature-number">02 / SEGUIMIENTO</span>
+            <span class="feature-icon feature-icon-green">
+              <svg lucideMessagesSquare [size]="24" [strokeWidth]="1.7"></svg>
+            </span>
+          </div>
+
+          <div class="feature-card-content">
+            <h3>Consultas centralizadas</h3>
+            <p>
+              Registrá y gestioná los contactos de futuros ingresantes,
+              identificá sus intereses y mantené un seguimiento de cada
+              consulta recibida.
+            </p>
+          </div>
+
+          <div class="feature-card-bottom">
+            <span>Seguimiento multicanal</span>
+            <svg lucideArrowUpRight [size]="19"></svg>
+          </div>
+
+          <div class="feature-decoration feature-decoration-two"></div>
+        </article>
+
+
+        <article class="feature-card feature-card-main">
+          <div class="feature-card-top">
+            <span class="feature-number">03 / ANÁLISIS</span>
+            <span class="feature-icon feature-icon-purple">
+              <svg lucideChartNoAxesCombined [size]="24" [strokeWidth]="1.7"></svg>
+            </span>
+          </div>
+
+          <div class="feature-card-content">
+            <h3>Estadísticas e indicadores</h3>
+            <p>
+              Analizá la demanda por carrera, los canales de ingreso y las
+              características de las consultas para obtener una visión
+              más completa de la actividad institucional.
+            </p>
+          </div>
+
+          <div class="feature-card-bottom">
+            <span>Información para decidir</span>
+            <svg lucideArrowUpRight [size]="19"></svg>
+          </div>
+
+          <div class="feature-decoration feature-decoration-three"></div>
+        </article>
+
+      </div>
+
+    </div>
+  </section>
+
+
+  <!-- FLUJO DE TRABAJO -->
+  <section class="workflow-section">
+    <div class="workflow-glow"></div>
+
+    <div class="home-container workflow-container">
+
+      <div class="workflow-heading">
+        <div class="section-kicker section-kicker-light">
+          <span></span>
+          UN FLUJO INTEGRADO
+        </div>
+
+        <h2>
+          De la consulta
+          <span>a la información.</span>
+        </h2>
+
+        <p>
+          Cada herramienta cumple una función dentro de un mismo proceso:
+          ordenar los datos para facilitar el seguimiento y el análisis.
+        </p>
+      </div>
+
+      <div class="workflow-steps">
+
+        <article class="workflow-step">
+          <div class="workflow-step-top">
+            <span class="workflow-step-number">01</span>
+            <span class="workflow-step-icon">
+              <svg lucideGraduationCap [size]="23" [strokeWidth]="1.7"></svg>
+            </span>
+          </div>
+
+          <h3>Organizá</h3>
+          <p>
+            Definí y mantené actualizada la oferta académica de tu institución.
+          </p>
+        </article>
+
+        <div class="workflow-connector">
+          <span></span>
+          <svg lucideArrowRight [size]="18"></svg>
+        </div>
+
+        <article class="workflow-step">
+          <div class="workflow-step-top">
+            <span class="workflow-step-number">02</span>
+            <span class="workflow-step-icon">
+              <svg lucideClipboardList [size]="23" [strokeWidth]="1.7"></svg>
+            </span>
+          </div>
+
+          <h3>Registrá</h3>
+          <p>
+            Centralizá las consultas y organizá su seguimiento desde un único lugar.
+          </p>
+        </article>
+
+        <div class="workflow-connector">
+          <span></span>
+          <svg lucideArrowRight [size]="18"></svg>
+        </div>
+
+        <article class="workflow-step">
+          <div class="workflow-step-top">
+            <span class="workflow-step-number">03</span>
+            <span class="workflow-step-icon">
+              <svg lucideChartNoAxesCombined [size]="23" [strokeWidth]="1.7"></svg>
+            </span>
+          </div>
+
+          <h3>Analizá</h3>
+          <p>
+            Convertí los registros acumulados en indicadores que ayuden a
+            comprender la demanda.
+          </p>
+        </article>
+
+      </div>
+
+      <div class="workflow-footer">
+        <span class="workflow-footer-line"></span>
+        <span>Una visión conectada de la actividad académica.</span>
+        <span class="workflow-footer-line"></span>
+      </div>
+
+    </div>
+  </section>
+
+
+  <!-- CTA FINAL -->
+  <section class="final-cta-section">
+    <div class="home-container">
+
+      <div class="final-cta-card">
+        <div class="cta-decoration cta-decoration-one"></div>
+        <div class="cta-decoration cta-decoration-two"></div>
+
+        <div class="cta-content">
+          <div class="section-kicker">
+            <span></span>
+            EDUMETRICS
+          </div>
+
+          @if (!authService.currentUser()) {
+            <h2>
+              Una mejor gestión
+              <span>empieza con información clara.</span>
+            </h2>
+
+            <p>
+              Organizá tu oferta académica, centralizá las consultas y empezá
+              a comprender mejor la demanda de tu institución.
+            </p>
+
+            <div class="cta-actions">
+              <a routerLink="/registro" class="button button-primary">
+                Crear cuenta
+                <svg lucideArrowUpRight [size]="19"></svg>
+              </a>
+
+              <a routerLink="/login" class="cta-text-link">
+                Ya tengo una cuenta
+                <svg lucideArrowRight [size]="17"></svg>
+              </a>
+            </div>
+          } @else {
+            <h2>
+              Seguí construyendo
+              <span>una gestión más organizada.</span>
+            </h2>
+
+            <p>
+              Volvé a tu espacio de trabajo y continuá con la gestión
+              de tu institución.
+            </p>
+
+            <div class="cta-actions">
+              <a routerLink="/carreras" class="button button-primary">
+                Ir a mis carreras
+                <svg lucideArrowUpRight [size]="19"></svg>
+              </a>
+
+              <a routerLink="/consultas" class="cta-text-link">
+                Ver consultas
+                <svg lucideArrowRight [size]="17"></svg>
+              </a>
+            </div>
+          }
+        </div>
+
+        <div class="cta-visual">
+          <div class="cta-circle cta-circle-one"></div>
+          <div class="cta-circle cta-circle-two"></div>
+
+          <div class="cta-center-icon">
+            <svg lucideChartNoAxesCombined [size]="43" [strokeWidth]="1.45"></svg>
+          </div>
+
+          <span class="cta-orbit-icon cta-orbit-one">
+            <svg lucideGraduationCap [size]="21"></svg>
+          </span>
+
+          <span class="cta-orbit-icon cta-orbit-two">
+            <svg lucideMessagesSquare [size]="21"></svg>
+          </span>
+
+          <span class="cta-orbit-icon cta-orbit-three">
+            <svg lucideClipboardList [size]="20"></svg>
+          </span>
+        </div>
+
+      </div>
+
+      <footer class="home-footer">
+        <span class="footer-brand">
+          <span class="footer-brand-mark">
+            <svg lucideChartNoAxesCombined [size]="17"></svg>
+          </span>
+          EduMetrics
+        </span>
+
+        <span class="footer-description">
+          Gestión y analítica académica.
+        </span>
+
+        <span class="footer-copyright">
+          © EduMetrics
+        </span>
+      </footer>
+
+    </div>
+  </section>
+
+</main>

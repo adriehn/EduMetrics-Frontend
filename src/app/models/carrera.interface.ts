@@ -8,6 +8,7 @@ export interface Carrera {
   duracion_anios?: number | null;
   activo?: boolean;
   creado_en?: string;
+  tipo?: string;
 }
 
 export interface CarreraDTO {
@@ -15,6 +16,7 @@ export interface CarreraDTO {
   codigo?: string | null;
   duracion_anios?: number | null;
   activo?: boolean;
+  tipo?: string;
 }
 export interface ConfirmacionCarrera {
   carrera: Carrera;
