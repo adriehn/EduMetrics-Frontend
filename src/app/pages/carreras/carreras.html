@@ -9,466 +9,309 @@
 
     <div class="header-actions">
       <div class="search-box">
-        <svg
-          viewBox="0 0 24 24"
-          fill="none"
-          stroke="currentColor"
-          aria-hidden="true">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" aria-hidden="true">
           <circle cx="11" cy="11" r="7"></circle>
           <path d="m20 20-3.5-3.5"></path>
         </svg>
 
-        <input
-          type="text"
-          [value]="terminoBusqueda()"
-          (input)="terminoBusqueda.set($any($event.target).value)"
-          placeholder="Buscar carrera..."
-          aria-label="Buscar carrera" />
+        <input type="text" [value]="terminoBusqueda()" (input)="terminoBusqueda.set($any($event.target).value)"
+          placeholder="Buscar carrera..." aria-label="Buscar carrera" />
 
         @if (terminoBusqueda()) {
-          <button
-            type="button"
-            class="search-clear"
-            (click)="limpiarBusqueda()"
-            aria-label="Limpiar búsqueda">
-            ✕
-          </button>
+        <button type="button" class="search-clear" (click)="limpiarBusqueda()" aria-label="Limpiar búsqueda">
+          ✕
+        </button>
         }
       </div>
 
       @if (pestanaActiva() === 'activas') {
-        <button type="button" class="btn-nueva" (click)="abrirModal()">
-          + Nueva Carrera
-        </button>
+      <button type="button" class="btn-nueva" (click)="abrirModal()">
+        + Nueva Carrera
+      </button>
       }
     </div>
   </header>
 
   <!-- Pestañas -->
   <div class="tabs-nav">
-    <button
-      type="button"
-      class="tab-btn"
-      [class.active]="pestanaActiva() === 'activas'"
+    <button type="button" class="tab-btn" [class.active]="pestanaActiva() === 'activas'"
       (click)="cambiarPestana('activas')">
       Activas
     </button>
 
-    <button
-      type="button"
-      class="tab-btn"
-      [class.active]="pestanaActiva() === 'inactivas'"
+    <button type="button" class="tab-btn" [class.active]="pestanaActiva() === 'inactivas'"
       (click)="cambiarPestana('inactivas')">
       Dadas de Baja
     </button>
   </div>
 
   @if (carrerasService.isLoading()) {
-    <div class="loading-state">
-      <div class="spinner"></div>
-      <p>Cargando carreras...</p>
-    </div>
+  <div class="loading-state">
+    <div class="spinner"></div>
+    <p>Cargando carreras...</p>
+  </div>
   } @else if (carrerasService.carreras().length === 0) {
-    <div class="carreras-empty">
-      <div class="empty-icon" aria-hidden="true">
-        @if (pestanaActiva() === 'activas') {
-          <svg lucideGraduationCap [size]="30" [strokeWidth]="1.7"></svg>
-        } @else {
-          <svg lucideArchive [size]="30" [strokeWidth]="1.7"></svg>
-        }
-      </div>
-
-      <h3>
-        {{
-          pestanaActiva() === 'activas'
-            ? 'No hay carreras activas registradas'
-            : 'No hay carreras dadas de baja'
-        }}
-      </h3>
-
-      <p>
-        {{
-          pestanaActiva() === 'activas'
-            ? 'Comenzá agregando la primera carrera para vincular consultas.'
-            : 'Las carreras que desactives se listarán acá para que puedas reactivarlas cuando quieras.'
-        }}
-      </p>
-
+  <div class="carreras-empty">
+    <div class="empty-icon" aria-hidden="true">
       @if (pestanaActiva() === 'activas') {
-        <button
-          type="button"
-          class="btn-nueva empty-btn"
-          (click)="abrirModal()">
-          Agregar Carrera
-        </button>
+      <svg lucideGraduationCap [size]="30" [strokeWidth]="1.7"></svg>
+      } @else {
+      <svg lucideArchive [size]="30" [strokeWidth]="1.7"></svg>
       }
     </div>
+
+    <h3>
+      {{
+      pestanaActiva() === 'activas'
+      ? 'No hay carreras activas registradas'
+      : 'No hay carreras dadas de baja'
+      }}
+    </h3>
+
+    <p>
+      {{
+      pestanaActiva() === 'activas'
+      ? 'Comenzá agregando la primera carrera para vincular consultas.'
+      : 'Las carreras que desactives se listarán acá para que puedas reactivarlas cuando quieras.'
+      }}
+    </p>
+
+    @if (pestanaActiva() === 'activas') {
+    <button type="button" class="btn-nueva empty-btn" (click)="abrirModal()">
+      Agregar Carrera
+    </button>
+    }
+  </div>
   } @else if (carrerasFiltradas().length === 0) {
-    <div class="carreras-empty carreras-empty-search">
-      <div class="empty-icon" aria-hidden="true">
-        <svg lucideGraduationCap [size]="30" [strokeWidth]="1.7"></svg>
-      </div>
-
-      <h3>No se encontraron carreras</h3>
-
-      <p>
-        No hay resultados que coincidan con
-        <strong>"{{ terminoBusqueda() }}"</strong>.
-      </p>
-
-      <button
-        type="button"
-        class="btn-nueva empty-btn"
-        (click)="limpiarBusqueda()">
-        Limpiar búsqueda
-      </button>
+  <div class="carreras-empty carreras-empty-search">
+    <div class="empty-icon" aria-hidden="true">
+      <svg lucideGraduationCap [size]="30" [strokeWidth]="1.7"></svg>
     </div>
+
+    <h3>No se encontraron carreras</h3>
+
+    <p>
+      No hay resultados que coincidan con
+      <strong>"{{ terminoBusqueda() }}"</strong>.
+    </p>
+
+    <button type="button" class="btn-nueva empty-btn" (click)="limpiarBusqueda()">
+      Limpiar búsqueda
+    </button>
+  </div>
   } @else {
-    <div class="table-wrapper">
-      <table class="carreras-table">
-        <thead>
-          <tr>
-            <th>Código</th>
-            <th>Nombre de la Carrera</th>
-            <th>Duración</th>
-            <th class="th-actions">Acciones</th>
-          </tr>
-        </thead>
+  <div class="table-wrapper">
+    <table class="carreras-table">
+      <thead>
+        <tr>
+          <th>Código</th>
+          <th>Nombre de la Carrera</th>
+          <th>Duración</th>
+          <th class="th-actions">Acciones</th>
+        </tr>
+      </thead>
 
-        <tbody>
-          @for (carrera of carrerasFiltradas(); track carrera.id) {
-            <tr>
-              <td>
-                <span class="badge-code">
-                  {{ carrera.codigo || 'S/C' }}
-                </span>
-              </td>
+      <tbody>
+        @for (carrera of carrerasFiltradas(); track carrera.id) {
+        <tr>
+          <td>
+            <span class="badge-code">
+              {{ carrera.codigo || 'S/C' }}
+            </span>
+          </td>
 
-              <td class="carrera-nombre">
-                {{ carrera.nombre }}
-              </td>
+          <td class="carrera-nombre">
+            {{ carrera.nombre }}
+          </td>
 
-              <td>
-                {{ carrera.duracion ? carrera.duracion : '-' }}
-              </td>
+          <td>
+            {{ carrera.duracion ? carrera.duracion : '-' }}
+          </td>
 
-              <td class="td-actions">
-                @if (pestanaActiva() === 'activas') {
-                  <button
-                    type="button"
-                    class="btn-action btn-info"
-                    (click)="abrirModalInfo(carrera)">
-                    Info
-                  </button>
+          <td class="td-actions">
+            @if (pestanaActiva() === 'activas') {
+            <button type="button" class="btn-action btn-info" (click)="abrirModalInfo(carrera)">
+              Info
+            </button>
 
-                  <button
-                    type="button"
-                    class="btn-action btn-edit"
-                    (click)="abrirModalEdicion(carrera)">
-                    Editar
-                  </button>
+            <button type="button" class="btn-action btn-edit" (click)="abrirModalEdicion(carrera)">
+              Editar
+            </button>
 
-                  <button
-                    type="button"
-                    class="btn-action btn-danger"
-                    (click)="solicitarCambioEstado(carrera, 'baja')">
-                    Dar de baja
-                  </button>
-                } @else {
-                  <button
-                    type="button"
-                    class="btn-action btn-reactivar"
-                    (click)="solicitarCambioEstado(carrera, 'alta')">
-                    Reactivar
-                  </button>
-                }
-              </td>
-            </tr>
-          }
-        </tbody>
-      </table>
-    </div>
-  }
-
-  <!-- Modal Crear Carrera -->
-  @if (mostrarModal()) {
-    <div class="modal-backdrop" (click)="cerrarModal()">
-      <div class="modal-card" (click)="$event.stopPropagation()">
-        <header class="modal-header">
-          <h2>Nueva Carrera</h2>
-          <button
-            type="button"
-            class="btn-close"
-            (click)="cerrarModal()">
-            ✕
-          </button>
-        </header>
-
-        @if (errorMessage()) {
-          <div class="alert-error">{{ errorMessage() }}</div>
-        }
-
-        <form [formGroup]="form" (ngSubmit)="guardarCarrera()">
-          <div class="form-group">
-            <label for="nombre">Nombre de la Carrera *</label>
-            <input
-              id="nombre"
-              type="text"
-              formControlName="nombre"
-              placeholder="Ej: Tecnicatura Universitaria en Programación" />
-
-            @if (
-              form.get('nombre')?.touched &&
-              form.get('nombre')?.hasError('required')
-            ) {
-              <small class="error-text">El nombre es obligatorio.</small>
+            <button type="button" class="btn-action btn-danger" (click)="solicitarCambioEstado(carrera, 'baja')">
+              Dar de baja
+            </button>
+            } @else {
+            <button type="button" class="btn-action btn-reactivar" (click)="solicitarCambioEstado(carrera, 'alta')">
+              Reactivar
+            </button>
             }
-          </div>
-
-          <div class="form-row">
-            <div class="form-group">
-              <label for="codigo">Código / Sigla</label>
-              <input
-                id="codigo"
-                type="text"
-                formControlName="codigo"
-                placeholder="Ej: TUP" />
-            </div>
-
-            <div class="form-group">
-              <label for="duracion">Duración</label>
-              <input
-                id="duracion"
-                type="text"
-                formControlName="duracion"
-                placeholder="Ej: 1 día, 3 meses, 2 años" />
-            </div>
-          </div>
-
-          <div class="form-group">
-            <label for="tipo">Tipo de Programa *</label>
-            <select id="tipo" formControlName="tipo">
-              <option value="carrera">Carrera de Grado</option>
-              <option value="licenciatura">Licenciatura</option>
-              <option value="tecnicatura">Tecnicatura</option>
-              <option value="master">Máster / Posgrado</option>
-              <option value="diplomatura">Diplomatura</option>
-              <option value="curso">Curso</option>
-              <option value="taller">Taller</option>
-              <option value="seminario">Seminario</option>
-              <option value="otro">Otro</option>
-            </select>
-          </div>
-
-          <footer class="modal-actions">
-            <button
-              type="button"
-              class="btn-cancel"
-              (click)="cerrarModal()">
-              Cancelar
-            </button>
-
-            <button
-              type="submit"
-              class="btn-submit"
-              [disabled]="isSubmitting()">
-              {{ isSubmitting() ? 'Guardando...' : 'Crear Carrera' }}
-            </button>
-          </footer>
-        </form>
-      </div>
-    </div>
+          </td>
+        </tr>
+        }
+      </tbody>
+    </table>
+  </div>
   }
 
-  <!-- Modal Editar Carrera -->
-  @if (mostrarModalEdicion()) {
-    <div class="modal-backdrop" (click)="cerrarModalEdicion()">
-      <div class="modal-card" (click)="$event.stopPropagation()">
-        <header class="modal-header">
-          <h2>Editar Carrera</h2>
-          <button
-            type="button"
-            class="btn-close"
-            (click)="cerrarModalEdicion()">
-            ✕
-          </button>
-        </header>
+  <!-- Modal Crear / Editar Carrera -->
+  @if (modoModal()) {
+  <div class="modal-backdrop" (click)="cerrarModal()">
+    <div class="modal-card" (click)="$event.stopPropagation()">
 
-        @if (errorMessage()) {
-          <div class="alert-error">{{ errorMessage() }}</div>
-        }
+      <header class="modal-header">
+        <h2>{{ modoModal() === 'editar' ? 'Editar Carrera' : 'Nueva Carrera' }}</h2>
 
-        <form [formGroup]="form" (ngSubmit)="guardarEdicion()">
-          <div class="form-group">
-            <label for="edit_nombre">Nombre de la Carrera *</label>
-            <input
-              id="edit_nombre"
-              type="text"
-              formControlName="nombre" />
+        <button type="button" class="btn-close" (click)="cerrarModal()">
+          ✕
+        </button>
+      </header>
 
-            @if (
-              form.get('nombre')?.touched &&
-              form.get('nombre')?.hasError('required')
-            ) {
-              <small class="error-text">El nombre es obligatorio.</small>
-            }
-          </div>
+      @if (errorMessage()) {
+      <div class="alert-error">{{ errorMessage() }}</div>
+      }
 
-          <div class="form-row">
-            <div class="form-group">
-              <label for="edit_codigo">Código / Sigla</label>
-              <input
-                id="edit_codigo"
-                type="text"
-                formControlName="codigo" />
-            </div>
+      <form [formGroup]="form" (ngSubmit)="guardarCarrera()">
 
-            <div class="form-group">
-              <label for="edit_duracion">Duración</label>
-              <input
-                id="edit_duracion"
-                type="text"
-                formControlName="duracion"
-                placeholder="Ej: 1 día, 3 meses, 2 años" />
-            </div>
-          </div>
+        <div class="form-group">
+          <label for="nombre">Nombre de la Carrera *</label>
+          <input id="nombre" type="text" formControlName="nombre"
+            [placeholder]="modoModal() === 'crear' ? 'Ej: Tecnicatura Universitaria en Programación' : ''" />
 
-          <footer class="modal-actions">
-            <button
-              type="button"
-              class="btn-cancel"
-              (click)="cerrarModalEdicion()">
-              Cancelar
-            </button>
-
-            <button
-              type="submit"
-              class="btn-submit"
-              [disabled]="isSubmitting()">
-              {{ isSubmitting() ? 'Guardando...' : 'Guardar Cambios' }}
-            </button>
-          </footer>
-        </form>
-      </div>
-    </div>
-  }
-
-  <!-- Modal Confirmación Estado -->
-  @if (carreraAccion(); as accion) {
-    <div class="modal-backdrop" (click)="cerrarModalConfirmacion()">
-      <div
-        class="modal-card modal-confirm-card"
-        (click)="$event.stopPropagation()">
-
-        <header class="modal-header">
-          <h2
-            [class.text-danger]="accion.tipo === 'baja'"
-            [class.text-success]="accion.tipo === 'alta'">
-            {{ accion.tipo === 'alta' ? 'Reactivar Carrera' : 'Dar de Baja Carrera' }}
-          </h2>
-
-          <button
-            type="button"
-            class="btn-close"
-            [disabled]="isProcessing()"
-            (click)="cerrarModalConfirmacion()">
-            ✕
-          </button>
-        </header>
-
-        @if (errorMessage()) {
-          <div class="alert-error">{{ errorMessage() }}</div>
-        }
-
-        <div class="modal-confirm-body">
-          <p>
-            ¿Confirmás que querés dar de
-            <strong>{{ accion.tipo }}</strong> el programa
-            <span class="highlight-carrera">"{{ accion.carrera.nombre }}"</span>?
-          </p>
-
-          @if (accion.tipo === 'baja') {
-            <p class="modal-confirm-hint">
-              Esta carrera ya no aparecerá disponible al crear o filtrar
-              consultas activas. Podés volver a activarla cuando lo necesites.
-            </p>
-          } @else {
-            <p class="modal-confirm-hint">
-              El programa volverá a estar disponible inmediatamente en el
-              formulario de registro de consultas.
-            </p>
+          @if (form.get('nombre')?.touched && form.get('nombre')?.hasError('required')) {
+          <small class="error-text">El nombre es obligatorio.</small>
           }
         </div>
 
+        <div class="form-row">
+          <div class="form-group">
+            <label for="codigo">Código / Sigla</label>
+            <input id="codigo" type="text" formControlName="codigo"
+              [placeholder]="modoModal() === 'crear' ? 'Ej: TUP' : ''" />
+          </div>
+
+          <div class="form-group">
+            <label for="duracion">Duración</label>
+            <input id="duracion" type="text" formControlName="duracion" placeholder="Ej: 1 día, 3 meses, 2 años" />
+          </div>
+        </div>
+
+        <div class="form-group">
+          <label for="tipo">Tipo de Programa *</label>
+          <select id="tipo" formControlName="tipo">
+            <option value="carrera">Carrera de Grado</option>
+            <option value="licenciatura">Licenciatura</option>
+            <option value="tecnicatura">Tecnicatura</option>
+            <option value="master">Máster / Posgrado</option>
+            <option value="diplomatura">Diplomatura</option>
+            <option value="curso">Curso</option>
+            <option value="taller">Taller</option>
+            <option value="seminario">Seminario</option>
+            <option value="otro">Otro</option>
+          </select>
+        </div>
+
         <footer class="modal-actions">
-          <button
-            type="button"
-            class="btn-cancel"
-            [disabled]="isProcessing()"
-            (click)="cerrarModalConfirmacion()">
+          <button type="button" class="btn-cancel" (click)="cerrarModal()">
             Cancelar
           </button>
 
-          <button
-            type="button"
-            [class]="accion.tipo === 'alta' ? 'btn-submit-alta' : 'btn-submit-baja'"
-            [disabled]="isProcessing()"
-            (click)="confirmarCambioEstado()">
-            {{
-              isProcessing()
-                ? 'Procesando...'
-                : (accion.tipo === 'alta' ? 'Sí, reactivar' : 'Sí, dar de baja')
-            }}
+          <button type="submit" class="btn-submit" [disabled]="isSubmitting()">
+            {{ isSubmitting() ? 'Guardando...' : modoModal() === 'editar' ? 'Guardar Cambios' : 'Crear Carrera' }}
           </button>
         </footer>
-      </div>
+
+      </form>
     </div>
+  </div>
+  }
+  <!-- Modal Confirmación Estado Activo de Desactivado-->
+  @if (carreraAccion(); as accion) {
+  <div class="modal-backdrop" (click)="cerrarModalConfirmacion()">
+    <div class="modal-card modal-confirm-card" (click)="$event.stopPropagation()">
+
+      <header class="modal-header">
+        <h2 [class.text-danger]="accion.tipo === 'baja'" [class.text-success]="accion.tipo === 'alta'">
+          {{ accion.tipo === 'alta' ? 'Reactivar Carrera' : 'Dar de Baja Carrera' }}
+        </h2>
+
+        <button type="button" class="btn-close" [disabled]="isProcessing()" (click)="cerrarModalConfirmacion()">
+          ✕
+        </button>
+      </header>
+
+      @if (errorMessage()) {
+      <div class="alert-error">{{ errorMessage() }}</div>
+      }
+
+      <div class="modal-confirm-body">
+        <p>
+          ¿Confirmás que querés dar de
+          <strong>{{ accion.tipo }}</strong> el programa
+          <span class="highlight-carrera">"{{ accion.carrera.nombre }}"</span>?
+        </p>
+
+        @if (accion.tipo === 'baja') {
+        <p class="modal-confirm-hint">
+          Esta carrera ya no aparecerá disponible al crear o filtrar
+          consultas activas. Podés volver a activarla cuando lo necesites.
+        </p>
+        } @else {
+        <p class="modal-confirm-hint">
+          El programa volverá a estar disponible inmediatamente en el
+          formulario de registro de consultas.
+        </p>
+        }
+      </div>
+
+      <footer class="modal-actions">
+        <button type="button" class="btn-cancel" [disabled]="isProcessing()" (click)="cerrarModalConfirmacion()">
+          Cancelar
+        </button>
+
+        <button type="button" [class]="accion.tipo === 'alta' ? 'btn-submit-alta' : 'btn-submit-baja'"
+          [disabled]="isProcessing()" (click)="confirmarCambioEstado()">
+          {{
+          isProcessing()
+          ? 'Procesando...'
+          : (accion.tipo === 'alta' ? 'Sí, reactivar' : 'Sí, dar de baja')
+          }}
+        </button>
+      </footer>
+    </div>
+  </div>
   }
 
   <!-- Modal Info -->
   @if (mostrarModalInfo()) {
-    <div class="modal-backdrop">
-      <div
-        class="modal-card modal-info-card"
-        (click)="$event.stopPropagation()">
+  <div class="modal-backdrop">
+    <div class="modal-card modal-info-card" (click)="$event.stopPropagation()">
 
-        <header class="modal-header">
-          <h2>Detalles: {{ carreraInfoSeleccionada()?.nombre }}</h2>
+      <header class="modal-header">
+        <h2>Detalles: {{ carreraInfoSeleccionada()?.nombre }}</h2>
 
-          <button
-            type="button"
-            class="btn-close"
-            (click)="cerrarInfoSinGuardar()">
-            ✕
-          </button>
-        </header>
+        <button type="button" class="btn-close" (click)="cerrarInfoSinGuardar()">
+          ✕
+        </button>
+      </header>
 
-        <div class="form-group info-group">
-          <textarea
-            class="info-textarea"
-            [formControl]="infoCtrl"
-            placeholder="Anotá acá requisitos, resoluciones, perfiles o cualquier información útil..."
-            (input)="autoResize($event)">
+      <div class="form-group info-group">
+        <textarea class="info-textarea" [formControl]="infoCtrl"
+          placeholder="Anotá acá requisitos, resoluciones, perfiles o cualquier información útil..."
+          (input)="autoResize($event)">
           </textarea>
-        </div>
-
-        <footer class="modal-actions">
-          <button
-            type="button"
-            class="btn-cancel"
-            (click)="cerrarInfoSinGuardar()">
-            Cancelar
-          </button>
-
-          <button
-            type="button"
-            class="btn-submit"
-            (click)="cerrarYGuardarInfo()"
-            [disabled]="guardandoInfo">
-            {{ guardandoInfo ? 'Guardando...' : 'Guardar' }}
-          </button>
-        </footer>
       </div>
+
+      <footer class="modal-actions">
+        <button type="button" class="btn-cancel" (click)="cerrarInfoSinGuardar()">
+          Cancelar
+        </button>
+
+        <button type="button" class="btn-submit" (click)="cerrarYGuardarInfo()" [disabled]="guardandoInfo">
+          {{ guardandoInfo ? 'Guardando...' : 'Guardar' }}
+        </button>
+      </footer>
     </div>
+  </div>
   }
 </div>

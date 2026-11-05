@@ -36,9 +36,9 @@ export class Carreras implements OnInit {
       carrera.duracion?.toLowerCase().includes(termino)
     );
   });
-  // Modales de alta y edición
-  mostrarModal = signal<boolean>(false);
-  mostrarModalEdicion = signal<boolean>(false);
+
+  // Modal de alta y edición
+  modoModal = signal<'crear' | 'editar' | null>(null);
   carreraSeleccionada = signal<Carrera | null>(null);
 
   // Modal de confirmación (Alta / Baja)
@@ -78,20 +78,31 @@ export class Carreras implements OnInit {
     this.carrerasService.obtenerCarreras(soloActivas).subscribe();
   }
 
-  // --- Modal Alta ---
+  // --- Modal Alta / Edición ---
   abrirModal() {
-    this.form.reset({
-      nombre: '',
-      tipo: 'carrera',
-      codigo: '',
-      duracion: ''
-    });
+    this.form.reset({ nombre: '', tipo: 'carrera', codigo: '', duracion: '' });
+    this.carreraSeleccionada.set(null);
     this.errorMessage.set(null);
-    this.mostrarModal.set(true);
+    this.modoModal.set('crear');
+  }
+
+  abrirModalEdicion(carrera: Carrera) {
+    this.form.patchValue({
+      nombre: carrera.nombre,
+      codigo: carrera.codigo,
+      duracion: carrera.duracion,
+      tipo: carrera.tipo
+    });
+
+    this.carreraSeleccionada.set(carrera);
+    this.errorMessage.set(null);
+    this.modoModal.set('editar');
   }
 
   cerrarModal() {
-    this.mostrarModal.set(false);
+    this.modoModal.set(null);
+    this.carreraSeleccionada.set(null);
+    this.form.reset({ nombre: '', tipo: 'carrera', codigo: '', duracion: '' });
     this.errorMessage.set(null);
   }
 
@@ -101,77 +112,44 @@ export class Carreras implements OnInit {
       return;
     }
 
+    const modo = this.modoModal();
+    if (!modo) return;
+
+    const seleccionada = this.carreraSeleccionada();
+
+    if (modo === 'editar' && !seleccionada) return;
+
     this.isSubmitting.set(true);
     this.errorMessage.set(null);
 
     const raw = this.form.getRawValue();
+
     const payload = {
       nombre: raw.nombre!.trim(),
       tipo: raw.tipo!,
-      codigo: raw.codigo ? raw.codigo.trim() : null,
-      duracion: raw.duracion ? raw.duracion.trim() : null
+      codigo: raw.codigo?.trim() || null,
+      duracion: raw.duracion?.trim() || null
     };
 
-    this.carrerasService.crearCarrera(payload).subscribe({
+    const operacion = modo === 'crear'
+      ? this.carrerasService.crearCarrera(payload)
+      : this.carrerasService.actualizarCarrera(seleccionada!.id, payload);
+
+    operacion.subscribe({
       next: () => {
         this.isSubmitting.set(false);
         this.cerrarModal();
-        this.cargarCarreras();
+
+        if (modo === 'crear') {
+          this.cargarCarreras();
+        }
       },
       error: (err) => {
         this.isSubmitting.set(false);
-        this.errorMessage.set(err.error?.error || 'Error al crear la carrera');
-      }
-    });
-  }
-
-  // --- Modal Edición ---
-  abrirModalEdicion(carrera: Carrera) {
-    this.carreraSeleccionada.set(carrera);
-    this.form.reset({
-      nombre: carrera.nombre,
-      tipo: carrera.tipo || 'carrera',
-      codigo: carrera.codigo || '',
-      duracion: carrera.duracion || ''
-    });
-    this.errorMessage.set(null);
-    this.mostrarModalEdicion.set(true);
-  }
-
-  cerrarModalEdicion() {
-    this.mostrarModalEdicion.set(false);
-    this.carreraSeleccionada.set(null);
-    this.errorMessage.set(null);
-  }
-
-  guardarEdicion() {
-    if (this.form.invalid) {
-      this.form.markAllAsTouched();
-      return;
-    }
-
-    const seleccionada = this.carreraSeleccionada();
-    if (!seleccionada) return;
-
-    this.isSubmitting.set(true);
-    this.errorMessage.set(null);
-
-    const raw = this.form.getRawValue();
-    const payload = {
-      nombre: raw.nombre!.trim(),
-      tipo: raw.tipo!,
-      codigo: raw.codigo ? raw.codigo.trim() : null,
-      duracion: raw.duracion ? raw.duracion.trim() : null // 
-    };
-
-    this.carrerasService.actualizarCarrera(seleccionada.id, payload).subscribe({
-      next: () => {
-        this.isSubmitting.set(false);
-        this.cerrarModalEdicion();
-      },
-      error: (err) => {
-        this.isSubmitting.set(false);
-        this.errorMessage.set(err.error?.error || 'Error al actualizar la carrera');
+        this.errorMessage.set(
+          err.error?.error ||
+          `Error al ${modo === 'crear' ? 'crear' : 'actualizar'} la carrera`
+        );
       }
     });
   }

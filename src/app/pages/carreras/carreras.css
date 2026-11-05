@@ -84,7 +84,7 @@
   min-width: 0;
 }
 
-.search-box > svg {
+.search-box>svg {
   position: absolute;
   left: 0.85rem;
   width: 18px;
@@ -350,7 +350,8 @@
   border-radius: 12px;
   box-shadow: var(--em-shadow);
   scrollbar-width: thin;
-scrollbar-color: var(--em-border) transparent;  box-sizing: border-box;
+  scrollbar-color: var(--em-border) transparent;
+  box-sizing: border-box;
   transition:
     background-color 0.2s ease,
     border-color 0.2s ease;
@@ -1177,6 +1178,7 @@ scrollbar-color: var(--em-border) transparent;  box-sizing: border-box;
    ========================================================= */
 
 @media (prefers-reduced-motion: reduce) {
+
   .carreras-container *,
   .carreras-container *::before,
   .carreras-container *::after {
