@@ -34,7 +34,14 @@
             <span class="user-role-badge">Institución Activa</span>
 
             <label class="btn-avatar-upload" for="fileAvatar">
-                📷 Cambiar Foto
+                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"
+                    stroke-linejoin="round" aria-hidden="true">
+                    <path
+                        d="M14 4H10L8.5 7H5a2 2 0 0 0-2 2v10a2 2 0 0 0 2 2h14a2 2 0 0 0 2-2V9a2 2 0 0 0-2-2h-3.5L14 4Z" />
+                    <circle cx="12" cy="13" r="3.5" />
+                </svg>
+
+                <span>Cambiar foto</span>
             </label>
             <input id="fileAvatar" type="file" accept="image/png, image/jpeg, image/webp"
                 (change)="onAvatarChange($event)" class="hidden-file-input" />

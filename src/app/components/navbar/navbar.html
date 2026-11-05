@@ -1,106 +1,196 @@
+
 <header class="navbar">
-  <div class="nav-container">
+    <div class="nav-container">
 
-    <!-- Marca -->
-    <a routerLink="/" class="nav-brand" aria-label="EduMetrics - Inicio">
-      <img src="/logo.png" alt="EduMetrics" class="brand-logo" />
+        <!-- MARCA -->
+        <a routerLink="/" class="nav-brand" aria-label="EduMetrics - Inicio">
 
-      <span class="brand-name">
-        Edu<span class="brand-accent">Metrics</span>
-      </span>
-    </a>
+            <span class="brand-mark">
+                <img src="/logo.png" alt="EduMetrics" class="brand-logo" />
+            </span>
 
+            <span class="brand-copy">
+                <span class="brand-name">
+                    Edu<span class="brand-accent">Metrics</span>
+                </span>
 
-    <!-- Navegación -->
-    @if (authService.currentUser()) {
-    <nav class="nav-links" aria-label="Navegación principal">
-      <a routerLink="/carreras" routerLinkActive="active" ariaCurrentWhenActive="page">
-        Carreras
-      </a>
+                <span class="brand-caption">
+                    GESTIÓN INSTITUCIONAL
+                </span>
+            </span>
 
-      <a routerLink="/consultas" routerLinkActive="active" ariaCurrentWhenActive="page">
-        Consultas
-      </a>
+        </a>
 
-      <a routerLink="/notas" routerLinkActive="active" ariaCurrentWhenActive="page">
-        Notas de Guardia
-      </a>
+        <!-- NAVEGACIÓN -->
+        @if (authService.currentUser()) {
+            <nav class="nav-links" aria-label="Navegación principal">
 
-      <a routerLink="/estadisticas" routerLinkActive="active" ariaCurrentWhenActive="page">
-        Estadísticas
-      </a>
-      <a routerLink="/plantillas" routerLinkActive="active" ariaCurrentWhenActive="page">
-        Plantillas
-      </a>
+                <a routerLink="/carreras"
+                    routerLinkActive="active"
+                    ariaCurrentWhenActive="page">
+                    Carreras
+                </a>
 
-    </nav>
-    }
+                <a routerLink="/consultas"
+                    routerLinkActive="active"
+                    ariaCurrentWhenActive="page">
+                    Consultas
+                </a>
 
+                <a routerLink="/notas"
+                    routerLinkActive="active"
+                    ariaCurrentWhenActive="page">
+                    Notas de Guardia
+                </a>
 
-    <!-- Acciones -->
-    <div class="nav-actions">
+                <a routerLink="/estadisticas"
+                    routerLinkActive="active"
+                    ariaCurrentWhenActive="page">
+                    Estadísticas
+                </a>
 
-      <!-- Selector de tema -->
-      <button type="button" class="theme-toggle" (click)="themeService.toggleTheme()" [attr.aria-label]="
-          themeService.theme() === 'dark'
-            ? 'Activar modo claro'
-            : 'Activar modo oscuro'
-        " [attr.title]="
-          themeService.theme() === 'dark'
-            ? 'Cambiar a modo claro'
-            : 'Cambiar a modo oscuro'
-        " [attr.aria-pressed]="themeService.theme() === 'dark'">
-        <span aria-hidden="true" class="theme-icon">
-          {{ themeService.theme() === 'dark' ? '☀' : '☾' }}
-        </span>
-      </button>
+                <a routerLink="/plantillas"
+                    routerLinkActive="active"
+                    ariaCurrentWhenActive="page">
+                    Plantillas
+                </a>
 
-
-      <!-- Usuario no autenticado -->
-      @if (!authService.currentUser()) {
-
-      <a routerLink="/login" class="btn btn-login">
-        Iniciar Sesión
-      </a>
-
-      <a routerLink="/registro" class="btn btn-register">
-        Registrarse
-      </a>
-
-      } @else {
-
-      <!-- Usuario autenticado -->
-      <a routerLink="/perfil" routerLinkActive="user-badge-active" ariaCurrentWhenActive="page" class="user-badge"
-        title="Ir a Mi Perfil">
-
-        @if (authService.currentUser()?.avatar_url) {
-
-        <img [src]="authService.currentUser()?.avatar_url" alt="Avatar" class="user-avatar-img" />
-
-        } @else {
-
-        <span class="user-avatar-initials">
-          {{
-          authService.currentUser()?.nombre?.substring(0, 2)?.toUpperCase() || 'ED'
-          }}
-        </span>
-
+            </nav>
         }
 
-        <span class="user-name">
-          {{ authService.currentUser()?.nombre }}
-        </span>
+        <!-- ACCIONES -->
+        <div class="nav-actions">
 
-      </a>
+            <!-- SELECTOR DE TEMA -->
+            <button
+                type="button"
+                class="theme-toggle"
+                (click)="themeService.toggleTheme()"
+                [attr.aria-label]="
+                    themeService.theme() === 'dark'
+                        ? 'Activar modo claro'
+                        : 'Activar modo oscuro'
+                "
+                [attr.title]="
+                    themeService.theme() === 'dark'
+                        ? 'Cambiar a modo claro'
+                        : 'Cambiar a modo oscuro'
+                "
+                [attr.aria-pressed]="themeService.theme() === 'dark'">
 
+                <span class="theme-icon" aria-hidden="true">
 
-      <!-- Cerrar sesión -->
-      <button type="button" (click)="authService.logout()" class="btn btn-logout">
-        Cerrar Sesión
-      </button>
+                    @if (themeService.theme() === 'dark') {
+                        <svg viewBox="0 0 24 24" fill="none"
+                            stroke="currentColor" stroke-width="1.8">
+                            <circle cx="12" cy="12" r="4"/>
+                            <path d="M12 2v2M12 20v2M4.93 4.93l1.42 1.42M17.65 17.65l1.42 1.42M2 12h2M20 12h2M4.93 19.07l1.42-1.42M17.65 6.35l1.42-1.42"/>
+                        </svg>
+                    } @else {
+                        <svg viewBox="0 0 24 24" fill="none"
+                            stroke="currentColor" stroke-width="1.8">
+                            <path d="M20.5 15.5A8.5 8.5 0 0 1 8.5 3.5 8.5 8.5 0 1 0 20.5 15.5Z"/>
+                        </svg>
+                    }
 
-      }
+                </span>
+            </button>
+
+            <!-- USUARIO NO AUTENTICADO -->
+            @if (!authService.currentUser()) {
+
+                <a routerLink="/login" class="btn btn-login">
+                    Iniciar sesión
+                </a>
+
+                <a routerLink="/registro" class="btn btn-register">
+                    Registrarse
+                </a>
+
+            } @else {
+
+                <!-- IDENTIDAD INSTITUCIONAL -->
+                <a
+                    routerLink="/perfil"
+                    routerLinkActive="user-badge-active"
+                    ariaCurrentWhenActive="page"
+                    class="user-badge"
+                    title="Administrar perfil institucional">
+
+                    <span class="user-avatar-frame">
+
+                        @if (authService.currentUser()?.avatar_url) {
+
+                            <img
+                                [src]="authService.currentUser()?.avatar_url"
+                                alt="Avatar institucional"
+                                class="user-avatar-img" />
+
+                        } @else {
+
+                            <span class="user-avatar-initials">
+                                {{
+                                    authService.currentUser()?.nombre
+                                        ?.substring(0, 2)
+                                        ?.toUpperCase() || 'ED'
+                                }}
+                            </span>
+
+                        }
+
+                    </span>
+
+                    <span class="user-identity">
+
+                        <span class="user-label">
+                            INSTITUCIÓN
+                        </span>
+
+                        <span class="user-name">
+                            {{ authService.currentUser()?.nombre }}
+                        </span>
+
+                    </span>
+
+                    <svg class="user-chevron"
+                        viewBox="0 0 24 24"
+                        fill="none"
+                        stroke="currentColor"
+                        stroke-width="1.8"
+                        aria-hidden="true">
+                        <path d="m9 18 6-6-6-6"/>
+                    </svg>
+
+                </a>
+
+                <!-- SEPARADOR -->
+                <span class="actions-divider" aria-hidden="true"></span>
+
+                <!-- CERRAR SESIÓN -->
+                <button
+                    type="button"
+                    (click)="authService.logout()"
+                    class="btn-logout"
+                    title="Cerrar sesión"
+                    aria-label="Cerrar sesión">
+
+                    <svg viewBox="0 0 24 24" fill="none"
+                        stroke="currentColor" stroke-width="1.8"
+                        aria-hidden="true">
+                        <path d="M10 17l5-5-5-5"/>
+                        <path d="M15 12H3"/>
+                        <path d="M12 3h6a2 2 0 0 1 2 2v14a2 2 0 0 1-2 2h-6"/>
+                    </svg>
+
+                    <span class="logout-label">
+                        Cerrar sesión
+                    </span>
+
+                </button>
+
+            }
+
+        </div>
 
     </div>
-  </div>
 </header>

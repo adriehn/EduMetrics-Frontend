@@ -1,101 +1,155 @@
-/* =========================================================
-   EDUMETRICS — NAVBAR
-   Diseño moderno corporativo / ejecutivo
-   Compatible con modo claro y oscuro
-   ========================================================= */
+:host {
+  display: block;
+  position: relative;
+  z-index: 1000;
+}
 
-
-/* =========================================================
-   BARRA PRINCIPAL
-   ========================================================= */
+/* =========================================
+   NAVBAR PRINCIPAL
+========================================= */
 
 .navbar {
   position: sticky;
   top: 0;
   z-index: 1000;
+  isolation: isolate;
 
-  background-color: var(--em-surface-raised);
-  background-color: color-mix(in srgb,
-      var(--em-surface-raised) 94%,
+  background: color-mix(in srgb,
+      var(--em-surface-raised) 95%,
       transparent);
 
   border-bottom: 1px solid var(--em-border);
-  box-shadow: var(--em-shadow);
 
-  backdrop-filter: blur(12px);
-  -webkit-backdrop-filter: blur(12px);
+  box-shadow:
+    0 4px 20px rgba(10, 30, 55, .055);
+
+  backdrop-filter: blur(16px);
+  -webkit-backdrop-filter: blur(16px);
 
   transition:
-    background-color 0.2s ease,
-    border-color 0.2s ease;
+    background .2s ease,
+    border-color .2s ease;
 }
 
+/* Línea de identidad institucional */
+
+.navbar::before {
+  position: absolute;
+  top: 0;
+  left: 0;
+  right: 0;
+
+  height: 3px;
+
+  background: var(--em-primary);
+  opacity: 1;
+
+  content: "";
+}
+
+/* =========================================
+   CONTENEDOR
+========================================= */
+
 .nav-container {
-  width: 100%;
-  max-width: 1200px;
-  min-height: 68px;
-
-  margin: 0 auto;
-  padding: 0.7rem 1.5rem;
-
   display: flex;
   align-items: center;
   justify-content: space-between;
-  gap: 1.5rem;
+  gap: 24px;
 
-  box-sizing: border-box;
+  width: 100%;
+  max-width: 1500px;
+  min-height: 82px;
+
+  margin: 0 auto;
+  padding: 9px 30px;
 }
 
-
-/* =========================================================
-   MARCA Y LOGO
-   ========================================================= */
+/* =========================================
+   MARCA
+========================================= */
 
 .nav-brand {
   display: flex;
   align-items: center;
-  gap: 0.65rem;
+  gap: 12px;
 
   flex-shrink: 0;
 
+  color: var(--em-ink);
   text-decoration: none;
+}
+
+.brand-mark {
+  display: grid;
+  place-items: center;
+
+  width: 49px;
+  height: 49px;
+  flex-shrink: 0;
+
+  background: var(--em-primary-soft);
+  border: 1px solid var(--em-border);
+  border-radius: 13px;
+
+  box-shadow:
+    0 2px 7px rgba(15, 35, 55, .06);
+
+  transition:
+    background .2s ease,
+    transform .2s ease,
+    border-color .2s ease;
+}
+
+.nav-brand:hover .brand-mark {
+  transform: translateY(-1px);
+  border-color: var(--em-border-strong);
 }
 
 .brand-logo {
   display: block;
-
-  width: auto;
-  height: 56px;
-
+  width: 38px;
+  height: 38px;
   object-fit: contain;
 }
 
+.brand-copy {
+  display: flex;
+  flex-direction: column;
+  gap: 3px;
+}
+
 .brand-name {
-  margin: 0;
-
   color: var(--em-ink);
-
-  font-size: 1.3rem;
-  font-weight: 750;
-  letter-spacing: -0.035em;
-
-  transition: color 0.2s ease;
+  font-size: 24px;
+  font-weight: 780;
+  line-height: 1;
+  letter-spacing: -.9px;
 }
 
 .brand-accent {
   color: var(--em-primary);
 }
 
+.brand-caption {
+  color: var(--em-muted);
+  font-size: 8px;
+  font-weight: 750;
+  letter-spacing: 1.45px;
+}
 
-/* =========================================================
+/* =========================================
    NAVEGACIÓN
-   ========================================================= */
+========================================= */
 
 .nav-links {
   display: flex;
   align-items: center;
   justify-content: center;
-  gap: 0.3rem;
+  gap: 3px;
+
+  min-width: 0;
+  margin: 0 auto;
 }
 
 .nav-links a {
@@ -103,84 +157,135 @@
 
   display: inline-flex;
   align-items: center;
+  justify-content: center;
 
-  padding: 0.6rem 0.85rem;
+  min-height: 42px;
+  padding: 0 12px;
 
   color: var(--em-muted);
-  background-color: transparent;
+  background: transparent;
 
-  border-radius: 6px;
+  border: 1px solid transparent;
+  border-radius: 9px;
 
   font-family: inherit;
-  font-size: 0.88rem;
-  font-weight: 600;
+  font-size: 13px;
+  font-weight: 630;
 
   text-decoration: none;
   white-space: nowrap;
 
   transition:
-    color 0.18s ease,
-    background-color 0.18s ease;
+    color .18s ease,
+    background .18s ease,
+    border-color .18s ease;
 }
 
 .nav-links a:hover {
   color: var(--em-ink);
-  background-color: var(--em-surface-hover);
+  background: var(--em-surface-hover);
 }
 
 .nav-links a.active {
   color: var(--em-primary);
-  background-color: var(--em-primary-soft);
+  background: var(--em-primary-soft);
+  border-color: var(--em-border);
 }
 
 .nav-links a.active::after {
-  content: '';
-
   position: absolute;
-  bottom: 0.2rem;
-  left: 0.85rem;
-  right: 0.85rem;
+  bottom: -1px;
+  left: 15px;
+  right: 15px;
 
   height: 2px;
 
-  background-color: var(--em-primary);
-  border-radius: 2px;
+  background: var(--em-primary);
+  border-radius: 3px 3px 0 0;
+
+  content: "";
 }
 
-
-/* =========================================================
+/* =========================================
    ACCIONES
-   ========================================================= */
+========================================= */
 
 .nav-actions {
   display: flex;
   align-items: center;
   justify-content: flex-end;
-  gap: 0.65rem;
+  gap: 11px;
 
   flex-shrink: 0;
 }
 
+/* =========================================
+   SELECTOR DE TEMA
+========================================= */
 
-/* =========================================================
-   BOTONES GENERALES
-   ========================================================= */
+.theme-toggle {
+  display: grid;
+  place-items: center;
+
+  width: 40px;
+  height: 40px;
+  flex-shrink: 0;
+
+  padding: 0;
+
+  color: var(--em-muted);
+  background: var(--em-surface);
+  border: 1px solid var(--em-border);
+  border-radius: 11px;
+
+  cursor: pointer;
+
+  transition:
+    color .2s ease,
+    background .2s ease,
+    border-color .2s ease,
+    transform .2s ease;
+}
+
+.theme-toggle:hover {
+  color: var(--em-primary);
+  background: var(--em-primary-soft);
+  border-color: var(--em-border-strong);
+  transform: translateY(-1px);
+}
+
+.theme-toggle:active {
+  transform: scale(.94);
+}
+
+.theme-icon {
+  display: grid;
+  place-items: center;
+}
+
+.theme-icon svg {
+  width: 19px;
+  height: 19px;
+}
+
+/* =========================================
+   BOTONES DE AUTENTICACIÓN
+========================================= */
 
 .navbar .btn {
   display: inline-flex;
   align-items: center;
   justify-content: center;
-  gap: 0.45rem;
 
-  min-height: 36px;
-  padding: 0.55rem 1rem;
+  min-height: 39px;
+  padding: 0 15px;
 
   border: 1px solid transparent;
-  border-radius: 6px;
+  border-radius: 9px;
 
   font-family: inherit;
-  font-size: 0.84rem;
-  font-weight: 600;
+  font-size: 12px;
+  font-weight: 680;
 
   text-decoration: none;
   white-space: nowrap;
@@ -188,369 +293,494 @@
   cursor: pointer;
 
   transition:
-    color 0.18s ease,
-    background-color 0.18s ease,
-    border-color 0.18s ease,
-    box-shadow 0.18s ease;
+    background .18s ease,
+    color .18s ease,
+    border-color .18s ease,
+    transform .18s ease;
 }
-
-
-/* Iniciar sesión */
 
 .btn-login {
   color: var(--em-ink);
-  background-color: transparent;
-
+  background: var(--em-surface);
   border-color: var(--em-border-strong) !important;
 }
 
 .btn-login:hover {
-  background-color: var(--em-surface-hover);
+  color: var(--em-primary);
+  background: var(--em-primary-soft);
   border-color: var(--em-primary) !important;
 }
 
-
-/* Registrarse */
-
 .btn-register {
-  color: #ffffff;
-  background-color: var(--em-primary);
+  color: #fff;
+  background: var(--em-primary);
   border-color: var(--em-primary) !important;
+  box-shadow: 0 3px 9px rgba(15, 35, 55, .10);
 }
 
 .btn-register:hover {
-  background-color: var(--em-primary-hover);
+  background: var(--em-primary-hover);
   border-color: var(--em-primary-hover) !important;
-
-  box-shadow: 0 3px 9px rgba(52, 126, 128, 0.15);
+  transform: translateY(-1px);
 }
 
-
-/* =========================================================
-   SELECTOR DE TEMA
-   ========================================================= */
-
-.theme-toggle {
-  display: inline-flex;
-  align-items: center;
-  justify-content: center;
-
-  width: 38px;
-  height: 38px;
-  flex-shrink: 0;
-
-  padding: 0;
-
-  color: var(--em-ink);
-  background-color: var(--em-surface);
-  border: 1px solid var(--em-border);
-  border-radius: 7px;
-
-  font-family: inherit;
-  font-size: 1.2rem;
-  line-height: 1;
-
-  cursor: pointer;
-
-  transition:
-    background-color 0.2s ease,
-    color 0.2s ease,
-    border-color 0.2s ease,
-    transform 0.2s ease;
-}
-
-.theme-toggle:hover {
-  color: var(--em-primary);
-  background-color: var(--em-primary-soft);
-  border-color: var(--em-primary);
-}
-
-.theme-toggle:active {
-  transform: scale(0.94);
-}
-
-
-/* =========================================================
-   USUARIO AUTENTICADO
-   ========================================================= */
+/* =========================================
+   IDENTIDAD INSTITUCIONAL
+========================================= */
 
 .user-badge {
-  display: inline-flex;
+  display: flex;
   align-items: center;
-  gap: 0.6rem;
+  gap: 11px;
 
-  padding: 0.25rem 0.8rem 0.25rem 0.3rem;
+  min-width: 0;
+  max-width: 245px;
+  padding: 5px 11px 5px 6px;
 
-  background-color: var(--em-surface-hover);
+  color: var(--em-ink);
+  background: var(--em-surface);
   border: 1px solid var(--em-border);
-  border-radius: 999px;
+  border-radius: 12px;
 
   text-decoration: none;
   cursor: pointer;
 
   transition:
-    background-color 0.18s ease,
-    border-color 0.18s ease;
+    background .2s ease,
+    border-color .2s ease,
+    box-shadow .2s ease,
+    transform .2s ease;
 }
 
 .user-badge:hover,
 .user-badge.user-badge-active {
-  background-color: var(--em-primary-soft);
+  background: var(--em-primary-soft);
   border-color: var(--em-border-strong);
+  box-shadow: 0 3px 11px rgba(15, 35, 55, .06);
 }
 
+.user-badge:hover {
+  transform: translateY(-1px);
+}
+
+/* Marco del avatar */
+
+.user-avatar-frame {
+  display: grid;
+  place-items: center;
+
+  width: 39px;
+  height: 39px;
+  flex-shrink: 0;
+
+  overflow: hidden;
+
+  background: var(--em-primary-soft);
+  border: 2px solid var(--em-surface);
+  outline: 1px solid var(--em-border-strong);
+  border-radius: 10px;
+}
 
 /* Avatar con imagen */
 
 .user-avatar-img {
   display: block;
-  flex-shrink: 0;
-
-  width: 32px;
-  height: 32px;
-
-  border: 2px solid var(--em-primary);
-  border-radius: 50%;
-
+  width: 100%;
+  height: 100%;
   object-fit: cover;
 }
-
 
 /* Avatar con iniciales */
 
 .user-avatar-initials {
-  display: flex;
-  align-items: center;
-  justify-content: center;
-  flex-shrink: 0;
+  display: grid;
+  place-items: center;
 
-  width: 32px;
-  height: 32px;
+  width: 100%;
+  height: 100%;
 
-  background-color: var(--em-primary);
-  border-radius: 50%;
+  color: #fff;
+  background: linear-gradient(145deg,
+      var(--em-primary),
+      var(--em-primary-hover));
 
-  color: #ffffff;
-
-  font-size: 0.75rem;
-  font-weight: 700;
-  letter-spacing: 0.4px;
+  font-size: 12px;
+  font-weight: 750;
+  letter-spacing: .3px;
 }
 
+/* Nombre y etiqueta */
 
-/* Nombre */
+.user-identity {
+  display: flex;
+  flex-direction: column;
+  gap: 3px;
+
+  min-width: 0;
+}
+
+.user-label {
+  color: var(--em-muted);
+  font-size: 8px;
+  font-weight: 780;
+  letter-spacing: 1px;
+}
 
 .user-name {
-  max-width: 150px;
+  max-width: 155px;
   overflow: hidden;
 
   color: var(--em-ink);
-
-  font-size: 0.82rem;
-  font-weight: 600;
+  font-size: 12px;
+  font-weight: 720;
+  line-height: 1.3;
 
   text-overflow: ellipsis;
   white-space: nowrap;
 }
 
+.user-chevron {
+  width: 15px;
+  height: 15px;
+  flex-shrink: 0;
 
-/* =========================================================
+  margin-left: 2px;
+  color: var(--em-muted);
+
+  transition:
+    color .2s ease,
+    transform .2s ease;
+}
+
+.user-badge:hover .user-chevron {
+  color: var(--em-primary);
+  transform: translateX(2px);
+}
+
+/* =========================================
+   SEPARADOR DE ACCIONES
+========================================= */
+
+.actions-divider {
+  width: 1px;
+  height: 31px;
+  flex-shrink: 0;
+  background: var(--em-border-strong);
+}
+
+/* =========================================
    CERRAR SESIÓN
-   ========================================================= */
+========================================= */
 
 .btn-logout {
-  padding: 0.45rem 0.75rem !important;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 8px;
 
-  color: var(--em-danger);
-  background-color: transparent;
+  min-height: 40px;
+  padding: 0 12px;
 
-  border-color: transparent !important;
+  color: var(--em-muted);
+  background: transparent;
+  border: 1px solid transparent;
+  border-radius: 9px;
+
+  font-family: inherit;
+  font-size: 11px;
+  font-weight: 680;
+
+  white-space: nowrap;
+  cursor: pointer;
+
+  transition:
+    color .18s ease,
+    background .18s ease,
+    border-color .18s ease;
+}
+
+.btn-logout svg {
+  width: 17px;
+  height: 17px;
+  flex-shrink: 0;
 }
 
 .btn-logout:hover {
   color: var(--em-danger);
-  background-color: var(--em-danger-soft);
-  border-color: var(--em-border) !important;
+  background: var(--em-danger-soft);
+  border-color: var(--em-border);
 }
 
-
-/* =========================================================
-   ACCESIBILIDAD
-   ========================================================= */
+/* =========================================
+   FOCUS
+========================================= */
 
 .navbar button:focus-visible,
 .navbar a:focus-visible {
-  outline: 3px solid rgba(52, 126, 128, 0.35);
+  outline: 3px solid var(--em-primary-soft);
   outline-offset: 3px;
 }
 
+/* =========================================
+   LAPTOPS
+========================================= */
 
-/* =========================================================
-   TABLETS
-   ========================================================= */
-
-@media (max-width: 900px) {
+@media (max-width: 1200px) {
   .nav-container {
-    gap: 1rem;
+    gap: 15px;
+    padding-right: 21px;
+    padding-left: 21px;
   }
 
   .nav-links {
-    gap: 0.1rem;
+    gap: 0;
   }
 
   .nav-links a {
-    padding: 0.55rem 0.6rem;
-    font-size: 0.84rem;
-  }
-
-  .user-name {
-    max-width: 110px;
-  }
-}
-
-
-/* =========================================================
-   MÓVILES
-   ========================================================= */
-
-@media (max-width: 768px) {
-  .nav-container {
-    flex-wrap: wrap;
-    gap: 0.75rem;
-
-    padding: 0.7rem 1rem;
-  }
-
-  .nav-brand {
-    margin-right: auto;
-  }
-
-  .brand-logo {
-    height: 46px;
-  }
-
-  .brand-name {
-    font-size: 1.2rem;
+    padding-right: 9px;
+    padding-left: 9px;
+    font-size: 12px;
   }
 
   .nav-actions {
-    gap: 0.5rem;
+    gap: 8px;
+  }
+
+  .user-badge {
+    max-width: 205px;
+  }
+
+  .user-name {
+    max-width: 120px;
+  }
+
+  .logout-label {
+    display: none;
+  }
+
+  .btn-logout {
+    width: 40px;
+    padding: 0;
+  }
+}
+
+/* =========================================
+   TABLET
+========================================= */
+
+@media (max-width: 1000px) {
+  .nav-container {
+    flex-wrap: wrap;
+    justify-content: space-between;
+    gap: 0 15px;
+    padding-top: 10px;
+    padding-bottom: 0;
+  }
+
+  .nav-brand {
+    min-height: 62px;
+  }
+
+  .nav-actions {
+    min-height: 62px;
+    margin-left: auto;
   }
 
   .nav-links {
     order: 3;
+    flex: 0 0 100%;
 
-    width: 100%;
-    justify-content: space-around;
+    justify-content: center;
 
-    padding-top: 0.45rem;
-
+    padding: 7px 0 9px;
     border-top: 1px solid var(--em-border);
   }
 
   .nav-links a {
-    justify-content: center;
-    padding: 0.6rem 0.75rem;
-    font-size: 0.82rem;
+    min-height: 37px;
+    padding: 0 13px;
+    font-size: 12px;
   }
 
   .nav-links a.active::after {
-    bottom: 0.15rem;
-    left: 0.75rem;
-    right: 0.75rem;
+    bottom: -2px;
   }
 }
 
+/* =========================================
+   MÓVIL
+========================================= */
 
-/* =========================================================
-   MÓVILES PEQUEÑOS
-   ========================================================= */
-
-@media (max-width: 480px) {
+@media (max-width: 768px) {
   .nav-container {
-    padding: 0.65rem 0.75rem;
+    gap: 0 10px;
+    padding-right: 15px;
+    padding-left: 15px;
+  }
+
+  .brand-mark {
+    width: 43px;
+    height: 43px;
   }
 
   .brand-logo {
-    height: 40px;
+    width: 34px;
+    height: 34px;
   }
 
   .brand-name {
-    font-size: 1.1rem;
+    font-size: 21px;
+  }
+
+  .brand-caption {
+    font-size: 7px;
+  }
+
+  .nav-links {
+    justify-content: flex-start;
+    gap: 3px;
+
+    overflow-x: auto;
+    overflow-y: hidden;
+
+    padding: 7px 1px 10px;
+
+    scrollbar-width: none;
+    -webkit-overflow-scrolling: touch;
+  }
+
+  .nav-links::-webkit-scrollbar {
+    display: none;
+  }
+
+  .nav-links a {
+    flex: 0 0 auto;
+    min-height: 36px;
+    padding: 0 12px;
+    font-size: 11px;
+  }
+
+  .user-badge {
+    max-width: 185px;
+  }
+
+  .user-name {
+    max-width: 115px;
+  }
+}
+
+/* =========================================
+   MÓVILES PEQUEÑOS
+========================================= */
+
+@media (max-width: 480px) {
+  .nav-container {
+    padding-right: 11px;
+    padding-left: 11px;
+  }
+
+  .nav-brand {
+    gap: 8px;
+  }
+
+  .brand-mark {
+    width: 39px;
+    height: 39px;
+    border-radius: 10px;
+  }
+
+  .brand-logo {
+    width: 31px;
+    height: 31px;
+  }
+
+  .brand-name {
+    font-size: 19px;
+  }
+
+  .brand-caption {
+    font-size: 6.5px;
+    letter-spacing: 1.1px;
   }
 
   .nav-actions {
-    gap: 0.4rem;
-  }
-
-  .navbar .btn {
-    min-height: 34px;
-    padding: 0.45rem 0.65rem;
-    font-size: 0.78rem;
+    gap: 6px;
   }
 
   .theme-toggle {
     width: 35px;
     height: 35px;
+    border-radius: 9px;
+  }
+
+  .theme-icon svg {
+    width: 17px;
+    height: 17px;
   }
 
   .user-badge {
-    padding: 0.2rem;
+    gap: 7px;
+    max-width: 130px;
+    padding: 4px 7px 4px 4px;
+    border-radius: 10px;
   }
 
-  .user-name {
+  .user-avatar-frame {
+    width: 33px;
+    height: 33px;
+    border-radius: 8px;
+  }
+
+  .user-label {
     display: none;
   }
 
-  .user-avatar-img,
-  .user-avatar-initials {
-    width: 30px;
-    height: 30px;
+  .user-name {
+    max-width: 78px;
+    font-size: 10px;
+  }
+
+  .user-chevron {
+    display: none;
+  }
+
+  .actions-divider {
+    height: 25px;
   }
 
   .btn-logout {
-    padding: 0.4rem 0.5rem !important;
+    width: 34px;
+    min-height: 35px;
+    border-radius: 8px;
+  }
+
+  .btn-logout svg {
+    width: 16px;
+    height: 16px;
+  }
+
+  .nav-links a {
+    padding: 0 10px;
+    font-size: 10.5px;
+  }
+
+  .navbar .btn {
+    min-height: 34px;
+    padding: 0 9px;
+    font-size: 10px;
   }
 }
 
-.theme-icon {
-  display: inline-block;
-  line-height: 1;
-  transition: transform 0.25s ease;
-}
-
-.theme-toggle:hover .theme-icon {
-  transform: rotate(18deg);
-}
-
-/* =========================================================
-   REDUCCIÓN DE MOVIMIENTO
-   ========================================================= */
+/* =========================================
+   REDUCED MOTION
+========================================= */
 
 @media (prefers-reduced-motion: reduce) {
 
   .navbar *,
   .navbar *::before,
   .navbar *::after {
-    transition-duration: 0.01ms !important;
-    animation-duration: 0.01ms !important;
+    animation-duration: .01ms !important;
+    transition-duration: .01ms !important;
   }
-}
-
-.brand-name {
-  font-size: 1.4rem;
-  letter-spacing: -0.015em;
-}
-
-.nav-links a {
-  font-size: 0.94rem;
-  font-weight: 600;
-}
-
-.navbar .btn {
-  font-size: 0.9rem;
-}
-
-.user-name {
-  font-size: 0.9rem;
 }
