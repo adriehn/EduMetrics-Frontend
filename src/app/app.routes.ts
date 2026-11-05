@@ -8,6 +8,8 @@ import { Consultas } from './pages/consultas/consultas';
 import { Notas } from './pages/notas/notas';
 import { Profile } from './pages/profile/profile';
 import { Estadisticas } from './pages/estadisticas/estadisticas';
+import { Plantillas } from './pages/plantillas/plantillas';
+
 export const routes: Routes = [
   { path: '', component: Home },
   { path: 'login', component: Login },
@@ -17,5 +19,6 @@ export const routes: Routes = [
   { path: 'notas', component: Notas, canActivate: [authGuard] },
   { path: 'perfil', component: Profile, canActivate: [authGuard] },
   { path: 'estadisticas', component: Estadisticas, canActivate: [authGuard] },
+  { path: 'plantillas', component: Plantillas, canActivate: [authGuard] },
   { path: '**', redirectTo: '' }
 ];

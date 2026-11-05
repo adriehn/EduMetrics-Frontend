@@ -1,0 +1,513 @@
+<div class="templates-page">
+
+    <header class="page-header">
+        <div class="header-content">
+            <div class="header-icon">
+                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8">
+                    <path d="M4 5.5A2.5 2.5 0 0 1 6.5 3H20v16H6.5A2.5 2.5 0 0 0 4 21.5z" />
+                    <path d="M4 5.5v16M8 7h8M8 11h8" />
+                </svg>
+            </div>
+            <div>
+                <h1>Respuestas rápidas</h1>
+                <p>Organizá y reutilizá tus mensajes institucionales.</p>
+            </div>
+        </div>
+
+        <button class="btn-primary" type="button" (click)="abrirNuevaPlantilla()">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                <path d="M12 5v14M5 12h14" />
+            </svg>
+            Nueva plantilla
+        </button>
+    </header>
+
+
+
+    <section class="explorer">
+
+        <!-- PANEL IZQUIERDO -->
+        <aside class="folders-panel">
+            <div class="panel-heading">
+                <div>
+                    <span class="eyebrow">ORGANIZACIÓN</span>
+                    <h2>Biblioteca</h2>
+                </div>
+
+                <button class="icon-button" type="button" (click)="abrirNuevaCarpeta()" title="Crear carpeta">
+                    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8">
+                        <path d="M12 5v14M5 12h14" />
+                    </svg>
+                </button>
+            </div>
+
+            <div class="folder-navigation">
+
+                <button class="folder-item" [class.active]="seccionSeleccionada() === 'todas'"
+                    (click)="seleccionarSeccion('todas')">
+                    <span class="folder-icon all-icon">
+                        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8">
+                            <rect x="3" y="3" width="8" height="8" rx="1.5" />
+                            <rect x="13" y="3" width="8" height="8" rx="1.5" />
+                            <rect x="3" y="13" width="8" height="8" rx="1.5" />
+                            <rect x="13" y="13" width="8" height="8" rx="1.5" />
+                        </svg>
+                    </span>
+                    <span class="folder-label">Todas las plantillas</span>
+                    <span class="folder-count">{{ cantidadTodas() }}</span>
+                </button>
+
+                <button class="folder-item" [class.active]="seccionSeleccionada() === 'predeterminada'"
+                    (click)="seleccionarSeccion('predeterminada')">
+                    <span class="folder-icon default-icon">
+                        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8">
+                            <path d="m12 3 2.8 5.7 6.2.9-4.5 4.4 1.1 6.2-5.6-3-5.6 3 1.1-6.2L3 9.6l6.2-.9z" />
+                        </svg>
+                    </span>
+                    <span class="folder-label">Predeterminada</span>
+                    <span class="folder-count">{{ cantidadPredeterminada() }}</span>
+                </button>
+
+                <button class="folder-item" [class.active]="seccionSeleccionada() === 'sin-carpeta'"
+                    (click)="seleccionarSeccion('sin-carpeta')">
+                    <span class="folder-icon unfiled-icon">
+                        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8">
+                            <path d="M3 7a2 2 0 0 1 2-2h5l2 2h7a2 2 0 0 1 2 2v10H3z" />
+                            <path d="M3 11h18" />
+                        </svg>
+                    </span>
+                    <span class="folder-label">Sin carpeta</span>
+                    <span class="folder-count">{{ cantidadSinCarpeta() }}</span>
+                </button>
+
+                <div class="folder-divider"></div>
+
+                <div class="folder-section-title">
+                    <span>CARPETAS PERSONALES</span>
+                    <span>{{ carpetas().length }}</span>
+                </div>
+
+                <div class="folder-list">
+                    @for (carpeta of carpetas(); track carpeta.id) {
+                    <div class="folder-row" [class.active]="seccionSeleccionada() === carpeta.id">
+
+                        <button class="folder-item folder-personal" (click)="seleccionarSeccion(carpeta.id)">
+                            <span class="folder-icon personal-icon">
+                                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8">
+                                    <path d="M3 7a2 2 0 0 1 2-2h5l2 2h7a2 2 0 0 1 2 2v10H3z" />
+                                </svg>
+                            </span>
+                            <span class="folder-label">{{ carpeta.nombre }}</span>
+                            <span class="folder-count">{{ cantidadPorCarpeta(carpeta.id) }}</span>
+                        </button>
+
+                        <div class="folder-actions">
+                            <button type="button" (click)="abrirEditarCarpeta(carpeta)" title="Renombrar carpeta"
+                                aria-label="Renombrar carpeta">
+                                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8">
+                                    <path d="m14 5 5 5M4 20l4.5-1 11-11a2.1 2.1 0 0 0-3-3l-11 11z" />
+                                </svg>
+                            </button>
+
+                            <button type="button" (click)="eliminarCarpeta(carpeta)" title="Eliminar carpeta"
+                                aria-label="Eliminar carpeta">
+                                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8">
+                                    <path d="M4 7h16M10 11v6M14 11v6M5 7l1 14h12l1-14M9 7V4h6v3" />
+                                </svg>
+                            </button>
+                        </div>
+                    </div>
+                    } @empty {
+                    <div class="folders-empty">
+                        <span>Todavía no creaste carpetas.</span>
+                        <button type="button" (click)="abrirNuevaCarpeta()">
+                            Crear primera carpeta
+                        </button>
+                    </div>
+                    }
+                </div>
+            </div>
+
+            <button class="new-folder-button" type="button" (click)="abrirNuevaCarpeta()">
+                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8">
+                    <path d="M12 5v14M5 12h14" />
+                </svg>
+                Nueva carpeta
+            </button>
+        </aside>
+
+        <!-- PANEL CENTRAL -->
+        <section class="templates-panel">
+            <div class="templates-panel-header">
+                <div class="list-heading">
+                    <span class="eyebrow">BIBLIOTECA DE MENSAJES</span>
+                    <h2>{{ tituloSeccion() }}</h2>
+                    <span class="result-count">
+                        {{ plantillasFiltradas().length }}
+                        {{ plantillasFiltradas().length === 1 ? 'plantilla' : 'plantillas' }}
+                    </span>
+                </div>
+
+                <div class="search-box">
+                    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8">
+                        <circle cx="10.8" cy="10.8" r="6.8" />
+                        <path d="m16 16 5 5" />
+                    </svg>
+                    <input type="text" placeholder="Buscar plantilla..." [ngModel]="busqueda()"
+                        (ngModelChange)="onBusquedaChange($event)">
+                </div>
+            </div>
+
+            @if (isLoading()) {
+            <div class="list-loading">
+                <span class="loading-spinner"></span>
+                <p>Cargando plantillas...</p>
+            </div>
+            } @else {
+            <div class="templates-list">
+                @for (plantilla of plantillasFiltradas(); track plantilla.id) {
+                <button class="template-list-item" [class.selected]="plantillaSeleccionadaId() === plantilla.id"
+                    (click)="seleccionarPlantilla(plantilla)">
+
+                    <span class="template-item-icon" [class.default-template-icon]="plantilla.es_predeterminada">
+                        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7">
+                            @if (plantilla.es_predeterminada) {
+                            <path d="m12 3 2.8 5.7 6.2.9-4.5 4.4 1.1 6.2-5.6-3-5.6 3 1.1-6.2L3 9.6l6.2-.9z" />
+                            } @else {
+                            <path d="M6 3h8l5 5v13H6a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2z" />
+                            <path d="M14 3v5h5M8 13h8M8 17h8" />
+                            }
+                        </svg>
+                    </span>
+
+                    <span class="template-item-content">
+                        <span class="template-item-title">{{ plantilla.titulo }}</span>
+                        <span class="template-item-description">{{ plantilla.descripcion }}</span>
+                    </span>
+
+                    @if (plantilla.es_predeterminada) {
+                    <span class="default-tag">Base</span>
+                    }
+                </button>
+                } @empty {
+                <div class="empty-list">
+                    <div class="empty-list-icon">
+                        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6">
+                            <path d="M6 3h8l5 5v13H6a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2z" />
+                            <path d="M14 3v5h5M8 13h8M8 17h5" />
+                        </svg>
+                    </div>
+                    <h3>No hay plantillas</h3>
+                    <p>
+                        @if (busqueda()) {
+                        No encontramos resultados para esa búsqueda.
+                        } @else {
+                        Todavía no hay plantillas en esta sección.
+                        }
+                    </p>
+                    @if (!busqueda() && seccionSeleccionada() !== 'predeterminada') {
+                    <button type="button" class="text-action" (click)="abrirNuevaPlantilla()">
+                        Crear plantilla
+                    </button>
+                    }
+                </div>
+                }
+            </div>
+            }
+
+            <div class="templates-list-footer">
+                <span>{{ plantillasFiltradas().length }} elementos</span>
+                <button type="button" (click)="abrirNuevaPlantilla()">
+                    <span>+</span> Nueva
+                </button>
+            </div>
+        </section>
+
+        <!-- PANEL DERECHO -->
+        <section class="preview-panel">
+
+            @if (plantillaSeleccionada(); as plantilla) {
+
+            <div class="preview-header">
+                <div>
+                    <span class="eyebrow">VISTA PREVIA</span>
+
+                    <div class="preview-title-row">
+                        <h2>{{ plantilla.titulo }}</h2>
+
+                        @if (plantilla.es_predeterminada) {
+                        <span class="default-tag">Base</span>
+                        }
+                    </div>
+
+                    <p class="preview-location">
+                        {{ plantilla.es_predeterminada
+                        ? 'Plantilla institucional predeterminada'
+                        : nombreCarpetaDe(plantilla.carpeta_id) }}
+                    </p>
+                </div>
+
+                <div class="preview-menu">
+                    <button type="button" class="icon-button" title="Editar plantilla" (click)="abrirEditarPlantilla()">
+
+                        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8">
+                            <path d="m14 5 5 5M4 20l4.5-1 11-11a2.1 2.1 0 0 0-3-3l-11 11z" />
+                        </svg>
+                    </button>
+
+                    @if (!plantilla.es_predeterminada) {
+                    <button type="button" class="icon-button danger-icon" title="Eliminar plantilla"
+                        (click)="eliminarPlantilla()">
+
+                        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8">
+                            <path d="M4 7h16M10 11v6M14 11v6M5 7l1 14h12l1-14M9 7V4h6v3" />
+                        </svg>
+                    </button>
+                    }
+                </div>
+            </div>
+
+            <div class="preview-body">
+                <div class="content-label">
+                    <span>CONTENIDO DEL MENSAJE</span>
+                    <span>{{ (plantilla.descripcion ?? '').length }} caracteres</span>
+                </div>
+
+                <div class="message-content">
+                    {{ plantilla.descripcion ?? '' }}
+                </div>
+            </div>
+
+            } @else {
+
+            <div class="preview-empty">
+                <div class="preview-empty-icon">
+                    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5">
+                        <path d="M6 3h8l5 5v13H6a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2z" />
+                        <path d="M14 3v5h5M8 13h8M8 17h5" />
+                    </svg>
+                </div>
+
+                <h3>Seleccioná una plantilla</h3>
+                <p>
+                    Elegí un mensaje del listado para ver su contenido,
+                    copiarlo o editarlo.
+                </p>
+            </div>
+
+            }
+
+            <!-- PIE PERMANENTE DEL PANEL -->
+            <div class="preview-footer">
+
+                <button type="button" class="btn-copy" (click)="copiarPlantilla()">
+
+                    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8">
+                        <rect x="8" y="8" width="13" height="13" rx="2" />
+                        <path d="M16 8V5a2 2 0 0 0-2-2H5a2 2 0 0 0-2 2v9a2 2 0 0 0 2 2h3" />
+                    </svg>
+
+                    Copiar mensaje
+                </button>
+
+                @if (plantillaSeleccionada(); as plantilla) {
+                @if (!plantilla.es_predeterminada) {
+                <div class="move-template">
+                    <label for="moveTemplate">Mover a</label>
+
+                    <select id="moveTemplate" [ngModel]="carpetaSeleccionadaControl()" [disabled]="guardando()"
+                        (ngModelChange)="moverPlantilla($event)">
+
+                        <option [ngValue]="null">Sin carpeta</option>
+
+                        @for (carpeta of carpetas(); track carpeta.id) {
+                        <option [ngValue]="carpeta.id">
+                            {{ carpeta.nombre }}
+                        </option>
+                        }
+                    </select>
+                </div>
+                }
+                }
+
+            </div>
+        </section>
+    </section>
+</div>
+
+<!-- MODAL: CREAR / EDITAR PLANTILLA -->
+@if (modalPlantillaAbierto()) {
+<div class="modal-backdrop">
+    <section class="editor-modal" role="dialog" aria-modal="true" aria-labelledby="templateModalTitle">
+
+        <form (ngSubmit)="guardarPlantilla()">
+            <header class="modal-header">
+                <div>
+                    <span class="eyebrow">BIBLIOTECA DE MENSAJES</span>
+                    <h2 id="templateModalTitle">{{ tipoModalPlantilla() }}</h2>
+                    <p>Definí el título y el contenido del mensaje.</p>
+                </div>
+
+                <button type="button" class="modal-close" aria-label="Cerrar" [disabled]="guardando()"
+                    (click)="cerrarModalPlantilla()">×</button>
+            </header>
+
+            <div class="modal-content">
+                <label for="templateTitle">Título</label>
+                <input id="templateTitle" name="titulo" type="text" maxlength="100" required
+                    placeholder="Ej. Requisitos de inscripción" [ngModel]="titulo()"
+                    (ngModelChange)="titulo.set($event)">
+
+                <div class="label-with-count">
+                    <label for="templateDescription">Contenido del mensaje</label>
+                    <span>{{ descripcion().length }} / 5000</span>
+                </div>
+
+                <textarea id="templateDescription" name="descripcion" maxlength="5000" rows="9" required
+                    placeholder="Escribí el mensaje que querés guardar..." [ngModel]="descripcion()"
+                    (ngModelChange)="descripcion.set($event)"
+                    (keydown.control.enter)="$event.preventDefault(); guardarPlantilla()"></textarea>
+
+                <p class="keyboard-hint">
+                    <kbd>Ctrl</kbd> + <kbd>Enter</kbd> para guardar
+                </p>
+            </div>
+
+            <footer class="modal-footer">
+                <button type="button" class="btn-secondary" [disabled]="guardando()"
+                    (click)="cerrarModalPlantilla()">Cancelar</button>
+
+                <button type="submit" class="btn-primary" [disabled]="guardando()">
+                    {{ guardando() ? 'Guardando...' : 'Guardar plantilla' }}
+                </button>
+            </footer>
+        </form>
+    </section>
+</div>
+}
+
+<!-- MODAL: CREAR / RENOMBRAR CARPETA -->
+@if (modalCarpetaAbierto()) {
+<div class="modal-backdrop">
+    <section class="editor-modal folder-modal" role="dialog" aria-modal="true" aria-labelledby="folderModalTitle">
+
+        <form (ngSubmit)="guardarCarpeta()">
+            <header class="modal-header">
+                <div>
+                    <span class="eyebrow">ORGANIZACIÓN</span>
+                    <h2 id="folderModalTitle">
+                        {{ carpetaEditando() ? 'Renombrar carpeta' : 'Nueva carpeta' }}
+                    </h2>
+                    <p>Organizá tus respuestas rápidas por carrera o temática.</p>
+                </div>
+
+                <button type="button" class="modal-close" aria-label="Cerrar" [disabled]="guardando()"
+                    (click)="cerrarModalCarpeta()">×</button>
+            </header>
+
+            <div class="modal-content">
+                <label for="folderName">Nombre de la carpeta</label>
+                <input id="folderName" name="nombreCarpeta" type="text" maxlength="80" required
+                    placeholder="Ej. Ingeniería" [ngModel]="nombreCarpeta()"
+                    (ngModelChange)="nombreCarpeta.set($event)">
+            </div>
+
+            <footer class="modal-footer">
+                <button type="button" class="btn-secondary" [disabled]="guardando()"
+                    (click)="cerrarModalCarpeta()">Cancelar</button>
+
+                <button type="submit" class="btn-primary" [disabled]="guardando()">
+                    {{ guardando() ? 'Guardando...' : 'Guardar carpeta' }}
+                </button>
+            </footer>
+        </form>
+    </section>
+</div>
+}
+
+<!-- MODAL: CONFIRMAR ELIMINACIÓN -->
+@if (modalConfirmacion(); as confirmacion) {
+<div class="modal-backdrop confirmation-backdrop">
+    <section class="confirmation-modal" role="alertdialog" aria-modal="true" aria-labelledby="confirmationTitle"
+        (keydown.enter)="confirmarAccion()">
+
+        <div class="confirmation-icon">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8">
+                <path d="M12 3 2.8 19h18.4L12 3z" />
+                <path d="M12 9v4M12 16.5v.1" />
+            </svg>
+        </div>
+
+        <button type="button" class="modal-close confirmation-close" aria-label="Cerrar" [disabled]="guardando()"
+            (click)="cerrarConfirmacion()">×</button>
+
+        <div class="confirmation-content">
+            <span class="eyebrow">CONFIRMAR ACCIÓN</span>
+            <h2 id="confirmationTitle">{{ confirmacion.titulo }}</h2>
+
+            <p>{{ confirmacion.mensaje }}</p>
+
+            <div class="confirmation-target">
+                <span>
+                    {{ confirmacion.tipo === 'eliminar-carpeta'
+                    ? 'CARPETA'
+                    : 'PLANTILLA' }}
+                </span>
+
+                <strong>{{ confirmacion.elementoNombre }}</strong>
+            </div>
+
+            @if (confirmacion.tipo === 'mover-plantilla') {
+            <div class="confirmation-target">
+                <span>DESTINO DEL MOVIMIENTO</span>
+                <strong>{{ confirmacion.destinoNombre }}</strong>
+            </div>
+            }
+        </div>
+
+        <footer class="confirmation-footer">
+            <button type="button" class="btn-danger" [disabled]="guardando()" (click)="confirmarAccion()">
+
+                @if (guardando()) {
+                {{ confirmacion.tipo === 'mover-plantilla'
+                ? 'Moviendo...'
+                : 'Eliminando...' }}
+                } @else {
+                {{ confirmacion.tipo === 'mover-plantilla'
+                ? 'Sí, mover plantilla'
+                : 'Sí, eliminar' }}
+                }
+            </button>
+        </footer>
+
+        <p class="keyboard-hint confirmation-hint">
+            Presioná <kbd>Enter</kbd> para confirmar
+        </p>
+    </section>
+</div>
+}
+<!-- TOAST: FUERA DE LOS MODALES -->
+@if (toast(); as notificacion) {
+<div class="toast-notification" [class.toast-error]="notificacion.tipo === 'error'"
+    [class.toast-success]="notificacion.tipo === 'success'" role="status" aria-live="polite">
+
+    <span class="toast-icon">
+        @if (notificacion.tipo === 'success') {
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+            <path d="m5 12 4 4L19 6" />
+        </svg>
+        } @else {
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+            <circle cx="12" cy="12" r="9" />
+            <path d="M12 8v4M12 16h.01" />
+        </svg>
+        }
+    </span>
+
+    <span class="toast-text">{{ notificacion.texto }}</span>
+
+    <button type="button" class="toast-close" aria-label="Cerrar notificación" (click)="limpiarMensaje()">
+        ×
+    </button>
+</div>
+}

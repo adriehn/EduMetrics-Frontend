@@ -1,18 +1,9 @@
-
 <header class="navbar">
   <div class="nav-container">
 
     <!-- Marca -->
-    <a
-      routerLink="/"
-      class="nav-brand"
-      aria-label="EduMetrics - Inicio"
-    >
-      <img
-        src="/logo.png"
-        alt="EduMetrics"
-        class="brand-logo"
-      />
+    <a routerLink="/" class="nav-brand" aria-label="EduMetrics - Inicio">
+      <img src="/logo.png" alt="EduMetrics" class="brand-logo" />
 
       <span class="brand-name">
         Edu<span class="brand-accent">Metrics</span>
@@ -22,42 +13,27 @@
 
     <!-- Navegación -->
     @if (authService.currentUser()) {
-      <nav
-        class="nav-links"
-        aria-label="Navegación principal"
-      >
-        <a
-          routerLink="/carreras"
-          routerLinkActive="active"
-          ariaCurrentWhenActive="page"
-        >
-          Carreras
-        </a>
+    <nav class="nav-links" aria-label="Navegación principal">
+      <a routerLink="/carreras" routerLinkActive="active" ariaCurrentWhenActive="page">
+        Carreras
+      </a>
 
-        <a
-          routerLink="/consultas"
-          routerLinkActive="active"
-          ariaCurrentWhenActive="page"
-        >
-          Consultas
-        </a>
+      <a routerLink="/consultas" routerLinkActive="active" ariaCurrentWhenActive="page">
+        Consultas
+      </a>
 
-        <a
-          routerLink="/notas"
-          routerLinkActive="active"
-          ariaCurrentWhenActive="page"
-        >
-          Notas de Guardia
-        </a>
+      <a routerLink="/notas" routerLinkActive="active" ariaCurrentWhenActive="page">
+        Notas de Guardia
+      </a>
 
-        <a
-          routerLink="/estadisticas"
-          routerLinkActive="active"
-          ariaCurrentWhenActive="page"
-        >
-          Estadísticas
-        </a>
-      </nav>
+      <a routerLink="/estadisticas" routerLinkActive="active" ariaCurrentWhenActive="page">
+        Estadísticas
+      </a>
+      <a routerLink="/plantillas" routerLinkActive="active" ariaCurrentWhenActive="page">
+        Plantillas
+      </a>
+
+    </nav>
     }
 
 
@@ -65,22 +41,15 @@
     <div class="nav-actions">
 
       <!-- Selector de tema -->
-      <button
-        type="button"
-        class="theme-toggle"
-        (click)="themeService.toggleTheme()"
-        [attr.aria-label]="
+      <button type="button" class="theme-toggle" (click)="themeService.toggleTheme()" [attr.aria-label]="
           themeService.theme() === 'dark'
             ? 'Activar modo claro'
             : 'Activar modo oscuro'
-        "
-        [attr.title]="
+        " [attr.title]="
           themeService.theme() === 'dark'
             ? 'Cambiar a modo claro'
             : 'Cambiar a modo oscuro'
-        "
-        [attr.aria-pressed]="themeService.theme() === 'dark'"
-      >
+        " [attr.aria-pressed]="themeService.theme() === 'dark'">
         <span aria-hidden="true" class="theme-icon">
           {{ themeService.theme() === 'dark' ? '☀' : '☾' }}
         </span>
@@ -90,64 +59,45 @@
       <!-- Usuario no autenticado -->
       @if (!authService.currentUser()) {
 
-        <a
-          routerLink="/login"
-          class="btn btn-login"
-        >
-          Iniciar Sesión
-        </a>
+      <a routerLink="/login" class="btn btn-login">
+        Iniciar Sesión
+      </a>
 
-        <a
-          routerLink="/registro"
-          class="btn btn-register"
-        >
-          Registrarse
-        </a>
+      <a routerLink="/registro" class="btn btn-register">
+        Registrarse
+      </a>
 
       } @else {
 
-        <!-- Usuario autenticado -->
-        <a
-          routerLink="/perfil"
-          routerLinkActive="user-badge-active"
-          ariaCurrentWhenActive="page"
-          class="user-badge"
-          title="Ir a Mi Perfil"
-        >
+      <!-- Usuario autenticado -->
+      <a routerLink="/perfil" routerLinkActive="user-badge-active" ariaCurrentWhenActive="page" class="user-badge"
+        title="Ir a Mi Perfil">
 
-          @if (authService.currentUser()?.avatar_url) {
+        @if (authService.currentUser()?.avatar_url) {
 
-            <img
-              [src]="authService.currentUser()?.avatar_url"
-              alt="Avatar"
-              class="user-avatar-img"
-            />
+        <img [src]="authService.currentUser()?.avatar_url" alt="Avatar" class="user-avatar-img" />
 
-          } @else {
+        } @else {
 
-            <span class="user-avatar-initials">
-              {{
-                authService.currentUser()?.nombre?.substring(0, 2)?.toUpperCase() || 'ED'
-              }}
-            </span>
+        <span class="user-avatar-initials">
+          {{
+          authService.currentUser()?.nombre?.substring(0, 2)?.toUpperCase() || 'ED'
+          }}
+        </span>
 
-          }
+        }
 
-          <span class="user-name">
-            {{ authService.currentUser()?.nombre }}
-          </span>
+        <span class="user-name">
+          {{ authService.currentUser()?.nombre }}
+        </span>
 
-        </a>
+      </a>
 
 
-        <!-- Cerrar sesión -->
-        <button
-          type="button"
-          (click)="authService.logout()"
-          class="btn btn-logout"
-        >
-          Cerrar Sesión
-        </button>
+      <!-- Cerrar sesión -->
+      <button type="button" (click)="authService.logout()" class="btn btn-logout">
+        Cerrar Sesión
+      </button>
 
       }
 
