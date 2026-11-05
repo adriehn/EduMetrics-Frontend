@@ -5,29 +5,28 @@
 }
 
 .register-page {
-  min-height: calc(100vh - 80px);
+  min-height: 100%;
   display: flex;
   align-items: center;
   justify-content: center;
-  padding: 3rem 1.5rem;
+  padding: 4rem 1.5rem;
+  box-sizing: border-box;
   background:
-    radial-gradient(
-      ellipse at 15% 15%,
+    radial-gradient(ellipse at 15% 15%,
       var(--em-primary-soft),
-      transparent 38%
-    ),
+      transparent 38%),
     var(--em-page);
 }
 
 .register-wrapper {
   width: 100%;
-  max-width: 1120px;
-  min-height: 690px;
+  max-width: 900px;
+  min-height: 520px;
   display: grid;
   grid-template-columns: 0.95fr 1.05fr;
   overflow: hidden;
   border: 1px solid var(--em-border);
-  border-radius: 22px;
+  border-radius: 20px;
   background: var(--em-surface);
   box-shadow: var(--em-shadow);
 }
@@ -42,20 +41,9 @@
   flex-direction: column;
   justify-content: space-between;
   overflow: hidden;
-  padding: 2.8rem;
+  padding: 2rem 2.2rem 1.5rem;
   color: #e8eff2;
-  background:
-    radial-gradient(
-      circle at 85% 20%,
-      rgba(74, 144, 139, 0.25),
-      transparent 35%
-    ),
-    linear-gradient(
-      145deg,
-      #263b49 0%,
-      #1e303e 55%,
-      #192b37 100%
-    );
+  background: radial-gradient(circle at 85% 20%, rgba(74, 144, 139, 0.25), transparent 35%), linear-gradient(145deg, #263b49 0%, #1e303e 55%, #192b37 100%);
 }
 
 .brand-grid {
@@ -141,10 +129,10 @@
 }
 
 .brand-message h1 {
-  margin: 1.4rem 0 1rem;
+  margin: 1rem 0 0.8rem;
   color: #f0f4f5;
-  font-size: clamp(2.1rem, 3.3vw, 2.8rem);
-  line-height: 1.12;
+  font-size: clamp(1.8rem, 2.5vw, 2.2rem); 
+  line-height: 1.15;
   font-weight: 650;
   letter-spacing: -0.055em;
 }
@@ -165,8 +153,8 @@
 .brand-benefits {
   display: flex;
   flex-direction: column;
-  gap: 1.3rem;
-  margin-top: 3rem;
+  gap: 0.8rem;
+  margin-top: 1.5rem;
 }
 
 .benefit-item {
@@ -231,7 +219,7 @@
   display: flex;
   align-items: center;
   justify-content: center;
-  padding: 3.5rem 4rem;
+  padding: 1.8rem 2.2rem 1.2rem;
   background: var(--em-surface);
 }
 
@@ -245,7 +233,7 @@
 }
 
 .form-header {
-  margin-bottom: 2rem;
+  margin-bottom: 1.2rem;
 }
 
 .form-overline {
@@ -258,7 +246,7 @@
 .form-header h2 {
   margin: 0.7rem 0 0.55rem;
   color: var(--em-ink);
-  font-size: 2rem;
+  font-size: 1.65rem;
   line-height: 1.15;
   font-weight: 700;
   letter-spacing: -0.055em;
@@ -278,7 +266,7 @@
 .form-group {
   display: flex;
   flex-direction: column;
-  margin-bottom: 1.35rem;
+  margin-bottom: 1rem;
 }
 
 .form-group label {
@@ -297,7 +285,7 @@
   position: relative;
   display: flex;
   align-items: center;
-  min-height: 49px;
+  min-height: 46px;
   border: 1px solid var(--em-input-border);
   border-radius: 10px;
   background: var(--em-input-bg);
@@ -342,14 +330,14 @@
 .input-wrapper input {
   width: 100%;
   min-width: 0;
-  height: 47px;
+  height: 44px;
   padding: 0.7rem 0.85rem 0.7rem 0;
   border: none;
   outline: none;
   color: var(--em-ink);
   background: transparent;
   font-family: inherit;
-  font-size: 0.88rem;
+  font-size: 0.95rem;
 }
 
 .input-wrapper input::placeholder {
@@ -443,7 +431,7 @@
   justify-content: center;
   gap: 0.7rem;
   width: 100%;
-  min-height: 51px;
+  min-height: 46px;
   margin-top: 0.45rem;
   padding: 0.85rem 1.2rem;
   border: 1px solid transparent;
@@ -619,7 +607,8 @@
   }
 
   .form-panel-content {
-    max-width: 420px;
+    width: 100%;
+    max-width: 340px
   }
 
   .mobile-brand {
@@ -691,6 +680,7 @@
 }
 
 @media (prefers-reduced-motion: reduce) {
+
   *,
   *::before,
   *::after {

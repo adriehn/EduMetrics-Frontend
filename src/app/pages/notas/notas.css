@@ -11,8 +11,10 @@
 
 .notas-container {
   width: 100%;
-  max-width: 1350px;
+  max-width: 1580px;
   min-height: 100%;
+  min-width: 0;
+
   margin: 0 auto;
   padding: 2.5rem 1.75rem;
 
@@ -32,7 +34,38 @@
   box-sizing: border-box;
 }
 
+.notas-container,
+.notas-container *,
+.notas-container *::before,
+.notas-container *::after {
+  box-sizing: border-box;
+}
+/* Scrollbar personalizada de la planilla */
+.sheet-wrapper {
+  scrollbar-width: thin;
+  scrollbar-color: var(--em-border) transparent;
+}
 
+.sheet-wrapper::-webkit-scrollbar {
+  width: 8px;
+  height: 8px;
+}
+
+.sheet-wrapper::-webkit-scrollbar-track {
+  background: transparent;
+}
+
+.sheet-wrapper::-webkit-scrollbar-thumb {
+  background: var(--em-border);
+  border-radius: 10px;
+  border: 2px solid transparent;
+  background-clip: content-box;
+}
+
+.sheet-wrapper::-webkit-scrollbar-thumb:hover {
+  background: var(--em-muted);
+  background-clip: content-box;
+}
 /* =========================================================
    ENCABEZADO
    ========================================================= */

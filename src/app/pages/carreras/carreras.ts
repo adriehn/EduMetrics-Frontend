@@ -1,8 +1,8 @@
-import { Component, OnInit, inject, signal } from '@angular/core';
+import { Component, OnInit, inject, signal, computed } from '@angular/core';
 import { CommonModule } from '@angular/common';
 import { FormBuilder, ReactiveFormsModule, Validators, FormControl } from '@angular/forms';
 import { CarrerasService } from '../../services/carreras.service';
-import { Carrera, CarreraDTO, ConfirmacionCarrera } from '../../models';
+import { Carrera, ConfirmacionCarrera } from '../../models';
 import { LucideArchive, LucideGraduationCap } from '@lucide/angular';
 @Component({
   selector: 'app-carreras',
@@ -18,7 +18,24 @@ export class Carreras implements OnInit {
 
   // Control de pestañas
   pestanaActiva = signal<'activas' | 'inactivas'>('activas');
+  // Búsqueda de carreras
+  terminoBusqueda = signal('');
 
+  carrerasFiltradas = computed(() => {
+    const termino = this.terminoBusqueda().trim().toLowerCase();
+    const carreras = this.carrerasService.carreras();
+
+    if (!termino) {
+      return carreras;
+    }
+
+    return carreras.filter(carrera =>
+      carrera.nombre?.toLowerCase().includes(termino) ||
+      carrera.codigo?.toLowerCase().includes(termino) ||
+      carrera.tipo?.toLowerCase().includes(termino) ||
+      carrera.duracion?.toLowerCase().includes(termino)
+    );
+  });
   // Modales de alta y edición
   mostrarModal = signal<boolean>(false);
   mostrarModalEdicion = signal<boolean>(false);
@@ -38,6 +55,7 @@ export class Carreras implements OnInit {
   infoCtrl = new FormControl('');
   private guardandoInfo = false;
 
+
   form = this.fb.group({
     nombre: ['', [Validators.required, Validators.minLength(3)]],
     tipo: ['carrera', [Validators.required]],
@@ -51,6 +69,7 @@ export class Carreras implements OnInit {
 
   cambiarPestana(pestana: 'activas' | 'inactivas') {
     this.pestanaActiva.set(pestana);
+    this.terminoBusqueda.set('');
     this.cargarCarreras();
   }
 
@@ -259,5 +278,7 @@ export class Carreras implements OnInit {
     this.mostrarModalInfo.set(false);
     this.carreraInfoSeleccionada.set(null);
   }
-
+  limpiarBusqueda() {
+    this.terminoBusqueda.set('');
+  }
 }

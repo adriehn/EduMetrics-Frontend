@@ -11,6 +11,52 @@
         Registrá y hacé seguimiento de postulantes según canal de origen
       </p>
     </div>
+    <!-- =====================================================
+       BÚSQUEDA Y FILTROS
+       ===================================================== -->
+
+    <div class="toolbar-filtros">
+
+      <div class="search-input-wrapper">
+
+        <span class="search-icon" aria-hidden="true">
+          <svg lucideSearch [size]="18" [strokeWidth]="1.8"></svg>
+        </span>
+
+        <input type="text" [ngModel]="searchTerm()" (ngModelChange)="searchTerm.set($event)"
+          placeholder="Buscar por Ticket, nombre, teléfono, email o carrera..." class="input-search"
+          aria-label="Buscar consultas" />
+
+      </div>
+
+
+      <div class="date-range-wrapper">
+
+        <div class="date-field">
+          <label for="fechaDesde">Desde:</label>
+
+          <input id="fechaDesde" type="date" [ngModel]="fechaDesde()" (ngModelChange)="fechaDesde.set($event)"
+            class="input-date" />
+        </div>
+
+
+        <div class="date-field">
+          <label for="fechaHasta">Hasta:</label>
+
+          <input id="fechaHasta" type="date" [ngModel]="fechaHasta()" [min]="fechaDesde()"
+            (ngModelChange)="fechaHasta.set($event)" class="input-date" />
+        </div>
+
+      </div>
+
+
+      @if (searchTerm() || fechaDesde() || fechaHasta()) {
+      <button type="button" class="btn-clear-filtros" (click)="limpiarFiltros()">
+        Limpiar filtros
+      </button>
+      }
+
+    </div>
 
     <button type="button" class="btn-nueva" (click)="abrirModal()">
       + Registrar Consulta
@@ -18,52 +64,6 @@
   </header>
 
 
-  <!-- =====================================================
-       BÚSQUEDA Y FILTROS
-       ===================================================== -->
-
-  <div class="toolbar-filtros">
-
-    <div class="search-input-wrapper">
-
-      <span class="search-icon" aria-hidden="true">
-        <svg lucideSearch [size]="18" [strokeWidth]="1.8"></svg>
-      </span>
-
-      <input type="text" [ngModel]="searchTerm()" (ngModelChange)="searchTerm.set($event)"
-        placeholder="Buscar por Ticket, nombre, teléfono, email o carrera..." class="input-search"
-        aria-label="Buscar consultas" />
-
-    </div>
-
-
-    <div class="date-range-wrapper">
-
-      <div class="date-field">
-        <label for="fechaDesde">Desde:</label>
-
-        <input id="fechaDesde" type="date" [ngModel]="fechaDesde()" (ngModelChange)="fechaDesde.set($event)"
-          class="input-date" />
-      </div>
-
-
-      <div class="date-field">
-        <label for="fechaHasta">Hasta:</label>
-
-        <input id="fechaHasta" type="date" [ngModel]="fechaHasta()" [min]="fechaDesde()"
-          (ngModelChange)="fechaHasta.set($event)" class="input-date" />
-      </div>
-
-    </div>
-
-
-    @if (searchTerm() || fechaDesde() || fechaHasta()) {
-    <button type="button" class="btn-clear-filtros" (click)="limpiarFiltros()">
-      Limpiar filtros
-    </button>
-    }
-
-  </div>
 
 
   <!-- =====================================================
