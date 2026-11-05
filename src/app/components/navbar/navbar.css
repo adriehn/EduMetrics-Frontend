@@ -58,11 +58,11 @@
   gap: 24px;
 
   width: 100%;
-  max-width: 1500px;
-  min-height: 82px;
+  max-width: 1350px;
+  min-height: 62px;
 
   margin: 0 auto;
-  padding: 9px 30px;
+  padding: 9px 24px;
 }
 
 /* =========================================
@@ -146,7 +146,7 @@
   display: flex;
   align-items: center;
   justify-content: center;
-  gap: 3px;
+  gap: 6px;
 
   min-width: 0;
   margin: 0 auto;
@@ -159,18 +159,18 @@
   align-items: center;
   justify-content: center;
 
-  min-height: 42px;
-  padding: 0 12px;
+  min-height: 50px;
+  padding: 0 17px;
 
   color: var(--em-muted);
   background: transparent;
 
   border: 1px solid transparent;
-  border-radius: 9px;
+  border-radius: 10px;
 
   font-family: inherit;
-  font-size: 13px;
-  font-weight: 630;
+  font-size: 16px;
+  font-weight: 650;
 
   text-decoration: none;
   white-space: nowrap;
@@ -195,8 +195,8 @@
 .nav-links a.active::after {
   position: absolute;
   bottom: -1px;
-  left: 15px;
-  right: 15px;
+  left: 17px;
+  right: 17px;
 
   height: 2px;
 
@@ -528,6 +528,7 @@
 @media (max-width: 1200px) {
   .nav-container {
     gap: 15px;
+
     padding-right: 21px;
     padding-left: 21px;
   }

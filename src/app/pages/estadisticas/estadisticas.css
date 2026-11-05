@@ -1,23 +1,16 @@
-
 /* =========================================================
-   EDUMETRICS — ESTADÍSTICAS
-   Moderno corporativo / Ejecutivo
-   Compatible con modo claro y oscuro
-   ========================================================= */
-
-
-/* =========================================================
-   CONTENEDOR PRINCIPAL
-   ========================================================= */
+EDUMETRICS — ESTADÍSTICAS
+Moderno corporativo / Ejecutivo
+========================================================= */
 
 .estadisticas-container {
   width: 100%;
   max-width: 1350px;
   min-height: 100%;
   margin: 0 auto;
-  padding: 2.5rem 1.75rem;
+  padding: 2rem 1.75rem 2.5rem;
 
-  background-color: var(--em-page);
+  background: var(--em-page);
   color: var(--em-ink);
 
   box-sizing: border-box;
@@ -33,67 +26,66 @@
   box-sizing: border-box;
 }
 
-
 /* =========================================================
-   ENCABEZADO
-   ========================================================= */
+ENCABEZADO
+========================================================= */
 
 .section-top {
   display: flex;
-  justify-content: space-between;
   align-items: center;
-  flex-wrap: wrap;
+  justify-content: space-between;
   gap: 1.25rem;
 
-  margin-bottom: 1.75rem;
+  margin-bottom: 1.35rem;
 }
 
 .section-top h1 {
-  margin: 0 0 0.4rem;
+  margin: 0 0 0.3rem;
 
   color: var(--em-ink);
+
   font-size: 1.9rem;
   font-weight: 650;
+  line-height: 1.3;
   letter-spacing: -0.015em;
-  line-height: 1.35;
 }
 
 .subtitle {
   margin: 0;
 
   color: var(--em-muted);
-  font-size: 0.98rem;
-  line-height: 1.6;
+
+  font-size: 0.94rem;
+  line-height: 1.5;
 }
 
 .header-actions {
   display: flex;
   align-items: center;
-  gap: 0.75rem;
+  flex-shrink: 0;
 }
 
-
 /* =========================================================
-   EXPORTAR EXCEL
-   ========================================================= */
+EXPORTAR
+========================================================= */
 
 .btn-export {
   display: inline-flex;
   align-items: center;
   justify-content: center;
-  gap: 0.55rem;
+  gap: 0.5rem;
 
-  min-height: 42px;
-  padding: 0.7rem 1.1rem;
+  min-height: 40px;
+  padding: 0.6rem 1rem;
 
-  background-color: var(--em-primary-soft);
+  background: var(--em-primary-soft);
   border: 1px solid var(--em-primary);
   border-radius: 7px;
 
   color: var(--em-primary);
 
   font-family: inherit;
-  font-size: 0.9rem;
+  font-size: 0.86rem;
   font-weight: 650;
 
   cursor: pointer;
@@ -105,98 +97,49 @@
     box-shadow 0.18s ease;
 }
 
-.btn-export:hover:not(:disabled) {
-  background-color: var(--em-primary);
+.btn-export:hover() {
+  background: var(--em-primary);
   border-color: var(--em-primary);
-  color: #ffffff;
+  color: #fff;
 
   box-shadow: 0 3px 9px rgba(52, 126, 128, 0.15);
 }
 
-.btn-export:disabled {
+.btn-export {
   opacity: 0.5;
   cursor: not-allowed;
 }
 
-
 /* =========================================================
-   PANEL DE FILTROS
-   ========================================================= */
+BARRA DE FILTROS
+========================================================= */
 
-.toolbar-filtros {
+.filters-bar {
   width: 100%;
-  margin-bottom: 1.75rem;
-  padding: 1.25rem;
+  margin-bottom: 1.25rem;
 
-  background-color: var(--em-surface);
+  padding: 0.85rem 1rem;
+
+  background: var(--em-surface);
   border: 1px solid var(--em-border);
-  border-radius: 10px;
+  border-radius: 9px;
 
   box-shadow: var(--em-shadow);
-
-  transition:
-    background-color 0.2s ease,
-    border-color 0.2s ease;
 }
-
-
-/* Encabezado de filtros */
-
-.filters-header {
-  display: flex;
-  align-items: center;
-  justify-content: space-between;
-  gap: 1rem;
-
-  margin-bottom: 1.25rem;
-  padding-bottom: 1rem;
-
-  border-bottom: 1px solid var(--em-border);
-}
-
-.filters-kicker {
-  display: block;
-
-  margin-bottom: 0.25rem;
-
-  color: var(--em-primary);
-  font-size: 0.7rem;
-  font-weight: 700;
-  letter-spacing: 0.09em;
-}
-
-.filters-header h2 {
-  margin: 0;
-
-  color: var(--em-ink);
-  font-size: 1.05rem;
-  font-weight: 650;
-}
-
-.filters-header p {
-  margin: 0.25rem 0 0;
-
-  color: var(--em-muted);
-  font-size: 0.85rem;
-  line-height: 1.5;
-}
-
-
-/* =========================================================
-   GRILLA DE FILTROS
-   ========================================================= */
 
 .filters-grid {
   display: grid;
-  grid-template-columns: repeat(6, minmax(0, 1fr));
+  grid-template-columns:
+    minmax(125px, 1fr) minmax(125px, 1fr) minmax(125px, 1fr) minmax(150px, 1.15fr) minmax(135px, 1fr) minmax(135px, 1fr) auto;
+
   align-items: end;
-  gap: 1rem;
+  gap: 0.7rem;
 }
 
 .filter-field {
   display: flex;
   flex-direction: column;
-  gap: 0.45rem;
+  gap: 0.3rem;
 
   min-width: 0;
 }
@@ -205,52 +148,29 @@
   margin: 0;
 
   color: var(--em-muted);
-  font-size: 0.84rem;
+
+  font-size: 0.72rem;
   font-weight: 650;
-  line-height: 1.4;
+  line-height: 1.2;
 }
 
-
-/* Distribución de filtros individuales */
-
-.filters-grid > .filter-field:nth-child(1) {
-  grid-column: span 1;
-}
-
-.filters-grid > .filter-field:nth-child(2) {
-  grid-column: span 1;
-}
-
-.filters-grid > .filter-field:nth-child(3) {
-  grid-column: span 1;
-}
-
-.filters-grid > .filter-field:nth-child(4) {
-  grid-column: span 1;
-}
-
-
-/* =========================================================
-   SELECTORES Y FECHAS
-   ========================================================= */
-
-.estadisticas-container .input-date {
+.input-filter {
   display: block;
 
   width: 100%;
   min-width: 0;
-  min-height: 42px;
+  min-height: 38px;
 
-  padding: 0.55rem 0.7rem;
+  padding: 0.45rem 0.65rem;
 
-  background-color: var(--em-input-bg);
+  background: var(--em-input-bg);
   border: 1px solid var(--em-input-border);
   border-radius: 6px;
 
   color: var(--em-ink);
 
   font-family: inherit;
-  font-size: 0.88rem;
+  font-size: 0.82rem;
 
   outline: none;
 
@@ -260,55 +180,35 @@
     box-shadow 0.16s ease;
 }
 
-.estadisticas-container .input-date:hover {
+.input-filter {
   border-color: var(--em-input-hover);
 }
 
-.estadisticas-container .input-date:focus {
-  background-color: var(--em-input-focus-bg);
+.input-filter {
+  background: var(--em-input-focus-bg);
   border-color: var(--em-primary);
 
-  box-shadow: 0 0 0 3px rgba(52, 126, 128, 0.11);
+  box-shadow:
+    0 0 0 3px rgba(52, 126, 128, 0.1);
 }
-
-
-/* =========================================================
-   RANGO DE FECHAS
-   ========================================================= */
-
-.date-range-wrapper {
-  grid-column: span 2;
-
-  display: grid;
-  grid-template-columns: repeat(2, minmax(0, 1fr));
-  align-items: end;
-  gap: 0.85rem;
-
-  min-width: 0;
-}
-
-
-/* =========================================================
-   LIMPIAR FILTROS
-   ========================================================= */
 
 .btn-clear-filtros {
   display: inline-flex;
   align-items: center;
   justify-content: center;
-  gap: 0.4rem;
+  gap: 0.35rem;
 
-  min-height: 36px;
-  padding: 0.5rem 0.7rem;
+  min-height: 38px;
+  padding: 0 0.7rem;
 
-  background-color: transparent;
+  background: transparent;
   border: 1px solid var(--em-border);
   border-radius: 6px;
 
   color: var(--em-muted);
 
   font-family: inherit;
-  font-size: 0.82rem;
+  font-size: 0.78rem;
   font-weight: 600;
 
   cursor: pointer;
@@ -320,16 +220,15 @@
     color 0.16s ease;
 }
 
-.btn-clear-filtros:hover {
-  background-color: var(--em-surface-hover);
+.btn-clear-filtros {
+  background: var(--em-surface-hover);
   border-color: var(--em-primary);
   color: var(--em-primary);
 }
 
-
 /* =========================================================
-   ESTADO DE CARGA
-   ========================================================= */
+LOADING
+========================================================= */
 
 .loading-state {
   display: flex;
@@ -338,21 +237,21 @@
   justify-content: center;
 
   min-height: 280px;
-  padding: 3rem 1rem;
 
   color: var(--em-muted);
 }
 
 .loading-state p {
   margin: 0;
-  font-size: 0.95rem;
+
+  font-size: 0.9rem;
 }
 
 .spinner {
-  width: 36px;
-  height: 36px;
+  width: 34px;
+  height: 34px;
 
-  margin-bottom: 1rem;
+  margin-bottom: 0.9rem;
 
   border: 3px solid var(--em-border);
   border-top-color: var(--em-primary);
@@ -367,32 +266,176 @@
   }
 }
 
+/* =========================================================
+CONTENIDO PRINCIPAL — DISTRIBUCIÓN + ASIDE
+========================================================= */
+
+.statistics-content {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) minmax(280px, 340px);
+  gap: 1rem;
+  align-items: stretch;
+  width: 100%;
+  min-width: 0;
+}
 
 /* =========================================================
-   MÉTRICAS PRINCIPALES
-   ========================================================= */
+DISTRIBUCIÓN DE CARRERAS
+========================================================= */
+
+.distribution-panel {
+  display: flex;
+  flex-direction: column;
+  min-width: 0;
+  min-height: 0;
+  max-height: 580px;
+  overflow: hidden;
+}
+
+.distribution-panel .panel-header {
+  flex-shrink: 0;
+  margin-bottom: 0.8rem;
+  padding-bottom: 0.75rem;
+}
+
+.distribution-panel .progress-list {
+  flex: 1;
+  min-height: 0;
+  overflow-y: auto;
+  overflow-x: hidden;
+  padding-right: 0.5rem;
+  gap: 0.75rem;
+}
+
+.distribution-panel .progress-item {
+  gap: 0.3rem;
+}
+
+.distribution-panel .progress-header {
+  gap: 0.6rem;
+  font-size: 0.78rem;
+}
+
+.distribution-panel .item-count {
+  font-size: 0.75rem;
+}
+
+.distribution-panel .progress-track {
+  height: 6px;
+}
+
+/* Scroll discreto */
+.distribution-panel .progress-list {
+  scrollbar-width: thin;
+  scrollbar-color: var(--em-border-strong) transparent;
+}
+
+.distribution-panel .progress-list::-webkit-scrollbar {
+  width: 6px;
+}
+
+.distribution-panel .progress-list::-webkit-scrollbar-track {
+  background: transparent;
+}
+
+.distribution-panel .progress-list::-webkit-scrollbar-thumb {
+  background: var(--em-border-strong);
+  border-radius: 10px;
+}
+
+/* =========================================================
+ASIDE — TARJETAS APILADAS
+========================================================= */
+
+.stats-aside {
+  display: flex;
+  flex-direction: column;
+  gap: 0.85rem;
+  min-width: 0;
+  height: 100%;
+}
+
+/* Tarjetas compactas */
+.stats-aside .stat-card {
+  flex: 1;
+  min-height: 0;
+  padding: 0.9rem 1rem;
+  gap: 0.7rem;
+  align-items: flex-start;
+}
+
+.stats-aside .stat-icon {
+  width: 34px;
+  height: 34px;
+}
+
+.stats-aside .stat-label {
+  margin-bottom: 0.2rem;
+  font-size: 0.72rem;
+}
+
+.stats-aside .stat-value {
+  font-size: 1.65rem;
+}
+
+.stats-aside .stat-value-text {
+  font-size: 1rem;
+  line-height: 1.3;
+}
+
+.stats-aside .stat-desc {
+  margin-top: 0.2rem;
+  font-size: 0.7rem;
+}
+
+/* Canales */
+.stats-aside .channels-summary {
+  flex: 1.2;
+}
+
+.stats-aside .channels-mini {
+  grid-template-columns: 1fr 1fr;
+  gap: 0.35rem 0.7rem;
+  margin-top: 0.25rem;
+}
+
+.stats-aside .channel-mini {
+  font-size: 0.7rem;
+}
+
+.stats-aside .channel-mini strong {
+  font-size: 0.75rem;
+}
+
+/* =========================================================
+RESUMEN — 3 BLOQUES
+========================================================= */
 
 .stats-grid {
   display: grid;
-  grid-template-columns: repeat(2, minmax(0, 1fr));
-  gap: 1.25rem;
+  grid-template-columns:
+    minmax(0, 0.85fr) minmax(0, 1.25fr) minmax(0, 1.4fr);
 
-  margin-bottom: 1.5rem;
+  gap: 1rem;
+
+  margin-bottom: 1rem;
 }
 
 .stat-card {
   position: relative;
-  min-width: 0;
-  overflow: hidden;
 
   display: flex;
-  flex-direction: column;
+  align-items: flex-start;
+  gap: 0.9rem;
 
-  padding: 1.5rem;
+  min-width: 0;
+  min-height: 112px;
 
-  background-color: var(--em-surface);
+  padding: 1rem 1.1rem;
+
+  background: var(--em-surface);
   border: 1px solid var(--em-border);
-  border-radius: 10px;
+  border-radius: 9px;
 
   box-shadow: var(--em-shadow);
 
@@ -402,30 +445,17 @@
     transform 0.18s ease;
 }
 
-.stat-card:hover {
+.stat-card {
   border-color: var(--em-border-strong);
-  transform: translateY(-2px);
+  transform: translateY(-1px);
 }
 
 .stat-card.highlight {
-  background-color: var(--em-primary-soft);
-  border-color: color-mix(
-    in srgb,
-    var(--em-primary) 30%,
-    var(--em-border)
-  );
-}
+  background: var(--em-primary-soft);
 
-
-/* Cabecera de métricas */
-
-.stat-card-top {
-  display: flex;
-  align-items: center;
-  justify-content: space-between;
-  gap: 0.75rem;
-
-  margin-bottom: 1.2rem;
+  border-color: color-mix(in srgb,
+      var(--em-primary) 28%,
+      var(--em-border));
 }
 
 .stat-icon {
@@ -434,81 +464,122 @@
   justify-content: center;
   flex-shrink: 0;
 
-  width: 43px;
-  height: 43px;
+  width: 38px;
+  height: 38px;
 
-  background-color: var(--em-primary-soft);
+  background: var(--em-primary-soft);
   border: 1px solid var(--em-border);
-  border-radius: 9px;
+  border-radius: 8px;
 
   color: var(--em-primary);
 }
 
 .stat-card.highlight .stat-icon {
-  background-color: var(--em-surface);
-  border-color: var(--em-border);
+  background: var(--em-surface);
 }
 
-.stat-category {
-  color: var(--em-muted);
-  font-size: 0.78rem;
-  font-weight: 600;
+.stat-content {
+  display: flex;
+  flex-direction: column;
+
+  min-width: 0;
+  flex: 1;
 }
 
-
-/* Títulos y valores */
-
-.stat-card h3 {
-  margin: 0 0 0.45rem;
-
-  color: var(--em-muted);
-  font-size: 0.9rem;
-  font-weight: 650;
-  letter-spacing: 0.02em;
-}
-
-.stat-card .value {
-  display: block;
-  max-width: 100%;
-
+.stat-label {
   margin-bottom: 0.35rem;
+  color: var(--em-muted);
+  font-size: 0.74rem;
+  font-weight: 650;
+  line-height: 1.25;
+  text-align: center;
+}
+
+.stat-value {
+  display: block;
 
   color: var(--em-ink);
 
-  font-size: 2.4rem;
+  font-size: 1.9rem;
   font-weight: 700;
-  line-height: 1.2;
+  line-height: 1.1;
   letter-spacing: -0.02em;
 }
 
-.stat-card.highlight .value {
+.stat-card.highlight .stat-value {
   color: var(--em-primary);
-  font-size: 1.9rem;
 }
 
-.text-truncate {
+.stat-value-text {
   overflow: hidden;
+
+  font-size: 1.15rem;
+  line-height: 1.35;
+
   text-overflow: ellipsis;
   white-space: nowrap;
 }
 
 .stat-desc {
-  margin-top: auto;
-
+  margin-top: 0.35rem;
   color: var(--em-muted);
-  font-size: 0.86rem;
-  line-height: 1.5;
+  font-size: 0.76rem;
+  line-height: 1.4;
+  text-align: center;
 }
 
+/* =========================================================
+MINI RESUMEN DE CANALES
+========================================================= */
+
+.channels-mini {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+
+  gap: 0.3rem 1rem;
+
+  margin-top: 0.1rem;
+}
+
+.channel-mini {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 0.5rem;
+
+  min-width: 0;
+
+  color: var(--em-muted);
+
+  font-size: 0.74rem;
+}
+
+.channel-mini span {
+  overflow: hidden;
+
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+
+.channel-mini strong {
+  flex-shrink: 0;
+
+  color: var(--em-ink);
+
+  font-size: 0.78rem;
+  font-weight: 700;
+}
 
 /* =========================================================
-   PANELES DE ANÁLISIS
-   ========================================================= */
+PANELES DE ANÁLISIS
+========================================================= */
 
 .dashboard-grid {
   display: grid;
-  grid-template-columns: minmax(0, 1.65fr) minmax(0, 1fr);
-  gap: 1.25rem;
+  grid-template-columns:
+    minmax(0, 1.65fr) minmax(0, 1fr);
+
+  gap: 1rem;
 
   align-items: stretch;
 }
@@ -516,11 +587,11 @@
 .dashboard-panel {
   min-width: 0;
 
-  padding: 1.5rem;
+  padding: 1.2rem;
 
-  background-color: var(--em-surface);
+  background: var(--em-surface);
   border: 1px solid var(--em-border);
-  border-radius: 10px;
+  border-radius: 9px;
 
   box-shadow: var(--em-shadow);
 
@@ -529,10 +600,9 @@
     border-color 0.2s ease;
 }
 
-
 /* =========================================================
-   ENCABEZADO DE PANELES
-   ========================================================= */
+ENCABEZADO DE PANELES
+========================================================= */
 
 .panel-header {
   display: flex;
@@ -540,17 +610,18 @@
   justify-content: space-between;
   gap: 1rem;
 
-  margin-bottom: 1.6rem;
-  padding-bottom: 1.1rem;
+  margin-bottom: 1.25rem;
+  padding-bottom: 0.9rem;
 
   border-bottom: 1px solid var(--em-border);
 }
 
 .panel-title {
-  margin: 0 0 0.35rem;
+  margin: 0 0 0.25rem;
 
   color: var(--em-ink);
-  font-size: 1.12rem;
+
+  font-size: 1rem;
   font-weight: 650;
 }
 
@@ -558,8 +629,9 @@
   margin: 0;
 
   color: var(--em-muted);
-  font-size: 0.86rem;
-  line-height: 1.5;
+
+  font-size: 0.78rem;
+  line-height: 1.45;
 }
 
 .panel-icon {
@@ -568,137 +640,122 @@
   justify-content: center;
   flex-shrink: 0;
 
-  width: 37px;
-  height: 37px;
+  width: 34px;
+  height: 34px;
 
-  background-color: var(--em-primary-soft);
+  background: var(--em-primary-soft);
   border: 1px solid var(--em-border);
-  border-radius: 8px;
+  border-radius: 7px;
 
   color: var(--em-primary);
 }
 
-
 /* =========================================================
-   DISTRIBUCIÓN POR CARRERA
-   ========================================================= */
+DISTRIBUCIÓN POR CARRERA
+========================================================= */
 
 .progress-list {
   display: flex;
   flex-direction: column;
-  gap: 1.2rem;
+  gap: 1.15rem;
 }
 
 .progress-item {
   display: flex;
   flex-direction: column;
-  gap: 0.55rem;
+  gap: 0.45rem;
 }
 
 .progress-header {
   display: flex;
   align-items: center;
   justify-content: space-between;
-  gap: 1rem;
-
+  gap: 12px;
   color: var(--em-ink);
-  font-size: 0.91rem;
-  font-weight: 600;
 }
 
 .item-name {
   min-width: 0;
+  font-size: 0.95rem;
+  font-weight: 650;
+  line-height: 1.35;
   overflow: hidden;
-
   color: var(--em-ink);
-
   text-overflow: ellipsis;
   white-space: nowrap;
 }
 
 .item-count {
   flex-shrink: 0;
-
   color: var(--em-ink);
-  font-size: 0.88rem;
-  font-weight: 650;
+  font-size: 0.9rem;
+  font-weight: 700;
+  white-space: nowrap;
 }
 
 .item-count span {
   color: var(--em-muted);
-  font-weight: 400;
+  font-size: 0.82rem;
+  font-weight: 500;
 }
-
-
-/* Barras */
 
 .progress-track {
   width: 100%;
-  height: 9px;
-
-  background-color: var(--em-surface-hover);
+  height: 7px;
+  background: var(--em-surface-hover);
   border: 1px solid var(--em-border);
-  border-radius: 999px;
-
+  border-radius: 10px;
   overflow: hidden;
 }
 
 .progress-bar {
   height: 100%;
   max-width: 100%;
-
-  background-color: var(--em-primary);
+  background: var(--em-primary);
   border-radius: inherit;
-
   transition: width 0.5s ease-in-out;
 }
-
-
-/* Sin datos */
 
 .panel-empty {
   display: flex;
   flex-direction: column;
   align-items: center;
   justify-content: center;
-  gap: 0.75rem;
+  gap: 0.6rem;
 
-  min-height: 150px;
+  min-height: 130px;
 
   color: var(--em-muted);
 }
 
-.panel-empty svg {
-  color: var(--em-muted-light);
-}
-
 .panel-empty p {
   margin: 0;
-  font-size: 0.9rem;
+
+  font-size: 0.85rem;
 }
 
-
 /* =========================================================
-   CANALES DE COMUNICACIÓN
-   ========================================================= */
+CANALES DETALLADOS
+========================================================= */
 
 .channels-grid {
   display: grid;
   grid-template-columns: repeat(2, minmax(0, 1fr));
-  gap: 0.85rem;
+
+  gap: 0.7rem;
 }
 
 .channel-card {
   display: flex;
   align-items: center;
-  gap: 0.75rem;
+  gap: 0.65rem;
 
   min-width: 0;
-  min-height: 82px;
+  min-height: 70px;
 
-  padding: 0.85rem;
+  padding: 0.7rem;
 
-  background-color: var(--em-surface-raised);
+  background: var(--em-surface-raised);
   border: 1px solid var(--em-border);
   border-radius: 8px;
 
@@ -707,13 +764,10 @@
     border-color 0.16s ease;
 }
 
-.channel-card:hover {
-  background-color: var(--em-surface-hover);
+.channel-card {
+  background: var(--em-surface-hover);
   border-color: var(--em-border-strong);
 }
-
-
-/* Iconos */
 
 .channel-icon {
   display: flex;
@@ -721,19 +775,16 @@
   justify-content: center;
   flex-shrink: 0;
 
-  width: 42px;
-  height: 42px;
+  width: 36px;
+  height: 36px;
 
-  border-radius: 9px;
+  border-radius: 8px;
 }
-
-
-/* Información */
 
 .channel-info {
   display: flex;
   flex-direction: column;
-  gap: 0.15rem;
+  gap: 0.1rem;
 
   min-width: 0;
 }
@@ -741,70 +792,58 @@
 .channel-name {
   color: var(--em-muted);
 
-  font-size: 0.75rem;
+  font-size: 0.68rem;
   font-weight: 650;
   letter-spacing: 0.035em;
   text-transform: uppercase;
-
-  white-space: nowrap;
 }
 
 .channel-val {
   color: var(--em-ink);
 
-  font-size: 1.45rem;
+  font-size: 1.2rem;
   font-weight: 700;
   line-height: 1.2;
 }
 
-
-/* WhatsApp */
-
 .channel-card.whatsapp .channel-icon {
-  background-color: var(--em-success-soft);
+  background: var(--em-success-soft);
   color: var(--em-success);
 }
 
-
-/* Web */
-
 .channel-card.web .channel-icon {
-  background-color: var(--em-primary-soft);
+  background: var(--em-primary-soft);
   color: var(--em-primary);
 }
 
-
-/* Presencial */
-
 .channel-card.presencial .channel-icon {
-  background-color: var(--em-warning-soft);
+  background: var(--em-warning-soft);
   color: var(--em-warning);
 }
 
-
-/* Correo */
-
 .channel-card.correo .channel-icon {
-  background-color: var(--em-action-bg);
+  background: var(--em-action-bg);
   color: var(--em-action-ink);
 }
 
-
 /* =========================================================
-   ACCESIBILIDAD
-   ========================================================= */
+ACCESIBILIDAD
+========================================================= */
 
-.estadisticas-container button:focus-visible,
-.estadisticas-container select:focus-visible,
-.estadisticas-container input:focus-visible {
+.estadisticas-container button,
+.estadisticas-container select,
+.estadisticas-container input {
   outline: 3px solid var(--em-primary);
   outline-offset: 2px;
 }
 
+/* =========================================================
+RESPONSIVE
+========================================================= */
 
 /* =========================================================
-   RESPONSIVE — PANTALLAS MEDIANAS
-   ========================================================= */
+RESPONSIVE
+========================================================= */
 
 @media (max-width: 1100px) {
 
@@ -812,24 +851,42 @@
     grid-template-columns: repeat(3, minmax(0, 1fr));
   }
 
-  .date-range-wrapper {
-    grid-column: span 2;
+  .statistics-content {
+    grid-template-columns: minmax(0, 1fr) 290px;
   }
 
-  .dashboard-grid {
-    grid-template-columns: 1fr;
-  }
 }
 
+@media (max-width: 850px) {
 
-/* =========================================================
-   RESPONSIVE — TABLETS
-   ========================================================= */
+  .statistics-content {
+    grid-template-columns: 1fr;
+  }
+
+  .distribution-panel {
+    max-height: 480px;
+  }
+
+  .stats-aside {
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    height: auto;
+  }
+
+  .stats-aside .channels-summary {
+    grid-column: 1 / -1;
+  }
+
+  .stats-aside .stat-card {
+    min-height: 105px;
+  }
+
+}
 
 @media (max-width: 768px) {
 
   .estadisticas-container {
-    padding: 2rem 1.25rem;
+    padding: 1.75rem 1.25rem 2rem;
   }
 
   .section-top {
@@ -840,200 +897,70 @@
     font-size: 1.65rem;
   }
 
-  .stats-grid {
-    gap: 1rem;
-  }
-
-  .stat-card {
-    padding: 1.25rem;
-  }
-
-  .stat-card .value {
-    font-size: 2rem;
-  }
-
-  .dashboard-panel {
-    padding: 1.25rem;
-  }
-}
-
-
-/* =========================================================
-   RESPONSIVE — MÓVILES
-   ========================================================= */
-
-@media (max-width: 700px) {
-
   .filters-grid {
     grid-template-columns: repeat(2, minmax(0, 1fr));
   }
 
-  .date-range-wrapper {
-    grid-column: span 2;
-  }
-
 }
-
-
-/* =========================================================
-   RESPONSIVE — MÓVILES PEQUEÑOS
-   ========================================================= */
 
 @media (max-width: 560px) {
 
   .estadisticas-container {
-    padding: 1.5rem 0.9rem;
+    padding: 1.4rem 0.9rem 1.75rem;
   }
 
   .section-top {
     flex-direction: column;
     align-items: stretch;
-    gap: 1rem;
   }
 
-  .section-top h1 {
-    font-size: 1.5rem;
-  }
-
-  .subtitle {
-    font-size: 0.91rem;
-  }
-
-  .header-actions {
-    width: 100%;
-  }
-
+  .header-actions,
   .btn-export {
     width: 100%;
   }
 
-  .toolbar-filtros {
-    padding: 1rem;
-  }
-
-  .filters-header {
-    align-items: flex-start;
-  }
-
-  .filters-header p {
-    max-width: 240px;
-  }
-
   .filters-grid {
-    gap: 0.8rem;
-  }
-
-  .filter-field label {
-    font-size: 0.8rem;
-  }
-
-  .estadisticas-container .input-date {
-    font-size: 0.82rem;
-  }
-
-  .date-range-wrapper {
-    grid-template-columns: repeat(2, minmax(0, 1fr));
-    gap: 0.65rem;
-  }
-
-  .btn-clear-filtros {
-    font-size: 0;
-    width: 36px;
-    flex-shrink: 0;
-  }
-
-  .btn-clear-filtros svg {
-    width: 16px;
-    height: 16px;
-  }
-
-  .stats-grid {
     grid-template-columns: 1fr;
   }
 
-  .stat-card {
-    padding: 1.2rem;
+  .statistics-content {
+    grid-template-columns: 1fr;
   }
 
-  .stat-card.highlight .value {
-    font-size: 1.65rem;
+  .distribution-panel {
+    max-height: 430px;
   }
 
-  .dashboard-grid {
-    gap: 1rem;
+  .stats-aside {
+    display: flex;
+    flex-direction: column;
+  }
+
+  .stats-aside .stat-card {
+    min-height: 95px;
+  }
+
+  .stats-aside .channels-summary {
+    min-height: 140px;
   }
 
   .dashboard-panel {
-    padding: 1.1rem;
+    padding: 1rem;
   }
 
-  .panel-title {
-    font-size: 1.04rem;
-  }
-
-  .panel-subtitle {
-    font-size: 0.82rem;
-  }
-
-  .channels-grid {
-    gap: 0.65rem;
-  }
-
-  .channel-card {
-    min-height: 75px;
-    gap: 0.55rem;
-    padding: 0.65rem;
-  }
-
-  .channel-icon {
-    width: 34px;
-    height: 34px;
-  }
-
-  .channel-icon svg {
-    width: 18px;
-    height: 18px;
-  }
-
-  .channel-name {
-    font-size: 0.68rem;
-  }
-
-  .channel-val {
-    font-size: 1.25rem;
-  }
-
-  .progress-header {
-    font-size: 0.85rem;
-  }
 }
 
+@media (max-width: 380px) {
 
-/* =========================================================
-   MÓVILES MUY PEQUEÑOS
-   ========================================================= */
-
-@media (max-width: 370px) {
-
-  .filters-grid {
-    grid-template-columns: 1fr;
-  }
-
-  .date-range-wrapper {
-    grid-column: span 1;
-    grid-template-columns: 1fr;
-  }
-
-  .channels-grid {
+  .stats-aside .channels-mini {
     grid-template-columns: 1fr;
   }
 
 }
 
-
 /* =========================================================
-   REDUCCIÓN DE MOVIMIENTO
-   ========================================================= */
+REDUCCIÓN DE MOVIMIENTO
+========================================================= */
 
 @media (prefers-reduced-motion: reduce) {
 
@@ -1046,4 +973,231 @@
     scroll-behavior: auto !important;
   }
 
+}
+
+/* =========================================
+   TARJETAS LATERALES
+========================================= */
+
+.stats-aside {
+  display: flex;
+  flex-direction: column;
+  gap: 14px;
+  min-width: 0;
+  height: 100%;
+}
+
+.stats-aside .stat-card {
+  flex: 1 1 0;
+  min-height: 145px;
+  padding: 22px;
+  display: flex;
+  align-items: center;
+  gap: 18px;
+  border-radius: 16px;
+}
+
+.stats-aside .stat-icon {
+  width: 52px;
+  height: 52px;
+  min-width: 52px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  border-radius: 14px;
+}
+
+.stats-aside .stat-icon svg {
+  width: 25px;
+  height: 25px;
+}
+
+.stats-aside .stat-content {
+  min-width: 0;
+  flex: 1;
+  display: flex;
+  flex-direction: column;
+  gap: 7px;
+}
+
+.stats-aside .stat-label {
+  font-size: 13px;
+  font-weight: 700;
+  line-height: 1.3;
+  letter-spacing: .045em;
+}
+
+.stats-aside .stat-value {
+  font-size: clamp(23px, 2vw, 30px);
+  font-weight: 750;
+  line-height: 1.15;
+  overflow-wrap: anywhere;
+}
+
+.stats-aside .stat-desc {
+  font-size: 13px;
+  line-height: 1.4;
+}
+
+/* Tarjeta de canales */
+.stats-aside .channels-summary {
+  flex: 1.2 1 0;
+}
+
+.stats-aside .channels-mini {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 12px;
+  width: 100%;
+  margin-top: 8px;
+}
+
+.stats-aside .channel-mini {
+  min-width: 0;
+  display: flex;
+  flex-direction: column;
+  gap: 4px;
+}
+
+.stats-aside .channel-mini strong {
+  font-size: 21px;
+  font-weight: 750;
+  line-height: 1.2;
+}
+
+.stats-aside .channel-mini span {
+  font-size: 12px;
+  line-height: 1.3;
+}
+
+/* Total de consultas: contenido centrado */
+.stats-aside .stat-card:first-child {
+  justify-content: center;
+  text-align: center;
+}
+
+.stats-aside .stat-card:first-child .stat-content {
+  align-items: center;
+}
+
+.stats-aside .stat-card:first-child .stat-value {
+  font-size: 36px;
+}
+
+/* Carrera más consultada: reducir el tamaño del nombre */
+.stats-aside .stat-card.highlight .stat-value {
+  font-size: 19px;
+  line-height: 1.3;
+  font-weight: 700;
+  overflow-wrap: anywhere;
+}
+
+.stats-aside .stat-card.highlight .stat-desc {
+  font-size: 12px;
+}
+
+.stat-card.highlight .stat-value-text {
+  display: block;
+  width: 100%;
+  text-align: center;
+}
+
+/* =========================================
+   BOTÓN EXPORTAR EXCEL
+========================================= */
+
+.btn-export {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 9px;
+  min-height: 42px;
+  padding: 0 18px;
+  border: 1px solid var(--em-primary);
+  border-radius: 10px;
+  background: var(--em-primary);
+  color: #ffffff;
+  font-size: 14px;
+  font-weight: 700;
+  letter-spacing: .01em;
+  box-shadow: 0 3px 10px rgba(0, 0, 0, .13);
+  cursor: pointer;
+  transition: background .2s ease, transform .2s ease, box-shadow .2s ease;
+}
+
+.btn-export:hover:not(:disabled) {
+  background: var(--em-primary-hover);
+  border-color: var(--em-primary-hover);
+  transform: translateY(-1px);
+  box-shadow: 0 5px 14px rgba(0, 0, 0, .18);
+}
+
+.btn-export:active:not(:disabled) {
+  transform: translateY(0);
+}
+
+.btn-export:disabled {
+  opacity: .55;
+  cursor: not-allowed;
+  box-shadow: none;
+}
+
+.btn-export svg {
+  width: 17px;
+  height: 17px;
+  flex-shrink: 0;
+}
+
+
+/* =========================================
+   RESPONSIVE
+========================================= */
+
+@media (max-width: 850px) {
+  .statistics-content {
+    grid-template-columns: minmax(0, 1fr);
+  }
+
+  .distribution-panel {
+    height: 480px;
+    min-height: 350px;
+  }
+
+  .stats-aside {
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    height: auto;
+  }
+
+  .stats-aside .stat-card {
+    min-height: 140px;
+  }
+
+  .stats-aside .channels-summary {
+    grid-column: 1 / -1;
+  }
+}
+
+@media (max-width: 560px) {
+  .stats-aside {
+    display: flex;
+    flex-direction: column;
+  }
+
+  .stats-aside .stat-card {
+    min-height: 120px;
+    padding: 18px;
+  }
+
+  .stats-aside .stat-value {
+    font-size: 25px;
+  }
+
+  .stats-aside .channels-mini {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+
+  .btn-export {
+    width: 100%;
+  }
 }

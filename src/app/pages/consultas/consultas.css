@@ -10,7 +10,7 @@
 
 .consultas-container {
   width: 100%;
-  max-width: 1280px;
+  max-width: 1580px;
   min-height: 100%;
   margin: 0 auto;
   padding: 2.5rem 1.75rem;
@@ -413,27 +413,34 @@
    TABLA
    ========================================================= */
 
+/* Tabla con scroll independiente */
 .table-wrapper {
   width: 100%;
+  max-width: none;
+  max-height: calc(100vh - 390px);
+  overflow-y: auto;
   overflow-x: auto;
-
-  background-color: var(--em-surface);
-  border: 1px solid var(--em-border);
-  border-radius: 9px;
-
-  box-shadow: var(--em-shadow);
-
-  scrollbar-width: thin;
-  scrollbar-color: var(--em-border-strong) transparent;
+  box-sizing: border-box;
 }
 
 .consultas-table {
   width: 100%;
-  min-width: 1110px;
+  min-width: 0;
+  table-layout: auto;
+}
 
-  border-collapse: collapse;
-  table-layout: fixed;
-  text-align: left;
+/* Encabezado fijo al desplazarse */
+.consultas-table thead {
+  position: sticky;
+  top: 0;
+  z-index: 2;
+}
+
+.consultas-table thead th {
+  position: sticky;
+  top: 0;
+  background: var(--em-table-head);
+  z-index: 2;
 }
 
 .consultas-table th {

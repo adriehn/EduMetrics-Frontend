@@ -1033,6 +1033,7 @@
     scroll-behavior: auto !important;
   }
 }
+
 /* =====================================================
    AJUSTES DE LEGIBILIDAD — OFERTA ACADÉMICA
    ===================================================== */
@@ -1120,4 +1121,25 @@
 .btn-submit-baja,
 .btn-nueva {
   font-size: 0.9rem;
+}
+/* Scroll  */
+.table-wrapper {
+  max-height: calc(100vh - 360px);
+  min-height: 200px;
+  overflow-y: auto;
+  overflow-x: auto;
+
+  border: 1px solid var(--em-border);
+  border-radius: 12px;
+}
+
+/* Mantiene los encabezados visibles mientras recorrés la tabla */
+.carreras-table thead {
+  position: sticky;
+  top: 0;
+  z-index: 2;
+}
+
+.carreras-table thead th {
+  background: var(--em-table-head);
 }
