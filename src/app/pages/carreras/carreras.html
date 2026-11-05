@@ -66,6 +66,9 @@
           <td>{{ carrera.duracion_anios ? carrera.duracion_anios + ' años' : '-' }}</td>
           <td class="td-actions">
             @if (pestanaActiva() === 'activas') {
+            <button type="button" class="btn-action btn-info" (click)="abrirModalInfo(carrera)">
+              Info
+            </button>
             <button type="button" class="btn-action btn-edit" (click)="abrirModalEdicion(carrera)">
               Editar
             </button>
@@ -237,4 +240,29 @@
     </div>
   </div>
   }
-</div>
+  <!-- Modal Info (Texto Libre Autoajustable) -->
+  @if (mostrarModalInfo()) {
+  <div class="modal-backdrop"> <!-- 1. Eliminamos el (click) de acá -->
+    <div class="modal-card modal-info-card" (click)="$event.stopPropagation()">
+      <header class="modal-header">
+        <h2>Detalles: {{ carreraInfoSeleccionada()?.nombre }}</h2>
+        <button type="button" class="btn-close" (click)="cerrarInfoSinGuardar()">✕</button>
+      </header>
+
+      <div class="form-group info-group">
+        <textarea class="info-textarea" [formControl]="infoCtrl"
+          placeholder="Anotá acá requisitos, resoluciones, perfiles o cualquier información útil..."
+          (input)="autoResize($event)"> <!-- 2. Eliminamos el (blur) de acá -->
+        </textarea>
+      </div>
+
+      <!-- 3. Agregamos botones explícitos -->
+      <footer class="modal-actions">
+        <button type="button" class="btn-cancel" (click)="cerrarInfoSinGuardar()">Cancelar</button>
+        <button type="button" class="btn-submit" (click)="cerrarYGuardarInfo()" [disabled]="guardandoInfo">
+          {{ guardandoInfo ? 'Guardando...' : 'Guardar' }}
+        </button>
+      </footer>
+    </div>
+  </div>
+  }

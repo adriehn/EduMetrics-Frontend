@@ -1,6 +1,6 @@
 import { Component, OnInit, inject, signal } from '@angular/core';
 import { CommonModule } from '@angular/common';
-import { FormBuilder, ReactiveFormsModule, Validators } from '@angular/forms';
+import { FormBuilder, ReactiveFormsModule, Validators, FormControl } from '@angular/forms';
 import { CarrerasService } from '../../services/carreras.service';
 import { Carrera, CarreraDTO, ConfirmacionCarrera } from '../../models';
 import { LucideArchive, LucideGraduationCap } from '@lucide/angular';
@@ -31,6 +31,12 @@ export class Carreras implements OnInit {
   isSubmitting = signal<boolean>(false);
   isProcessing = signal<boolean>(false);
   errorMessage = signal<string | null>(null);
+
+  //Señales modal info
+  mostrarModalInfo = signal<boolean>(false);
+  carreraInfoSeleccionada = signal<Carrera | null>(null);
+  infoCtrl = new FormControl('');
+  private guardandoInfo = false;
 
   form = this.fb.group({
     nombre: ['', [Validators.required, Validators.minLength(3)]],
@@ -184,4 +190,74 @@ export class Carreras implements OnInit {
       }
     });
   }
+
+
+
+  cerrarYGuardarInfo() {
+    const carrera = this.carreraInfoSeleccionada();
+    if (!carrera || this.guardandoInfo) return;
+
+    const nuevaInfo = this.infoCtrl.value?.trim() || null;
+
+    // Si no hubo cambios, solo cerramos
+    if (nuevaInfo === (carrera.informacion || null)) {
+      this.mostrarModalInfo.set(false);
+      this.carreraInfoSeleccionada.set(null);
+      return;
+    }
+
+    this.guardandoInfo = true;
+    const payload = {
+      nombre: carrera.nombre,
+      tipo: carrera.tipo || 'carrera',
+      codigo: carrera.codigo,
+      duracion_anios: carrera.duracion_anios,
+      informacion: nuevaInfo
+    };
+
+    this.carrerasService.actualizarCarrera(carrera.id, payload).subscribe({
+      next: () => {
+        this.guardandoInfo = false;
+        this.mostrarModalInfo.set(false);
+        this.carreraInfoSeleccionada.set(null);
+        this.cargarCarreras();
+      },
+      error: () => {
+        this.guardandoInfo = false;
+      }
+    });
+  }
+
+  //Modal Info
+  abrirModalInfo(carrera: Carrera) {
+    this.carreraInfoSeleccionada.set(carrera);
+    this.infoCtrl.setValue(carrera.informacion || '');
+    this.mostrarModalInfo.set(true);
+
+    // Ajuste inicial al abrir (por si ya tiene mucho texto guardado)
+    setTimeout(() => {
+      const textarea = document.querySelector('.info-textarea') as HTMLTextAreaElement;
+      if (textarea) {
+        this.ajustarAltura(textarea);
+      }
+    }, 0);
+  }
+
+  // Evento que se dispara al tipear
+  autoResize(event: Event) {
+    const textarea = event.target as HTMLTextAreaElement;
+    this.ajustarAltura(textarea);
+  }
+
+  // Lógica de ajuste (el CSS max-height se encarga de ponerle el freno)
+  private ajustarAltura(textarea: HTMLTextAreaElement) {
+    textarea.style.height = 'auto'; // Resetea para medir bien
+    textarea.style.height = `${textarea.scrollHeight}px`; // Empuja la altura
+  }
+  // Cierra el modal descartando lo que se haya escrito si no se guardó
+  cerrarInfoSinGuardar() {
+    this.mostrarModalInfo.set(false);
+    this.carreraInfoSeleccionada.set(null);
+  }
+
 }

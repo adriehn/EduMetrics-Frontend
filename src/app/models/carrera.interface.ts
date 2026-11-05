@@ -9,6 +9,7 @@ export interface Carrera {
   activo?: boolean;
   creado_en?: string;
   tipo?: string;
+  informacion?: string
 }
 
 export interface CarreraDTO {

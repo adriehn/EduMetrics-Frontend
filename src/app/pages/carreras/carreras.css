@@ -1143,3 +1143,87 @@
 .carreras-table thead th {
   background: var(--em-table-head);
 }
+
+/* =========================================================
+   BOTÓN INFO Y MODAL TEXTO LIBRE (TAMAÑO MAXIMIZADO)
+   ========================================================= */
+
+.btn-info {
+  background-color: transparent;
+  border-color: color-mix(in srgb, var(--em-primary) 35%, transparent);
+  color: var(--em-primary);
+}
+
+.btn-info:hover {
+  background-color: var(--em-primary-soft);
+  border-color: var(--em-primary);
+}
+
+/* Modal más grande, usando Flexbox para controlar el alto */
+.modal-info-card {
+  max-width: 800px;
+  height: auto; /* Crece con el contenido */
+  max-height: 90vh; /* Evita que el modal se desborde de la pantalla */
+  display: flex;
+  flex-direction: column;
+}
+
+/* Evitamos que el header y footer se aplasten */
+.modal-info-card .modal-header,
+.modal-info-card .modal-actions {
+  flex-shrink: 0;
+}
+
+/* Empujamos el footer al fondo */
+.modal-info-card .modal-actions {
+  margin-top: auto; 
+}
+
+/* Contenedor del textarea que ocupa todo el espacio restante */
+.info-group {
+  flex: 1;
+  display: flex;
+  flex-direction: column;
+  min-height: 0; /* Clave para que Flexbox no se desborde */
+  margin-bottom: 0;
+}
+
+/* El textarea se expande para llenar el modal */
+.info-textarea {
+  width: 100%;
+  box-sizing: border-box; /* Cero scroll horizontal garantizado */
+  
+  min-height: 150px; /* Tamaño inicial (aprox la mitad que antes) */
+  max-height: 60vh;  /* Límite máximo antes de activar el scroll interno */
+  
+  padding: 1.2rem;
+  
+  background-color: var(--em-input-bg);
+  border: 1px solid var(--em-input-border);
+  border-radius: 8px;
+  
+  color: var(--em-ink);
+  font-family: inherit;
+  font-size: 0.95rem;
+  line-height: 1.6;
+  
+  resize: none;
+  overflow-y: auto; /* El scroll vertical aparece solo al chocar con max-height */
+  overflow-x: hidden;
+  outline: none;
+  
+  transition: border-color 0.16s ease, box-shadow 0.16s ease;
+}
+
+.info-textarea:focus {
+  border-color: var(--em-primary);
+  box-shadow: 0 0 0 3px rgba(52, 126, 128, 0.12);
+  background-color: var(--em-input-focus-bg);
+}
+
+.info-hint {
+  color: var(--em-muted);
+  font-size: 0.8rem;
+  font-style: italic;
+  margin-right: auto;
+}
