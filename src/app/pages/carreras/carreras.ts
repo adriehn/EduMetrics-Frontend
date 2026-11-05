@@ -42,7 +42,7 @@ export class Carreras implements OnInit {
     nombre: ['', [Validators.required, Validators.minLength(3)]],
     tipo: ['carrera', [Validators.required]],
     codigo: [''],
-    duracion_anios: [null as number | null, [Validators.min(1), Validators.max(10)]]
+    duracion: ['']
   });
 
   ngOnInit() {
@@ -65,7 +65,7 @@ export class Carreras implements OnInit {
       nombre: '',
       tipo: 'carrera',
       codigo: '',
-      duracion_anios: null
+      duracion: ''
     });
     this.errorMessage.set(null);
     this.mostrarModal.set(true);
@@ -88,9 +88,9 @@ export class Carreras implements OnInit {
     const raw = this.form.getRawValue();
     const payload = {
       nombre: raw.nombre!.trim(),
-      tipo: raw.tipo!, // <-- NUEVO
+      tipo: raw.tipo!,
       codigo: raw.codigo ? raw.codigo.trim() : null,
-      duracion_anios: raw.duracion_anios ? Number(raw.duracion_anios) : null
+      duracion: raw.duracion ? raw.duracion.trim() : null
     };
 
     this.carrerasService.crearCarrera(payload).subscribe({
@@ -113,7 +113,7 @@ export class Carreras implements OnInit {
       nombre: carrera.nombre,
       tipo: carrera.tipo || 'carrera',
       codigo: carrera.codigo || '',
-      duracion_anios: carrera.duracion_anios || null
+      duracion: carrera.duracion || ''
     });
     this.errorMessage.set(null);
     this.mostrarModalEdicion.set(true);
@@ -140,9 +140,9 @@ export class Carreras implements OnInit {
     const raw = this.form.getRawValue();
     const payload = {
       nombre: raw.nombre!.trim(),
-      tipo: raw.tipo!, // <-- NUEVO
+      tipo: raw.tipo!,
       codigo: raw.codigo ? raw.codigo.trim() : null,
-      duracion_anios: raw.duracion_anios ? Number(raw.duracion_anios) : null
+      duracion: raw.duracion ? raw.duracion.trim() : null // 
     };
 
     this.carrerasService.actualizarCarrera(seleccionada.id, payload).subscribe({
@@ -211,7 +211,7 @@ export class Carreras implements OnInit {
       nombre: carrera.nombre,
       tipo: carrera.tipo || 'carrera',
       codigo: carrera.codigo,
-      duracion_anios: carrera.duracion_anios,
+      duracion: carrera.duracion,
       informacion: nuevaInfo
     };
 

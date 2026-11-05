@@ -5,7 +5,7 @@ export interface Carrera {
   institucion_id?: string;
   nombre: string;
   codigo?: string | null;
-  duracion_anios?: number | null;
+  duracion?: string | null;
   activo?: boolean;
   creado_en?: string;
   tipo?: string;

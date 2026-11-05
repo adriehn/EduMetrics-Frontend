@@ -63,7 +63,7 @@
             <span class="badge-code">{{ carrera.codigo || 'S/C' }}</span>
           </td>
           <td class="carrera-nombre">{{ carrera.nombre }}</td>
-          <td>{{ carrera.duracion_anios ? carrera.duracion_anios + ' años' : '-' }}</td>
+          <td>{{ carrera.duracion ? carrera.duracion : '-' }}</td>
           <td class="td-actions">
             @if (pestanaActiva() === 'activas') {
             <button type="button" class="btn-action btn-info" (click)="abrirModalInfo(carrera)">
@@ -116,12 +116,9 @@
             <label for="codigo">Código / Sigla</label>
             <input id="codigo" type="text" formControlName="codigo" placeholder="Ej: TUP" />
           </div>
-
           <div class="form-group">
-            <label for="duracion_anios">Duración (años)</label>
-            <input id="duracion_anios" type="number" formControlName="duracion_anios" placeholder="Ej: 2" min="1"
-              max="10" />
-
+            <label for="duracion">Duración</label>
+            <input id="duracion" type="text" formControlName="duracion" placeholder="Ej: 1 día, 3 meses, 2 años" />
           </div>
         </div>
         <div class="form-group">
@@ -179,8 +176,8 @@
           </div>
 
           <div class="form-group">
-            <label for="edit_duracion">Duración (Años)</label>
-            <input id="edit_duracion" type="number" min="1" max="10" formControlName="duracion_anios" />
+            <label for="edit_duracion">Duración</label>
+            <input id="edit_duracion" type="text" formControlName="duracion" placeholder="Ej: 1 día, 3 meses, 2 años" />
           </div>
         </div>
 
@@ -240,9 +237,10 @@
     </div>
   </div>
   }
+
   <!-- Modal Info (Texto Libre Autoajustable) -->
   @if (mostrarModalInfo()) {
-  <div class="modal-backdrop"> <!-- 1. Eliminamos el (click) de acá -->
+  <div class="modal-backdrop">
     <div class="modal-card modal-info-card" (click)="$event.stopPropagation()">
       <header class="modal-header">
         <h2>Detalles: {{ carreraInfoSeleccionada()?.nombre }}</h2>
@@ -252,11 +250,10 @@
       <div class="form-group info-group">
         <textarea class="info-textarea" [formControl]="infoCtrl"
           placeholder="Anotá acá requisitos, resoluciones, perfiles o cualquier información útil..."
-          (input)="autoResize($event)"> <!-- 2. Eliminamos el (blur) de acá -->
+          (input)="autoResize($event)">
         </textarea>
       </div>
 
-      <!-- 3. Agregamos botones explícitos -->
       <footer class="modal-actions">
         <button type="button" class="btn-cancel" (click)="cerrarInfoSinGuardar()">Cancelar</button>
         <button type="button" class="btn-submit" (click)="cerrarYGuardarInfo()" [disabled]="guardandoInfo">
@@ -266,3 +263,4 @@
     </div>
   </div>
   }
+</div>
