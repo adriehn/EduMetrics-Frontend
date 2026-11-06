@@ -1,0 +1,254 @@
+
+:host {
+  display: block;
+  min-height: 100%;
+  font-family: var(--em-font-family);
+  color: var(--em-ink);
+}
+
+/* =========================================
+   PANTALLA PRINCIPAL
+========================================= */
+.verificar-page {
+  min-height: calc(100vh - 68px);
+  box-sizing: border-box;
+
+  display: flex;
+  align-items: center;
+  justify-content: center;
+
+  padding: 1rem;
+  background:
+    radial-gradient(
+      ellipse at 50% 12%,
+      var(--em-primary-soft),
+      transparent 48%
+    ),
+    var(--em-page);
+}
+
+/* =========================================
+   TARJETA
+========================================= */
+
+.verificar-card {
+  position: relative;
+  width: 100%;
+  max-width: 420px;
+  padding: 2rem 2.25rem;
+
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  text-align: center;
+  gap: 0.85rem;
+
+  background: var(--em-surface);
+  border: 1px solid var(--em-border);
+  border-radius: 18px;
+  box-shadow: var(--em-shadow);
+}
+
+@keyframes card-appear {
+  from {
+    opacity: 0;
+    transform: translateY(10px);
+  }
+
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+/* =========================================
+   LOGO
+========================================= */
+
+.logo {
+  width: 54px;
+  height: 54px;
+  object-fit: contain;
+  margin-bottom: 0.65rem;
+}
+
+/* =========================================
+   TEXTOS
+========================================= */
+
+.verificar-card h2 {
+  margin: 0;
+  color: var(--em-ink);
+  font-size: 1.45rem;
+  font-weight: 750;
+  line-height: 1.25;
+  letter-spacing: -0.035em;
+}
+
+.verificar-card p {
+  max-width: 320px;
+  margin: 0;
+  color: var(--em-muted);
+  font-size: 0.94rem;
+  font-weight: 450;
+  line-height: 1.6;
+}
+
+/* =========================================
+   ESTADO DE CARGA
+========================================= */
+
+.spinner {
+  width: 46px;
+  height: 46px;
+  margin: 0.8rem 0;
+
+  border: 3px solid var(--em-border);
+  border-top-color: var(--em-primary);
+  border-radius: 50%;
+
+  animation: spin 0.8s linear infinite;
+}
+
+@keyframes spin {
+  to {
+    transform: rotate(360deg);
+  }
+}
+
+/* =========================================
+   ESTADOS DE ÉXITO Y ERROR
+========================================= */
+
+.icon-success,
+.icon-error {
+  width: 54px;
+  height: 54px;
+  margin: 0.25rem 0;
+
+  display: flex;
+  align-items: center;
+  justify-content: center;
+
+  border-radius: 18px;
+  font-size: 2rem;
+  font-weight: 750;
+}
+
+.icon-success {
+  background: var(--em-success-soft);
+  color: var(--em-success);
+  border: 1px solid color-mix(in srgb, var(--em-success) 20%, transparent);
+}
+
+.icon-error {
+  background: var(--em-danger-soft);
+  color: var(--em-danger);
+  border: 1px solid color-mix(in srgb, var(--em-danger) 20%, transparent);
+}
+
+/* =========================================
+   BOTONES
+========================================= */
+
+.btn-primary,
+.btn-secondary {
+  width: 100%;
+  min-height: 46px;
+  margin-top: 0.5rem;
+  padding: 0.8rem 1.25rem;
+
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+
+  border-radius: 10px;
+  font-family: inherit;
+  font-size: 0.9rem;
+  font-weight: 700;
+  text-decoration: none;
+
+  cursor: pointer;
+  transition:
+    background 0.2s ease,
+    border-color 0.2s ease,
+    color 0.2s ease,
+    transform 0.2s ease,
+    box-shadow 0.2s ease;
+}
+
+.btn-primary {
+  background: var(--em-primary);
+  color: #ffffff;
+  border: 1px solid var(--em-primary);
+  box-shadow: 0 3px 9px rgba(0, 0, 0, 0.10);
+}
+
+.btn-primary:hover {
+  background: var(--em-primary-hover);
+  border-color: var(--em-primary-hover);
+  transform: translateY(-1px);
+  box-shadow: 0 5px 14px rgba(0, 0, 0, 0.15);
+}
+
+.btn-secondary {
+  background: var(--em-action-bg);
+  color: var(--em-action-ink);
+  border: 1px solid var(--em-action-border);
+}
+
+.btn-secondary:hover {
+  background: var(--em-action-hover);
+  border-color: var(--em-border-strong);
+  transform: translateY(-1px);
+}
+
+.btn-primary:focus-visible,
+.btn-secondary:focus-visible {
+  outline: 3px solid var(--em-primary-soft);
+  outline-offset: 3px;
+}
+
+/* =========================================
+   RESPONSIVE
+========================================= */
+
+@media (max-width: 480px) {
+  .verificar-page {
+    padding: 1rem;
+  }
+
+  .verificar-card {
+    max-width: 100%;
+    padding: 2.5rem 1.5rem;
+    border-radius: 17px;
+  }
+
+  .logo {
+    width: 58px;
+    height: 58px;
+  }
+
+  .verificar-card h2 {
+    font-size: 1.3rem;
+  }
+
+  .verificar-card p {
+    font-size: 0.9rem;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .verificar-card {
+    animation: none;
+  }
+
+  .spinner {
+    animation-duration: 1.8s;
+  }
+
+  .btn-primary,
+  .btn-secondary {
+    transition: none;
+  }
+}

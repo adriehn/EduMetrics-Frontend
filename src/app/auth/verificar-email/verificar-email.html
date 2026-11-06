@@ -1,0 +1,25 @@
+<main class="verificar-page">
+  <div class="verificar-card">
+    <img src="/logo.png" alt="EduMetrics" class="logo" />
+    
+    @if (estado() === 'cargando') {
+      <div class="spinner"></div>
+      <h2>{{ mensaje() }}</h2>
+      <p>Por favor, esperá un momento.</p>
+    }
+
+    @if (estado() === 'exito') {
+      <div class="icon-success">✓</div>
+      <h2>{{ mensaje() }}</h2>
+      <p>Ya podés acceder a tu espacio de trabajo.</p>
+      <a routerLink="/login" class="btn-primary">Ir al inicio de sesión</a>
+    }
+
+    @if (estado() === 'error') {
+      <div class="icon-error">!</div>
+      <h2>Oops, hubo un problema</h2>
+      <p>{{ mensaje() }}</p>
+      <a routerLink="/login" class="btn-secondary">Volver al inicio</a>
+    }
+  </div>
+</main>

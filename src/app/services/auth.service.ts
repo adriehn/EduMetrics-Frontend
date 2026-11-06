@@ -38,6 +38,9 @@ export class AuthService {
       })
     );
   }
+  verificarEmail(token: string) {
+    return this.http.get(`${environment.apiUrl}/auth/verificar/${token}`);
+  }
   logout() {
     if (this.isBrowser) {
       localStorage.removeItem(this.TOKEN_KEY);

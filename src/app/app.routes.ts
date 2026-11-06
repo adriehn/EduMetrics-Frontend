@@ -9,6 +9,7 @@ import { Notas } from './pages/notas/notas';
 import { Profile } from './pages/profile/profile';
 import { Estadisticas } from './pages/estadisticas/estadisticas';
 import { Plantillas } from './pages/plantillas/plantillas';
+import { VerificarEmail } from './auth/verificar-email/verificar-email';
 
 export const routes: Routes = [
   { path: '', component: Home },
@@ -20,5 +21,6 @@ export const routes: Routes = [
   { path: 'perfil', component: Profile, canActivate: [authGuard] },
   { path: 'estadisticas', component: Estadisticas, canActivate: [authGuard] },
   { path: 'plantillas', component: Plantillas, canActivate: [authGuard] },
+  { path: 'verificar/:token', component: VerificarEmail },
   { path: '**', redirectTo: '' }
 ];

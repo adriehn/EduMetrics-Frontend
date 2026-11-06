@@ -49,20 +49,8 @@ export class Register {
       password: password!
     }).subscribe({
       next: () => {
-        // Inicio de sesión automático después del registro.
-        this.authService.login({
-          email: email!,
-          password: password!
-        }).subscribe({
-          next: () => {
-            this.isLoading.set(false);
-            this.router.navigate(['/carreras']);
-          },
-          error: () => {
-            this.isLoading.set(false);
-            this.router.navigate(['/login']);
-          }
-        });
+        this.isLoading.set(false);
+        this.router.navigate(['/login'], { state: { registroExitoso: true } });
       },
       error: (err) => {
         this.isLoading.set(false);
