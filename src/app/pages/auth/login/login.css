@@ -1,3 +1,4 @@
+
 :host {
   display: block;
   color: var(--em-ink);
@@ -33,7 +34,7 @@
 
 /* =========================================
    PANEL INSTITUCIONAL
-========================================= */
+   ========================================= */
 
 .brand-panel {
   position: relative;
@@ -126,7 +127,7 @@
   color: #8fc9bd;
 }
 
-.brand-content>p {
+.brand-content > p {
   max-width: 410px;
   margin: 0;
   color: #b5c3cb;
@@ -243,7 +244,7 @@
 
 /* =========================================
    PANEL DE FORMULARIO
-========================================= */
+   ========================================= */
 
 .form-panel {
   display: flex;
@@ -322,7 +323,9 @@
   line-height: 1.65;
 }
 
-/* Campos */
+/* =========================================
+   CAMPOS
+   ========================================= */
 
 .form-group {
   display: flex;
@@ -425,6 +428,10 @@
   font-weight: 500;
 }
 
+/* =========================================
+   ALERTAS
+   ========================================= */
+
 .alert-error {
   display: flex;
   align-items: flex-start;
@@ -448,19 +455,136 @@
   background: var(--em-danger);
 }
 
-/* Botón */
+/* =========================================
+   VERIFICACIÓN DE CORREO
+   ========================================= */
+
+.verification-alert {
+  margin-bottom: 1.5rem;
+  padding: 1rem;
+  border: 1px solid var(--em-primary);
+  border-radius: 10px;
+  background: var(--em-primary-soft);
+  animation: verification-appear 0.25s ease;
+}
+
+.verification-alert-header {
+  display: flex;
+  align-items: flex-start;
+  gap: 0.8rem;
+}
+
+.verification-icon {
+  flex-shrink: 0;
+  width: 38px;
+  height: 38px;
+  display: grid;
+  place-items: center;
+  border: 1px solid var(--em-border);
+  border-radius: 10px;
+  color: var(--em-primary);
+  background: var(--em-surface);
+}
+
+.verification-alert-header strong {
+  display: block;
+  margin: 0 0 0.35rem;
+  color: var(--em-ink);
+  font-size: 0.88rem;
+  font-weight: 700;
+}
+
+.verification-alert-header p {
+  margin: 0;
+  color: var(--em-muted);
+  font-size: 0.82rem;
+  line-height: 1.55;
+}
+
+.resend-button {
+  width: 100%;
+  min-height: 43px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 0.6rem;
+  margin-top: 1rem;
+  padding: 0.65rem 0.8rem;
+  border: 1px solid var(--em-primary);
+  border-radius: 9px;
+  color: var(--em-primary);
+  background: var(--em-surface);
+  font-family: inherit;
+  font-size: 0.84rem;
+  font-weight: 700;
+  cursor: pointer;
+  transition:
+    color 0.2s ease,
+    background 0.2s ease,
+    border-color 0.2s ease,
+    opacity 0.2s ease,
+    transform 0.2s ease;
+}
+
+.resend-button:hover:not(:disabled) {
+  color: #ffffff;
+  border-color: var(--em-primary-hover);
+  background: var(--em-primary-hover);
+  transform: translateY(-1px);
+}
+
+.resend-button:active:not(:disabled) {
+  transform: translateY(0);
+}
+
+.resend-button:disabled {
+  opacity: 0.65;
+  cursor: not-allowed;
+}
+
+.verification-success,
+.verification-error {
+  display: flex;
+  align-items: flex-start;
+  gap: 0.4rem;
+  margin: 0.8rem 0 0;
+  font-size: 0.79rem;
+  line-height: 1.5;
+}
+
+.verification-success {
+  color: var(--em-primary);
+}
+
+.verification-error {
+  color: var(--em-danger);
+}
+
+@keyframes verification-appear {
+  from {
+    opacity: 0;
+    transform: translateY(-5px);
+  }
+
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+/* =========================================
+   BOTÓN PRINCIPAL
+   ========================================= */
 
 .submit-button {
   width: 100%;
   min-height: 46px;
-  /* Reducido de 53px para que mida exactamente igual que los inputs */
   display: flex;
   align-items: center;
   justify-content: center;
   gap: 0.8rem;
   margin-top: 0.65rem;
   padding: 0.7rem 1.3rem;
-  /* Ajustado al nuevo alto */
   border: 1px solid var(--em-primary);
   border-radius: 10px;
   color: #ffffff;
@@ -469,7 +593,11 @@
   font-size: 0.94rem;
   font-weight: 700;
   cursor: pointer;
-  transition: background 0.2s ease, border-color 0.2s ease, transform 0.2s ease, box-shadow 0.2s ease;
+  transition:
+    background 0.2s ease,
+    border-color 0.2s ease,
+    transform 0.2s ease,
+    box-shadow 0.2s ease;
 }
 
 .submit-button:hover:not(:disabled) {
@@ -503,7 +631,9 @@
   }
 }
 
-/* Pie del formulario */
+/* =========================================
+   PIE DEL FORMULARIO
+   ========================================= */
 
 .form-security {
   display: flex;
@@ -534,7 +664,7 @@
 
 /* =========================================
    RESPONSIVE
-========================================= */
+   ========================================= */
 
 @media (max-width: 1000px) {
   .login-page {
@@ -592,7 +722,7 @@
     letter-spacing: -0.6px;
   }
 
-  .mobile-brand>span:last-child>span {
+  .mobile-brand > span:last-child > span {
     color: var(--em-primary);
     font-weight: 450;
   }
@@ -646,10 +776,17 @@
     gap: 0.4rem;
     font-size: 0.65rem;
   }
+
+  .verification-alert {
+    padding: 0.85rem;
+  }
+
+  .resend-button {
+    font-size: 0.78rem;
+  }
 }
 
 @media (prefers-reduced-motion: reduce) {
-
   *,
   *::before,
   *::after {

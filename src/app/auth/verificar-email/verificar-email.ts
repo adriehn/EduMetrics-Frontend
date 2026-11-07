@@ -33,7 +33,10 @@ export class VerificarEmail implements OnInit {
       },
       error: (err) => {
         this.estado.set('error');
-        this.mensaje.set(err.error?.error || 'No se pudo verificar la cuenta o el enlace expiró.');
+        this.mensaje.set(
+          err.error?.error ||
+          'No se pudo verificar la cuenta o el enlace expiró.'
+        );
       }
     });
   }

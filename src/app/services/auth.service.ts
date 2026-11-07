@@ -95,4 +95,11 @@ export class AuthService {
     }
     this.currentUser.set(usuario);
   }
+
+  reenviarVerificacion(email: string) {
+    return this.http.post(
+      `${environment.apiUrl}/auth/reenviar-verificacion`,
+      { email }
+    );
+  }
 }
