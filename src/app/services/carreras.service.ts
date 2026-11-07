@@ -56,11 +56,23 @@ export class CarrerasService {
         );
     }
 
-    actualizarCarrera(id: string, payload: { nombre: string; codigo?: string | null; duracion_anios?: number | null }) {
-        return this.http.put<{ message: string; carrera: Carrera }>(`${this.apiUrl}/${id}`, payload).pipe(
+    actualizarCarrera(
+        id: string,
+        payload: {
+            nombre: string;
+            tipo?: string | null;
+            codigo?: string | null;
+            duracion?: string | null;
+            informacion?: string | null;
+        }
+    ) {
+        return this.http.put<{ message: string; carrera: Carrera }>(
+            `${this.apiUrl}/${id}`,
+            payload
+        ).pipe(
             tap((res) => {
                 this.carreras.update((list) =>
-                    list.map((c) => (c.id === id ? res.carrera : c))
+                    list.map((c) => c.id === id ? res.carrera : c)
                 );
             })
         );

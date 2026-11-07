@@ -128,7 +128,10 @@ export class Carreras implements OnInit {
       nombre: raw.nombre!.trim(),
       tipo: raw.tipo!,
       codigo: raw.codigo?.trim() || null,
-      duracion: raw.duracion?.trim() || null
+      duracion: raw.duracion?.trim() || null,
+      informacion: modo === 'editar'
+        ? seleccionada!.informacion ?? null
+        : null
     };
 
     const operacion = modo === 'crear'
